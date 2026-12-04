@@ -846,7 +846,7 @@ function drawMap(ids,numbered,keep,all){
 function pick(id){st.pick=id;esplora(true);var x=byId[id];pins[id].bindPopup(popup(x)).openPopup()}
 
 // abas
-function tabs(){var h='';['esplora','itin','piatti','frasi'].forEach(function(k){h+='<button role="tab" data-tab="'+k+'" aria-selected="'+(st.tab===k)+'">'+t('tab_'+k)+'</button>'});$('#tabs').innerHTML=h}
+function tabs(){var h='';['esplora','itin','frasi'].forEach(function(k){h+='<button role="tab" data-tab="'+k+'" aria-selected="'+(st.tab===k)+'">'+t('tab_'+k)+'</button>'});$('#tabs').innerHTML=h}
 function chips(){
   var h='<button class="chip" data-g="" aria-pressed="'+(!st.g&&!st.fav&&!st.only)+'">'+t('tutti')+'</button>';
   h+='<button class="chip fav" data-fav="1" aria-pressed="'+st.fav+'">⭐ '+t('fav')+'</button>';
