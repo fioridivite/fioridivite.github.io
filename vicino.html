@@ -692,6 +692,7 @@ nav.tabs button[aria-selected="true"]{color:var(--wine);border-bottom-color:var(
 .chip.me{border-color:var(--me);color:var(--me)}
 .chip.me[aria-pressed="true"]{background:var(--me);color:#fff}
 .card p.tour{font:700 .92rem var(--ui);color:var(--wine)}
+.row.sub{flex-basis:100%;padding:8px 0 0 12px;border-left:3px solid var(--wine)}
 .chip.reset{align-self:flex-start;border-color:var(--wine);color:var(--wine)}
 #zona{font:700 1rem var(--ui);padding:10px 12px;flex:1 1 240px;min-width:0;max-width:420px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 #q{flex:1 1 220px;min-width:0}
@@ -801,6 +802,7 @@ function match(x){
   if(st.only)return st.only.indexOf(x.id)>=0;
   if(x.solotour&&st.g!=='vino')return false;
   if(st.fav&&!x.fav)return false;
+  if(st.g==='vino'&&st.ct&&(st.ct==='centro')!==(x.zona==='centro'))return false;
   if(st.g&&x.g!==st.g&&!(st.g==='aperitivo'&&x.ape))return false;
   if(st.zona&&x.zona!==st.zona)return false;
   if(st.q){var h=norm([x.nome,x.ind,x.it,x.pt,x.en,catName(x.cat),D.zone[x.zona].join(' ')].join(' '));
@@ -845,6 +847,7 @@ function chips(){
   var h='<button class="chip" data-g="" aria-pressed="'+(!st.g&&!st.fav&&!st.only)+'">'+t('tutti')+'</button>';
   h+='<button class="chip fav" data-fav="1" aria-pressed="'+st.fav+'">⭐ '+t('fav')+'</button>';
   Object.keys(D.grupos).forEach(function(k){var g=D.grupos[k];h+='<button class="chip" style="--c:'+g[1]+'" data-g="'+k+'" aria-pressed="'+(st.g===k)+'">'+g[0]+' '+g[2+LI[lang]]+'</button>'});
+  if(st.g==='vino')h+='<div class="row sub">'+[['',t('tutte')],['centro','🏛️ '+t('ct_centro')],['campagna','🌿 '+t('ct_camp')]].map(function(o){return '<button class="chip ctf" data-ct="'+o[0]+'" aria-pressed="'+((st.ct||'')===o[0])+'">'+o[1]+'</button>'}).join('')+'</div>';
   $('#chips').innerHTML=h;
   var z='<option value="">Montepulciano</option>'; // um comune por opcao; Pienza etc. entram aqui depois
   $('#zona').innerHTML=z;
@@ -866,7 +869,7 @@ function esplora(keep){
   $('#list').innerHTML=(st.pick?'<button class="chip reset" data-reset="1">✕ '+t('tutti_n')+' ('+vis.length+')</button>':'')+
     (lista.map(card).join('')||'<div class="empty">'+t('vuoto')+'</div>');
   $('#count').textContent=vis.length+' '+t('n'); $('#geo').textContent=geoMsg?t(geoMsg):'';
-  drawMap(vis.map(function(x){return x.id}),false,keep,st.g==='vino'&&!st.zona);
+  drawMap(vis.map(function(x){return x.id}),false,keep,st.g==='vino'&&st.ct!=='centro');
 }
 function cantine(){
   var f=st.ct||'';
@@ -924,12 +927,12 @@ function locate(){
 }
 document.addEventListener('click',function(e){var b=e.target.closest('button,[data-itin]'); if(!b)return;
   if(b.dataset.l){lang=b.dataset.l;try{localStorage.setItem('guida-lang',lang)}catch(_){}render();return}
-  if(b.dataset.ct!==undefined){st.ct=b.dataset.ct;cantine();return}
+  if(b.dataset.ct!==undefined){st.ct=b.dataset.ct;st.pick=null;render();return}
   if(b.dataset.geo){locate();return}
   if(b.dataset.reset){st.pick=null;if(map)map.closePopup();esplora(true);return}
   if(b.dataset.tab){st.tab=b.dataset.tab;st.only=null;st.pick=null;render();return}
   if(b.id==='vicino'){locate();return}
-  if(b.classList.contains('chip')){st.only=null;st.pick=null; if(b.dataset.fav){st.fav=!st.fav;st.g=''} else {st.g=b.dataset.g;st.fav=false} render();return}
+  if(b.classList.contains('chip')){st.only=null;st.pick=null;st.ct=''; if(b.dataset.fav){st.fav=!st.fav;st.g=''} else {st.g=b.dataset.g;st.fav=false} render();return}
   if(b.dataset.goto){st.tab='esplora';st.only=[b.dataset.goto];st.g='';st.fav=false;st.q='';render();sel(b.dataset.goto,true);return}
   if(b.dataset.say!==undefined){try{var u=new SpeechSynthesisUtterance(D.frasi[+b.dataset.say].it);u.lang='it-IT';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(_){}return}
   if(b.dataset.showitin||b.dataset.itin){var id=b.dataset.showitin||b.dataset.itin; if(st.itin!==id||b.dataset.showitin){st.itin=id;itinerari();
