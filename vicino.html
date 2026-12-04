@@ -758,6 +758,7 @@ footer{margin-top:18px;border-top:1px solid var(--line);padding-top:12px;font:50
 .pin{width:30px;height:30px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:var(--c);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);display:grid;place-items:center}
 .pin span{transform:rotate(45deg);font:800 14px/1 var(--ui);color:#fff}
 .pin.fav{outline:2px solid var(--gold)}
+.pin.sel{background:#2e7d32;outline:3px solid #fff;box-shadow:0 0 0 6px rgba(46,125,50,.35),0 3px 10px rgba(0,0,0,.45);transform:rotate(-45deg) scale(1.25)}
 .medot{width:18px;height:18px;border-radius:50%;background:var(--me);border:3px solid #fff;box-shadow:0 0 0 6px rgba(31,111,209,.25)}
 .leaflet-popup-content{font:600 .9rem var(--ui);margin:10px 12px}
 .leaflet-popup-content b{font:700 1rem var(--display);display:block;margin-bottom:4px}
@@ -824,7 +825,13 @@ if(L_){
   map=L_.map('map',{scrollWheelZoom:false}).setView([D.centro.lat,D.centro.lon],16);
   L_.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,
     attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
-  D.luoghi.forEach(function(x){pins[x.id]=L_.marker([x.lat,x.lon],{title:x.nome}).on('click',function(){pick(x.id)})});
+  D.luoghi.forEach(function(x){pins[x.id]=L_.marker([x.lat,x.lon],{title:x.nome}).on('click',function(){pick(x.id)}).on('popupclose',function(){if(selId===x.id)setTimeout(function(){if(selId===x.id&&!pins[x.id].isPopupOpen())hl(null)},0)})});
+}
+var selId=null;
+function hl(id){
+  if(selId&&pins[selId]){var e0=pins[selId].getElement();if(e0){var q0=e0.querySelector('.pin');if(q0)q0.classList.remove('sel')}pins[selId].setZIndexOffset(0)}
+  selId=id;
+  if(id&&pins[id]){var e=pins[id].getElement();if(e){var q=e.querySelector('.pin');if(q)q.classList.add('sel')}pins[id].setZIndexOffset(1000)}
 }
 function pinIcon(x,n){var g=grp(x.g);return n?mk('#6e1530',String(n),''):mk(g[1],x.fav?'⭐':g[0],x.fav?'fav':'')}
 function popup(x){return '<b>'+esc(x.nome)+'</b>'+esc(catName(x.cat))+' · '+esc(x.ind)+'<br><a class="btn go" href="'+route(x)+'" target="_blank" rel="noopener">'+t('go')+' →</a>'}
@@ -833,13 +840,14 @@ function sel(id,fly){
   var el=document.getElementById('l-'+id); if(el){el.classList.add('on'); if(!fly)el.scrollIntoView({behavior:'smooth',block:'nearest'})}
   var x=byId[id];
   if(map&&x){ if(fly){map.setView([x.lat,x.lon],Math.max(map.getZoom(),17)); if(window.innerWidth<=820)document.getElementById('map').scrollIntoView({behavior:'smooth',block:'start'})}
-    pins[id].bindPopup(popup(x)).openPopup()}
+    pins[id].bindPopup(popup(x)).openPopup();hl(id)}
 }
 function drawMap(ids,numbered,keep,all){
   if(!map)return; if(line){map.removeLayer(line);line=null}
   var b=[];
   D.luoghi.forEach(function(x){var i=ids.indexOf(x.id);
     if(i>=0){pins[x.id].setIcon(pinIcon(x,numbered?i+1:0)).addTo(map);b.push([x.lat,x.lon])} else map.removeLayer(pins[x.id])});
+  if(selId&&ids.indexOf(selId)>=0)hl(selId);
   if(numbered){line=L_.polyline(ids.map(function(i){return[byId[i].lat,byId[i].lon]}),{color:'#6e1530',weight:4,opacity:.75,dashArray:'6 8'}).addTo(map)}
   else if(!all){var ref=me||[D.centro.lat,D.centro.lon];var vic=ids.map(function(i){return byId[i]}).filter(function(x){return hav(ref[0],ref[1],x.lat,x.lon)<=2.2});
     if(!me)vic=vic.filter(function(x){return x.zona==='centro'});
@@ -847,7 +855,7 @@ function drawMap(ids,numbered,keep,all){
   if(b.length&&!keep){setTimeout(function(){map.invalidateSize();map.fitBounds(b,{padding:[34,34],maxZoom:17})},0)}
 }
 // toque num pino: fica no mapa, mostra so aquele lugar logo abaixo, com botao para voltar a lista toda
-function pick(id){st.pick=id;esplora(true);var x=byId[id];pins[id].bindPopup(popup(x)).openPopup()}
+function pick(id){st.pick=id;esplora(true);var x=byId[id];pins[id].bindPopup(popup(x)).openPopup();hl(id)}
 
 // abas
 function tabs(){var h='';['esplora','itin'].forEach(function(k){h+='<button role="tab" data-tab="'+k+'" aria-selected="'+(st.tab===k)+'">'+t('tab_'+k)+'</button>'});$('#tabs').innerHTML=h}
