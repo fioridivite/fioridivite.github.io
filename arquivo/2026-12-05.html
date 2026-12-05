@@ -237,6 +237,9 @@ html{scroll-behavior:smooth}
 .menu a.on{background:var(--wine);border-color:var(--wine);color:#fff}
 .menu a.ext{border-color:var(--gold);color:var(--wine)}
 .menu a.casa{background:#fff4ec;border-color:#ff5a5f;color:#d93b40}
+.menu a.home{padding:3px 13px 3px 3px;background:var(--wine);border-color:var(--wine);color:#fff}
+.menu a.home img{width:26px;height:26px;border-radius:50%;object-fit:cover;border:2px solid #fff}
+.menu a.home span{font-size:.88rem}
 .menu a.casa.on{background:#d93b40;border-color:#d93b40;color:#fff}
 @media (min-width:760px){.menu{margin:0}.menu .mtr{justify-content:center;flex-wrap:wrap;-webkit-mask:none}}
 
@@ -258,7 +261,7 @@ html{scroll-behavior:smooth}
 <div class="date"><span>Sabato 5 dicembre 2026</span></div></div></header>
 <p class="dica">🔊 ascolta in italiano · 🇧🇷 PT / 🇬🇧 EN mostrano la traduzione</p>
 <div class="rule"></div>
-<nav class="menu" aria-label="Sezioni"><div class="mtr"><a href="#s-prime" data-s="prime"><span>🗞️</span>Prime pagine</a><a href="#s-vino" data-s="vino"><span>🍷</span>Enoteca</a><a href="#s-quaderni" data-s="quaderni"><span>📚</span>Quaderni</a><a href="#s-monte" data-s="monte"><span>🏘️</span>Montepulciano</a><a href="#s-meteo" data-s="meteo"><span>☀️</span>Meteo</a><a href="#s-cine" data-s="cine"><span>🎬</span>Cineteca</a><a href="#s-sport" data-s="sport"><span>⚽</span>Sport</a><a href="https://airbnb.com/h/casafioridivite" data-s="casa" class="casa" target="_blank" rel="noopener"><span>🏡</span>Casa Fiori di Vite</a><a href="../carta.html" class="ext"><span>📜</span>Carta dei vini</a></div></nav>
+<nav class="menu" aria-label="Sezioni"><div class="mtr"><a href="../" class="home" aria-label="Fiori di Vite"><img src="../logo_medalha.jpg" alt=""><span>← Fiori di Vite</span></a><a href="#s-prime" data-s="prime"><span>🗞️</span>Prime pagine</a><a href="#s-vino" data-s="vino"><span>🍷</span>Enoteca</a><a href="#s-quaderni" data-s="quaderni"><span>📚</span>Quaderni</a><a href="#s-monte" data-s="monte"><span>🏘️</span>Montepulciano</a><a href="#s-meteo" data-s="meteo"><span>☀️</span>Meteo</a><a href="#s-cine" data-s="cine"><span>🎬</span>Cineteca</a><a href="#s-sport" data-s="sport"><span>⚽</span>Sport</a><a href="https://airbnb.com/h/casafioridivite" data-s="casa" class="casa" target="_blank" rel="noopener"><span>🏡</span>Casa Fiori di Vite</a><a href="../carta.html" class="ext"><span>📜</span>Carta dei vini</a></div></nav>
 <div class="anc" id="s-prime"></div>
 <h2 class="st">Le Prime Pagine <small>scorri ← →</small></h2>
 <div class="car"><div class="track"><div class="slide"><article class="paper art" style="--pc:#c8102e"><div class="pname"><b>Corriere della Sera</b></div>
@@ -434,7 +437,8 @@ html{scroll-behavior:smooth}
     if(a.classList.contains('wc')) return txt(a.querySelector('h3'));
     return 'outra';
   }
-  var P = naCarta ? 'Carta · ' : '';
+  var naCapa = !!document.querySelector('.mandala');
+  var P = naCarta ? 'Carta · ' : naCapa ? 'Capa · ' : '';
   document.addEventListener('click', function(e){
     var t = e.target.closest('a,button,[role=button],summary'); if(!t) return;
     if(t.tagName === 'A'){
@@ -446,7 +450,9 @@ html{scroll-behavior:smooth}
         return ev(P + 'Saída · ' + nome);
       }
       if(t.classList.contains('cartalink')) return ev('Abriu a Carta dei vini (botão da Enoteca)');
-      if(t.classList.contains('cback')) return ev('Carta · voltou ao jornal');
+      if(t.classList.contains('cback')) return ev('Carta · voltou à capa');
+      if(t.classList.contains('home')) return ev('Voltou à capa (Gazzetta)');
+      if(t.classList.contains('sat')) return ev('Capa · ' + (t.getAttribute('aria-label') || ''));
       var m = u.pathname.match(/arquivo\/(\d{4})-(\d\d)-(\d\d)/);
       if(m) return ev('Arquivo · abriu a edição de ' + m[3] + '/' + m[2] + '/' + m[1]);
       return ev(P + 'Link · ' + (txt(t).slice(0, 40) || u.pathname));

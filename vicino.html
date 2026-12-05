@@ -683,6 +683,7 @@ header.gh .sub{font:italic 700 clamp(.95rem,3vw,1.15rem) var(--display);color:va
 .toprow{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px;margin:12px 0 0;border-bottom:1px solid var(--line)}
 nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0}
 .links{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:8px}
+.lk.home{background:var(--wine);color:#fff;padding-left:3px}.lk.home img{width:24px;height:24px;border-radius:50%;border:2px solid #fff;object-fit:cover}
 .lk{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--wine);color:var(--wine);background:var(--card);font:700 .85rem var(--ui);text-decoration:none;white-space:nowrap}
 .lk:hover{background:var(--wine);color:#fff}
 nav.tabs::-webkit-scrollbar{display:none}
@@ -768,10 +769,10 @@ footer{margin-top:18px;border-top:1px solid var(--line);padding-top:12px;font:50
 @media (max-width:560px){.toprow{flex-direction:column-reverse;align-items:stretch}.links{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:0 0 4px;gap:6px}.lk{padding:5px 9px;font-size:.78rem;gap:4px}header.gh{grid-template-columns:auto 1fr}header.gh img{width:96px;height:96px}.lang{grid-column:1/-1;grid-row:1;justify-self:end}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style><meta property="og:title" content="Vicino a Me · Fiori di Vite"><meta property="og:image" content="https://fioridivite.com/logo_medalha.jpg"></head><body><div class="wrap">
-<header class="gh"><img src="logo_medalha.jpg" alt="Fiori di Vite">
+<header class="gh"><a href="https://fioridivite.com/" aria-label="Fiori di Vite"><img src="logo_medalha.jpg" alt="Fiori di Vite"></a>
 <div><div class="eyebrow" id="t-eyebrow"></div><h1 id="t-titolo"></h1><div class="sub" id="t-sub"></div></div>
 <div class="lang" role="group" aria-label="Lingua"><button data-l="it">IT</button><button data-l="pt">PT</button><button data-l="en">EN</button><button data-l="zh">中文</button></div></header>
-<div class="bar" id="bar"><div class="toprow"><nav class="tabs" id="tabs" role="tablist"></nav><div class="links"><a href="https://fioridivite.com/" class="lk">📰 Gazzetta</a><a href="https://airbnb.com/h/casafioridivite" target="_blank" rel="noopener" class="lk">🏡 Casa Fiori di Vite</a><a href="https://fioridivite.com/carta.html" class="lk">📜 Carta dei vini</a></div></div>
+<div class="bar" id="bar"><div class="toprow"><nav class="tabs" id="tabs" role="tablist"></nav><div class="links"><a href="https://fioridivite.com/" class="lk home"><img src="https://fioridivite.com/logo_medalha.jpg" alt="">← Fiori di Vite</a><a href="https://fioridivite.com/gazzetta.html" class="lk">📰 Gazzetta</a><a href="https://airbnb.com/h/casafioridivite" target="_blank" rel="noopener" class="lk">🏡 Casa Fiori di Vite</a><a href="https://fioridivite.com/carta.html" class="lk">📜 Carta dei vini</a></div></div>
 <div class="ctrl" id="ctrl">
 <div class="row"><select id="zona" aria-label="Zona"></select><button class="chip me" id="vicino" aria-pressed="false"></button></div>
 <div class="row" id="chips"></div>
