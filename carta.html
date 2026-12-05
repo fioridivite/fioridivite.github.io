@@ -238,6 +238,9 @@ html{scroll-behavior:smooth}
 .menu a.on{background:var(--wine);border-color:var(--wine);color:#fff}
 .menu a.ext{border-color:var(--gold);color:var(--wine)}
 .menu a.casa{background:#fff4ec;border-color:#ff5a5f;color:#d93b40}
+.menu a.home{padding:3px 13px 3px 3px;background:var(--wine);border-color:var(--wine);color:#fff}
+.menu a.home img{width:26px;height:26px;border-radius:50%;object-fit:cover;border:2px solid #fff}
+.menu a.home span{font-size:.88rem}
 .menu a.casa.on{background:#d93b40;border-color:#d93b40;color:#fff}
 @media (min-width:760px){.menu{margin:0}.menu .mtr{justify-content:center;flex-wrap:wrap;-webkit-mask:none}}
 
@@ -316,7 +319,7 @@ html{scroll-behavior:smooth}
 .vuoto{text-align:center;font:italic 1rem var(--body);color:var(--muted);padding:30px 0}
 @media (max-width:620px){.cfilt{grid-template-columns:1fr;gap:10px}.cfilt .cmap{width:min(190px,55vw);margin:0 auto}}
 </style></head><body>
-<nav class="ctop"><a class="cback" href="index.html"><img src="logo.jpg" alt=""><span>← Torna al giornale</span></a></nav>
+<nav class="ctop"><a class="cback" href="index.html"><img src="logo_medalha.jpg" alt=""><span>← Fiori di Vite</span></a></nav>
 <main class="carta">
 <header class="chead"><svg class="medal" viewBox="0 32 260 152" role="img" aria-label="Fiori di Vite"><defs><linearGradient id="orom" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a5510"/><stop offset=".5" stop-color="#b08423"/><stop offset="1" stop-color="#7a5510"/></linearGradient><clipPath id="mcm"><circle cx="130" cy="122" r="54"/></clipPath><path id="arcm" d="M64.5 135.9 A67 67 0 1 1 195.5 135.9"/></defs><text style="font:700 24px 'Cormorant Garamond',Georgia,serif;letter-spacing:1.5px" fill="url(#orom)"><textPath href="#arcm" startOffset="50%" text-anchor="middle">FIORI DI VITE</textPath></text><image href="logo_medalha.jpg" x="76" y="68" width="108" height="108" clip-path="url(#mcm)" preserveAspectRatio="xMidYMid slice"/><circle cx="130" cy="122" r="55" fill="none" stroke="#c9a14a" stroke-width="4"/><circle cx="130" cy="122" r="61" fill="none" stroke="#c9a14a" stroke-width="1" opacity=".6"/></svg><h1>Carta dei vini</h1><div class="corn">🍇 · 🍷 · 🍇</div>
 <p><span>🇮🇹 Tutte le 529 denominazioni del vino italiano</span><span>🇧🇷 Todas as 529 denominações do vinho italiano</span><span>🇬🇧 All 529 Italian wine appellations</span><span class="nfatte">379 schede complete · ★ = vino del giorno</span></p></header>
@@ -5004,7 +5007,8 @@ html{scroll-behavior:smooth}
     if(a.classList.contains('wc')) return txt(a.querySelector('h3'));
     return 'outra';
   }
-  var P = naCarta ? 'Carta · ' : '';
+  var naCapa = !!document.querySelector('.mandala');
+  var P = naCarta ? 'Carta · ' : naCapa ? 'Capa · ' : '';
   document.addEventListener('click', function(e){
     var t = e.target.closest('a,button,[role=button],summary'); if(!t) return;
     if(t.tagName === 'A'){
@@ -5016,7 +5020,9 @@ html{scroll-behavior:smooth}
         return ev(P + 'Saída · ' + nome);
       }
       if(t.classList.contains('cartalink')) return ev('Abriu a Carta dei vini (botão da Enoteca)');
-      if(t.classList.contains('cback')) return ev('Carta · voltou ao jornal');
+      if(t.classList.contains('cback')) return ev('Carta · voltou à capa');
+      if(t.classList.contains('home')) return ev('Voltou à capa (Gazzetta)');
+      if(t.classList.contains('sat')) return ev('Capa · ' + (t.getAttribute('aria-label') || ''));
       var m = u.pathname.match(/arquivo\/(\d{4})-(\d\d)-(\d\d)/);
       if(m) return ev('Arquivo · abriu a edição de ' + m[3] + '/' + m[2] + '/' + m[1]);
       return ev(P + 'Link · ' + (txt(t).slice(0, 40) || u.pathname));
