@@ -1,6 +1,6 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>La Gazzetta Fiori di Vite · 2026-11-22</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=UnifrakturCook:wght@700&family=Source+Sans+3:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap"><style>*{box-sizing:border-box;margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=UnifrakturCook:wght@700&family=Source+Sans+3:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap"><style>*{box-sizing:border-box;margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}
 :root{--paper:#f6efe0;--card:#fffdf7;--ink:#1c1712;--muted:#5e4f40;--wine:#6e1530;--gold:#c9a14a;
 --red:#c8102e;--green:#2f7d32;--olive:#55633a;--line:#e3d7bf;--viola:#4b1f7a;color-scheme:light;
 --display:'Playfair Display',Georgia,serif;--black:'UnifrakturCook','Playfair Display',Georgia,serif;
@@ -26,13 +26,22 @@ h2.st{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;white-space:
 h2.st small{font:600 .85rem var(--ui);color:var(--muted);white-space:normal}
 @media (max-width:520px){h2.st small{flex-basis:100%;order:2}h2.st:after{order:1}}
 h2.st:after{content:"";flex:1;border-top:2px solid var(--ink);min-width:20px}
-.paper{background:var(--card);border:1px solid var(--line);border-top:9px solid var(--red);padding:18px 18px 16px;box-shadow:0 4px 14px rgba(60,40,20,.08)}
+.paper{background:var(--card);border:1px solid var(--line);border-top:9px solid var(--pc,var(--red));padding:18px 18px 16px;box-shadow:0 4px 14px rgba(60,40,20,.08)}
 .pname{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px}
-.pname b{font:900 1.6rem var(--display);color:var(--red)}
+.pname b{font:900 1.6rem var(--display);color:var(--pc,var(--red))}
+.car{margin:0 -4px}
+.car .track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 4px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.car .track::-webkit-scrollbar{display:none}
+.car .slide{flex:0 0 92%;scroll-snap-align:center;display:flex}
+.car .slide .paper{flex:1}
+.car .dots{display:flex;justify-content:center;gap:8px;margin-top:8px}
+.car .dot{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
+.car .dot.on{background:var(--wine);width:22px;border-radius:5px}
 .tag{font:800 .68rem var(--ui);letter-spacing:.14em;background:#efe6d2;padding:4px 8px;border-radius:3px}
-.occh{font:800 .75rem var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-top:12px}
+.occh{font:800 .75rem var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--pc,var(--red));margin-top:12px}
 .h-it{font:900 clamp(1.8rem,7vw,2.7rem)/1.06 var(--display);margin:4px 0 8px;text-wrap:balance}
 .s-it{font-size:1.05rem}
+.sint{font-size:1rem;margin:6px 0}.sl{font:800 .72rem var(--ui);letter-spacing:.1em;text-transform:uppercase;color:#7a6a55}.tq{font:600 .7rem var(--ui);color:#8a7d6b;letter-spacing:.06em;text-transform:uppercase;margin-left:6px}
 .tr{display:flex;align-items:center;gap:10px;margin:18px 0 8px;font:800 .75rem var(--ui);letter-spacing:.15em;color:var(--green)}
 .tr:before,.tr:after{content:"";flex:1;border-top:2px dashed #cbb994}
 .h-pt{font:italic 700 clamp(1.4rem,5.4vw,2rem)/1.12 var(--display);color:#3a2f25;margin:2px 0 6px;text-wrap:balance}
@@ -50,6 +59,62 @@ h2.st:after{content:"";flex:1;border-top:2px solid var(--ink);min-width:20px}
 .cad .ptl{font:800 .7rem var(--ui);letter-spacing:.14em;color:var(--green);text-transform:uppercase;margin:12px 0 2px}
 .cad h4{font:italic 700 1.15rem/1.2 var(--display);color:#3a2f25;margin-bottom:4px}
 .cad .pt{font-style:italic;color:#3a3127}
+.cine{position:relative;background:#1d1b22;color:#f4efe6;border-radius:12px;padding:22px 18px;box-shadow:0 4px 14px rgba(0,0,0,.25);overflow:hidden}
+.cine:before,.cine:after{content:"";position:absolute;left:0;right:0;height:10px;background:repeating-linear-gradient(90deg,transparent 0 6px,#f6efe0 6px 14px,transparent 14px 20px);opacity:.55}
+.cine:before{top:4px}.cine:after{bottom:4px}
+.cine .cintro{font:italic 600 .86rem/1.35 var(--ui);color:#c9a14a;text-align:center;margin:6px 0 14px;padding-bottom:10px;border-bottom:1px solid #3a3642}
+section.cine .trad .l-pt,section.cine .trad .l-en{background:rgba(255,255,255,.08);border-left-color:#c9a14a}
+section.cine .trad h4,section.cine .trad p{color:#f4efe6}
+section.cine .trad p b{color:#e0bf6a}
+.cine .ctop{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.cine .ck{flex:none;width:54px;height:48px}
+.cine .ct{flex:1;min-width:0}
+.cine .cf{font:800 .62rem var(--ui);letter-spacing:.16em;text-transform:uppercase;color:#c9a14a}
+.cine .cn{font:900 clamp(1.3rem,5vw,1.7rem)/1.1 var(--display);color:#fff}
+.cine .cm{font:600 .82rem var(--ui);color:#cfc6b8;margin-top:3px}
+.cine .lv{flex:none;align-self:flex-start;text-align:center;border:2px solid;border-radius:10px;padding:4px 8px;font:900 1.15rem/1 var(--ui)}
+.cine .lv small{display:block;font:800 .5rem var(--ui);letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
+.cine p{margin:0 0 9px;color:#ece5d8}
+.cine p b{color:#c9a14a}
+.cine .frase{background:#000;border-radius:8px;padding:12px 14px;margin:12px 0 8px;text-align:center}
+.cine .frase q{display:block;font:700 1.15rem/1.3 var(--ui);color:#ffe14d;text-shadow:0 1px 2px #000;quotes:"«" "»"}
+.cine .frase span{display:block;font:italic .85rem var(--ui);color:#bdb4a6;margin-top:5px}
+.cine .premi{display:inline-block;background:linear-gradient(90deg,#c9a14a,#e8cf85);color:#2a2008;font:800 .78rem/1.3 var(--ui);border-radius:20px;padding:4px 12px;margin:0 0 12px}
+.cine .dove{border:1px solid #4a4552;border-radius:8px;padding:8px 12px;margin:0 0 8px;font:600 .85rem/1.35 var(--ui);color:#ece5d8}
+.cine .dove b{display:block;color:#c9a14a;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}
+.cine .dl{display:flex;gap:8px;align-items:flex-start;margin-top:4px}
+.cine .dl .fl{flex:none;width:20px;height:14px;margin-top:3px;border-radius:2px}
+.cine .dove small{display:block;color:#a59c8e;font:italic .72rem var(--ui);margin-top:3px}
+.cine .trad .l-pt,.cine .trad .l-en{background:rgba(255,255,255,.08);border-left-color:#c9a14a}
+.cine .trad h4,.cine .trad p{color:#f4efe6}
+.vino{background:linear-gradient(160deg,#fffaf2,#f7e9ea);border:1px solid #e6cfd3;border-left:6px solid var(--wine);border-radius:12px;padding:16px 18px;box-shadow:0 3px 10px rgba(110,21,48,.08)}
+.vino .vtop{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.vino .bt{flex:none;width:40px;height:113px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.2))}
+.vino .mp{flex:none;width:84px;margin:0}
+.vino .mp svg{display:block;width:100%;height:auto}
+.vino .mp figcaption{text-align:center;font:800 .6rem var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--wine);margin-top:2px}
+.vino .vn{flex:1;min-width:0;font:900 clamp(1.2rem,4.8vw,1.6rem)/1.15 var(--display);color:var(--wine)}
+.vino dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.vino dl div{background:#fff;border:1px solid #ecdcdf;border-radius:8px;padding:7px 10px}
+.vino dl div:last-child:nth-child(odd){grid-column:1/-1}
+.vino dt{font:800 .62rem var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--wine)}
+.vino dd{margin:2px 0 0;font:600 .9rem/1.25 var(--ui)}
+.vino p{margin:0 0 8px}
+.vino p b{color:var(--wine)}
+.cartalink{position:relative;display:flex;width:min(100%,270px);margin:20px auto 6px;padding:9px;border-radius:12px;text-decoration:none;color:var(--wine);
+background:radial-gradient(120% 90% at 30% 20%,#8a1f3c 0,#5e1027 55%,#3e0918 100%);box-shadow:0 2px 0 #2a0610,0 4px 0 #2a0610,0 6px 8px -2px rgba(40,8,18,.3),inset 0 0 0 1px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .2s,box-shadow .2s}
+.cartalink:before{content:"";position:absolute;inset:4px;border:1.5px dashed rgba(224,191,106,.75);border-radius:9px;pointer-events:none}
+.cartalink:hover,.cartalink:active{filter:brightness(1.05)}
+.cartalink .pg{position:relative;flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;padding:10px 8px;background:#fbf5e8;box-shadow:0 1px 0 #e9dcc0,0 2px 0 #fbf5e8,0 3px 0 #e2d3b4}
+.cartalink .pgl{flex-grow:1.1;overflow:visible;border-radius:6px 0 0 6px;transform:perspective(420px) rotateY(16deg);transform-origin:100% 50%;box-shadow:-2px 1px 0 #e6d7b8,-4px 2px 0 #fbf5e8,-6px 3px 0 #e2d2b0,-8px 4px 0 #f8f0de,-10px 5px 0 #ddcca8,-13px 7px 10px rgba(40,8,18,.35);background:linear-gradient(90deg,#fbf5e8 0,#f6eedc 70%,#d9c8a4 100%)}
+.cartalink .pgr{border-radius:0 6px 6px 0;flex-direction:column;align-items:flex-start;gap:4px;background:linear-gradient(270deg,#fbf5e8 0,#f6eedc 70%,#d9c8a4 100%)}
+.cartalink .pg:after{content:"";position:absolute;inset:6px;border:1px solid rgba(201,161,74,.45);border-radius:3px;pointer-events:none}
+.cartalink .pgl:after{border-right:0}.cartalink .pgr:after{border-left:0}
+.cartalink .cmedal{width:125%;max-width:none;flex:none;height:auto;margin:-4px -12%;filter:drop-shadow(0 5px 6px rgba(60,30,10,.35))}
+.cartalink .cl1{font:italic 600 1.05rem/1 'Cormorant Garamond',Georgia,serif;color:var(--wine)}
+.cartalink .cl3{font:600 .6rem/1.3 var(--ui);color:#6b5a48}
+.cartalink .cl2{margin-top:6px;background:var(--wine);color:#fff;font:800 .62rem var(--ui);letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:20px;box-shadow:0 1px 2px rgba(110,21,48,.25);font-size:.56rem}
+.cartalink:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:12px}
 .local{display:flex;gap:14px;background:var(--card);border-left:6px solid var(--olive);padding:14px 16px;margin-bottom:12px;box-shadow:0 3px 10px rgba(60,40,20,.07)}
 .local .ic{font-size:2rem;line-height:1}
 .local>div{min-width:0}
@@ -83,63 +148,323 @@ h2.st:after{content:"";flex:1;border-top:2px solid var(--ink);min-width:20px}
 .arq h2{font:900 1.2rem var(--display);margin-bottom:6px}
 .arq ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
 .arq a{display:inline-block;font:700 .85rem var(--ui);background:#efe6d2;border-radius:16px;padding:5px 12px;text-decoration:none}
+.barra{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
+.ouvir,.tbtn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:44px;height:36px;font:700 .85rem var(--ui);color:var(--wine);background:#f3e6cf;border:1px solid #e2cfa8;border-radius:18px;padding:0 12px;cursor:pointer}
+.ouvir{font-size:1.05rem;padding:0 10px}
+.tbtn[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.tbtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.trad .l-pt,.trad .l-en{display:none}
+.show-pt .trad .l-pt,.show-en .trad .l-en{display:block;margin-top:10px;padding:10px 12px;border-left:4px solid var(--green);background:#f4f7ee;border-radius:0 6px 6px 0}
+.trad h4{font:italic 700 1.1rem/1.2 var(--display);color:#3a2f25;margin-bottom:4px}
+.trad p,.trad li{font-style:italic;color:#3a3127}
+.trad .h-pt{font-size:1.3rem}
+.viola .trad .l-pt,.viola .trad .l-en{background:rgba(255,255,255,.1);border-left-color:#d9c2ff}
+.viola .trad h4,.viola .trad li{color:#fff}
+.viola .barra .ouvir,.viola .barra .tbtn{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff}
+.tab{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:8px 10px;margin-bottom:12px}
+.tab>.l{font:800 .66rem var(--ui);letter-spacing:.16em;text-transform:uppercase;color:#d9c2ff;margin:2px 4px 6px}
+.tab table{width:100%;border-collapse:collapse;font:600 .88rem var(--ui);font-variant-numeric:tabular-nums}
+.tab th{font:800 .62rem var(--ui);letter-spacing:.12em;text-transform:uppercase;color:#d9c2ff;text-align:center;padding:2px 4px}
+.tab th:nth-child(2){text-align:left}
+.tab td{padding:6px 4px;border-top:1px solid rgba(255,255,255,.12);text-align:center}
+.tab td.p{width:1.8em;text-align:right;padding-right:8px;opacity:.8}
+.tab td.n{text-align:left;white-space:nowrap}
+.tab td.v{font-weight:800}
+.tab i{font-style:normal;font-size:.62rem;margin-left:4px;vertical-align:1px}
+.tab i.up{color:#5fd068}.tab i.dn{color:#ff6b6b}.tab i.eq{color:rgba(255,255,255,.4)}
+.tab td.fo{white-space:nowrap}
+.tab td.fo b{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin:0 1.5px}
+.tab b.fW{background:#3fb950}.tab b.fD{background:#a7a3ad}.tab b.fL{background:#f04848}
+.tab tr.fio td{background:#fff;color:#4b1f7a;font-weight:800}
+.tab tr.fio td:first-child{border-radius:4px 0 0 4px}.tab tr.fio td:last-child{border-radius:0 4px 4px 0}
+.tab tr.gap td{padding:0;line-height:.9;color:#d9c2ff;border-top:0}
+.tab tr.extra{display:none}
+.tab.aberta tr.extra{display:table-row}
+.tab.aberta tr.gap{display:none}
+.tab .exp{display:block;width:100%;margin-top:6px;background:transparent;border:1px dashed rgba(255,255,255,.35);border-radius:6px;color:#fff;font:700 .82rem var(--ui);padding:7px;cursor:pointer}
+.tab .exp:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tab .exp .b{display:none}.tab.aberta .exp .a{display:none}.tab.aberta .exp .b{display:inline}
+.tab .tn{font:600 .7rem var(--ui);opacity:.7;margin:6px 4px 0}
+.ad .cin{text-align:center;font:700 .78rem var(--ui);letter-spacing:.08em;color:var(--muted);margin:-8px 0 14px}
+.partner{margin-top:22px}
+.partner .ph{font:800 .72rem var(--ui);letter-spacing:.2em;text-transform:uppercase;color:var(--wine);text-align:center;margin-bottom:10px}
+.partner .pg{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.partner .pc{flex:0 0 calc((100% - 20px) / 3);min-width:0}@media(max-width:760px){.partner .pc{flex-basis:100%}}
+.pc{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:#fffdf8;border:1px solid #e4d6bd;border-top:5px solid var(--c);border-radius:14px;overflow:hidden;box-shadow:0 3px 10px rgba(60,30,10,.08);transition:transform .15s}
+.pc:hover{transform:translateY(-2px)}
+.pc:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pc .lg{background:#fff;height:120px;display:grid;place-items:center;padding:12px;border-bottom:1px solid #efe5d3}
+.pc .lg img{max-width:100%;max-height:96px;object-fit:contain;display:block}
+.pc .pt{display:flex;flex-direction:column;gap:4px;padding:12px 14px 14px;flex:1}
+.pc small{font:700 .66rem var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.pc em{font:italic 1rem/1.3 var(--body)}
+.pc .loc{display:flex;align-items:center;gap:6px;font:700 .82rem var(--ui);color:var(--ink);margin-top:2px}
+.pc .fl{width:20px;height:14px;flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.pc .igi{width:15px;height:15px;flex:none}
+.pc .inf{font:600 .76rem/1.4 var(--ui);color:var(--muted)}
+.pc .ig{align-self:flex-start;margin-top:auto;padding-top:6px}
+.pc .ig span{display:inline-flex;align-items:center;gap:6px;font:700 .74rem var(--ui);color:#fff;background:var(--c);border-radius:999px;padding:5px 12px;overflow-wrap:anywhere}
+.dica{text-align:center;font:600 .8rem var(--ui);color:var(--muted);margin-top:6px}
+.ouvir.on{background:var(--wine);color:#fff;border-color:var(--wine)}
+.ouvir:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .foot{margin-top:20px;font:.75rem/1.5 var(--ui);color:var(--muted);text-align:center}
 @media (prefers-reduced-motion:no-preference){.share button{transition:transform .15s}.share button:active{transform:scale(.96)}}
+
+/* meteo */
+.meteo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.meteo .mgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;align-items:center}
+.meteo .mmap svg{width:100%;height:auto;display:block}
+.meteo .mk{font:800 12px var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--wine);margin-bottom:8px}
+.meteo .mo{display:flex;gap:10px;align-items:center;background:#fbf4e4;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.meteo .mi{font-size:46px;line-height:1}
+.meteo .mo b{display:block;font:700 12px var(--ui);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.meteo .mc{display:block;font:600 16px var(--body)}
+.meteo .mt{font:800 26px var(--ui)}
+.meteo i{font-style:normal}.meteo .mx{color:#b3261e}.meteo .mn{color:#2c5d8f}
+.meteo .md{margin-top:8px;font:15px var(--body);color:var(--ink)}
+.meteo .md b{font-family:var(--ui)}
+.meteo .mleg{margin-top:10px;font:600 13px var(--ui);color:var(--muted)}
+.meteo .mf{display:block;margin-top:4px;font:12px var(--ui);color:var(--muted)}
+@media(max-width:560px){.meteo .mgrid{grid-template-columns:1fr}.meteo .mmap{max-width:420px;margin:0 auto}}
+
+/* menu delle sezioni */
+html{scroll-behavior:smooth}
+.anc{scroll-margin-top:58px;height:0}
+.menu{position:sticky;top:0;z-index:50;margin:0 -16px;padding:8px 0;background:rgba(246,239,224,.96);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.menu.su{box-shadow:0 4px 10px -6px rgba(60,30,10,.35)}
+.menu .mtr{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 16px;scroll-padding:0 16px;-webkit-mask:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 22px),transparent)}
+.menu .mtr::-webkit-scrollbar{display:none}
+.menu a{flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 .88rem var(--ui);text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.menu a span{font-size:1rem;line-height:1}
+.menu a.on{background:var(--wine);border-color:var(--wine);color:#fff}
+.menu a.ext{border-color:var(--gold);color:var(--wine)}
+.menu a.casa{background:#fff4ec;border-color:#ff5a5f;color:#d93b40}
+.menu a.home{padding:3px 13px 3px 3px;background:var(--wine);border-color:var(--wine);color:#fff}
+.menu a.home img{width:26px;height:26px;border-radius:50%;object-fit:cover;border:2px solid #fff}
+.menu a.home span{font-size:.88rem}
+.menu a.casa.on{background:#d93b40;border-color:#d93b40;color:#fff}
+@media (min-width:760px){.menu{margin:0}.menu .mtr{justify-content:center;flex-wrap:wrap;-webkit-mask:none}}
+
+/* instagram sotto la data */
+.igbar{display:inline-flex;align-items:center;gap:6px;color:var(--wine);text-decoration:none;text-transform:none;letter-spacing:.02em}
+.igbar .iglogo{width:17px;height:17px;flex:none}
+.igbar b{font:800 .8rem var(--ui)}
+.top{align-items:center}
+
+/* sport generico */
+.viola.azzurro{background:linear-gradient(135deg,#0b4f9c,#06264d)}
+.viola.azzurro li b{color:#bfe0ff}
+.viola.azzurro .sa{margin-top:16px}
 </style></head><body>
 <div class="wrap">
-<div class="top"><span>Anno I · N. 1</span><span>Montepulciano · Toscana</span></div>
+<div class="top"><span>Anno I · N. 1</span><a class="igbar" href="https://www.instagram.com/fioridivite/" target="_blank" rel="noopener"><svg class="iglogo" viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="igg" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="32" height="32" rx="8" fill="url(#igg)"/><rect x="7" y="7" width="18" height="18" rx="5.5" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="16" cy="16" r="4.4" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="21.6" cy="10.4" r="1.4" fill="#fff"/></svg><b>@fioridivite</b></a></div>
 <header class="mast"><img src="../logo.jpg" alt="Logo Fiori di Vite">
-<div class="t"><h1>La Gazzetta Fiori di Vite</h1><div class="sub">O jornal da Itália, em italiano e português</div>
+<div class="t"><h1>La Gazzetta Fiori di Vite</h1><div class="sub">Il giornale dall'Italia · italiano, portoghese, inglese</div>
 <div class="date"><span>Domenica 22 novembre 2026</span></div></div></header>
+<p class="dica">🔊 ascolta in italiano · 🇧🇷 PT / 🇬🇧 EN mostrano la traduzione</p>
 <div class="rule"></div>
+<nav class="menu" aria-label="Sezioni"><div class="mtr"><a href="../" class="home" aria-label="Fiori di Vite"><img src="../logo_medalha.jpg" alt=""><span>← Fiori di Vite</span></a><a href="#s-prime" data-s="prime"><span>🗞️</span>Prime pagine</a><a href="#s-quaderni" data-s="quaderni"><span>📚</span>Quaderni</a><a href="#s-monte" data-s="monte"><span>🏘️</span>Montepulciano</a><a href="#s-sport" data-s="sport"><span>⚽</span>Sport</a><a href="https://airbnb.com/h/casafioridivite" data-s="casa" class="casa" target="_blank" rel="noopener"><span>🏡</span>Casa Fiori di Vite</a><a href="../carta.html" class="ext"><span>📜</span>Carta dei vini</a><a href="../oli.html" class="ext"><span><svg viewBox="0 0 20 20" width="16" height="16" style="vertical-align:-3px" aria-hidden="true"><path d="M3 17C7 13 10 9 15 3" stroke="#55633a" stroke-width="1.4" fill="none"/><ellipse cx="7" cy="9" rx="4" ry="1.6" transform="rotate(-50 7 9)" fill="#7d8a3c"/><ellipse cx="12" cy="13" rx="3.4" ry="4.4" transform="rotate(-30 12 13)" fill="#4e5a22"/></svg></span>Carta degli oli</a><a href="../vicino.html" class="ext"><span>📍</span>Vicino a Me</a></div></nav>
+<div class="anc" id="s-prime"></div>
+<h2 class="st">La Prima Pagina <small>Corriere della Sera</small></h2>
+<article class="paper art" style="--pc:#c8102e"><div class="pname"><b>Corriere della Sera</b> <span class="tq">titolo di prima pagina</span></div>
+<h3 class="h-it">«De Gennaro, suicidio choc»</h3>
+<div class="barra"><button type="button" class="ouvir" data-t="De Gennaro, suicidio choc" aria-label="Ascolta in italiano" title="Ascolta in italiano">🔊</button><button type="button" class="tbtn" data-lang="pt" aria-pressed="false">🇧🇷 PT</button><button type="button" class="tbtn" data-lang="en" aria-pressed="false">🇬🇧 EN</button></div>
+<div class="trad"><div class="l-pt"><h4 class="h-pt">«De Gennaro, suicídio chocante»</h4></div><div class="l-en" lang="en"><h4 class="h-pt">«De Gennaro, suicídio chocante»</h4></div></div></article>
 
-<h2 class="st">La Prima Pagina <small>Capa do Corriere della Sera</small></h2>
-<article class="paper"><div class="pname"><b>Corriere della Sera</b><span class="tag">ITALIANO</span></div>
-<div class="occh">La morte e i misteri</div><h3 class="h-it">De Gennaro, suicidio choc</h3><p class="s-it">L&#x27;ex capo della polizia si è sparato con la sua pistola, lasciando biglietti per i familiari e documenti. Era indagato per il depistaggio su via D&#x27;Amelio. Meloni: sconvolta. Mattarella telefona al fratello.</p>
-<div class="tr">🇧🇷 TRADUÇÃO</div><div class="occh">A morte e os mistérios</div><h4 class="h-pt">De Gennaro, suicídio chocante</h4><p class="s-pt">O ex-chefe da polícia atirou em si mesmo com a própria pistola, deixando bilhetes para os familiares e documentos. Ele era investigado por desvio de investigação no caso da via D&#x27;Amelio. Meloni: abalada. Mattarella telefona ao irmão.</p><div class="sec"><div>🇮🇹 <b>L&#x27;ultima giornata.</b> Sapeva, Gianni De Gennaro, che l&#x27;inchiesta avviata dalla Procura di Caltanissetta per depistaggio non si sarebbe fermata.</div>
-      <div class="pt">🇧🇷 <b>O último dia.</b> Gianni De Gennaro sabia que a investigação aberta pela Procuradoria de Caltanissetta por desvio de investigação não iria parar.</div></div></article>
+<div class="anc" id="s-vino"></div>
 
-<h2 class="st">I Quaderni <small>Os cadernos do dia</small></h2>
-<div class="cads"><article class="cad" style="--c:#0f5c7a"><header><span>💶</span><b>Economia</b><small>Economia</small></header>
+<div class="anc" id="s-quaderni"></div><h2 class="st">I Quaderni</h2>
+<div class="cads"><article class="cad art" style="--c:#0f5c7a"><header><span>💶</span><b>Economia</b></header>
       <div class="bd"><div class="src">Il Corriere Nazionale / New Media European Press · 15/11</div>
-      <h3>🇮🇹 Dallo spread all&#x27;occupazione, così l&#x27;Italia ha riconquistato la fiducia dei mercati</h3><p>Lo spread BTP-Bund è sceso da circa 210 punti base di fine 2022 a circa 114 il 3 novembre 2026. Gli occupati sono 24 milioni e 328mila a settembre, con un tasso di occupazione del 63%. Restano i nodi: debito al 136,7% del PIL e salari reali ancora sotto i livelli del 2021.</p>
-      <div class="ptl">🇧🇷 Em português</div><h4>Do spread ao emprego, assim a Itália reconquistou a confiança dos mercados</h4><p class="pt">O spread entre os títulos italianos e alemães caiu de cerca de 210 pontos no fim de 2022 para cerca de 114 em 3 de novembro de 2026. Os empregados somam 24 milhões e 328 mil em setembro, com taxa de emprego de 63%. Os problemas continuam: dívida de 136,7% do PIB e salários reais ainda abaixo do nível de 2021.</p></div></article><article class="cad" style="--c:#8a1c1c"><header><span>🏛️</span><b>Politica</b><small>Política</small></header>
+      <h3>Dallo spread all&#x27;occupazione, così l&#x27;Italia ha riconquistato la fiducia dei mercati</h3><p>Lo spread BTP-Bund è sceso da circa 210 punti base di fine 2022 a circa 114 il 3 novembre 2026. Gli occupati sono 24 milioni e 328mila a settembre, con un tasso di occupazione del 63%. Restano i nodi: debito al 136,7% del PIL e salari reali ancora sotto i livelli del 2021.</p><div class="barra"><button type="button" class="ouvir" data-t="Dallo spread all&#x27;occupazione, così l&#x27;Italia ha riconquistato la fiducia dei mercati. Lo spread BTP-Bund è sceso da circa 210 punti base di fine 2022 a circa 114 il 3 novembre 2026. Gli occupati sono 24 milioni e 328mila a settembre, con un tasso di occupazione del 63%. Restano i nodi: debito al 136,7% del PIL e salari reali ancora sotto i livelli del 2021" aria-label="Ascolta in italiano" title="Ascolta in italiano">🔊</button><button type="button" class="tbtn" data-lang="pt" aria-pressed="false">🇧🇷 PT</button><button type="button" class="tbtn" data-lang="en" aria-pressed="false">🇬🇧 EN</button></div>
+      <div class="trad"><div class="l-pt"><h4>Do spread ao emprego, assim a Itália reconquistou a confiança dos mercados</h4><p>O spread entre os títulos italianos e alemães caiu de cerca de 210 pontos no fim de 2022 para cerca de 114 em 3 de novembro de 2026. Os empregados somam 24 milhões e 328 mil em setembro, com taxa de emprego de 63%. Os problemas continuam: dívida de 136,7% do PIB e salários reais ainda abaixo do nível de 2021.</p></div><div class="l-en" lang="en"><h4>Do spread ao emprego, assim a Itália reconquistou a confiança dos mercados</h4><p>O spread entre os títulos italianos e alemães caiu de cerca de 210 pontos no fim de 2022 para cerca de 114 em 3 de novembro de 2026. Os empregados somam 24 milhões e 328 mil em setembro, com taxa de emprego de 63%. Os problemas continuam: dívida de 136,7% do PIB e salários reais ainda abaixo do nível de 2021.</p></div></div></div></article><article class="cad art" style="--c:#8a1c1c"><header><span>🏛️</span><b>Politica</b></header>
       <div class="bd"><div class="src">QuiFinanza · sondaggio SWG per La7 · 18/11</div>
-      <h3>🇮🇹 Sondaggi politici, Meloni perde terreno: Campo largo in testa fra le coalizioni</h3><p>Secondo SWG il centrosinistra è al 44,9% e il centrodestra al 43,6%. Fratelli d&#x27;Italia scende al 28,6%, il PD è al 20,7% e il M5S al 12,5%. Il Campo largo ha anche vinto il seggio alla Camera nelle suppletive di Chieti con Luciano D&#x27;Amico.</p>
-      <div class="ptl">🇧🇷 Em português</div><h4>Pesquisas eleitorais: Meloni perde terreno e a centro-esquerda lidera entre as coalizões</h4><p class="pt">Segundo o instituto SWG, a centro-esquerda tem 44,9% e a centro-direita 43,6%. O partido Fratelli d&#x27;Italia cai para 28,6%, o PD tem 20,7% e o M5S 12,5%. A coalizão de centro-esquerda também venceu a eleição suplementar para a Câmara em Chieti, com Luciano D&#x27;Amico.</p></div></article><article class="cad" style="--c:#3b3631"><header><span>🚨</span><b>Cronaca</b><small>Policial</small></header>
+      <h3>Sondaggi politici, Meloni perde terreno: Campo largo in testa fra le coalizioni</h3><p>Secondo SWG il centrosinistra è al 44,9% e il centrodestra al 43,6%. Fratelli d&#x27;Italia scende al 28,6%, il PD è al 20,7% e il M5S al 12,5%. Il Campo largo ha anche vinto il seggio alla Camera nelle suppletive di Chieti con Luciano D&#x27;Amico.</p><div class="barra"><button type="button" class="ouvir" data-t="Sondaggi politici, Meloni perde terreno: Campo largo in testa fra le coalizioni. Secondo SWG il centrosinistra è al 44,9% e il centrodestra al 43,6%. Fratelli d&#x27;Italia scende al 28,6%, il PD è al 20,7% e il M5S al 12,5%. Il Campo largo ha anche vinto il seggio alla Camera nelle suppletive di Chieti con Luciano D&#x27;Amico" aria-label="Ascolta in italiano" title="Ascolta in italiano">🔊</button><button type="button" class="tbtn" data-lang="pt" aria-pressed="false">🇧🇷 PT</button><button type="button" class="tbtn" data-lang="en" aria-pressed="false">🇬🇧 EN</button></div>
+      <div class="trad"><div class="l-pt"><h4>Pesquisas eleitorais: Meloni perde terreno e a centro-esquerda lidera entre as coalizões</h4><p>Segundo o instituto SWG, a centro-esquerda tem 44,9% e a centro-direita 43,6%. O partido Fratelli d&#x27;Italia cai para 28,6%, o PD tem 20,7% e o M5S 12,5%. A coalizão de centro-esquerda também venceu a eleição suplementar para a Câmara em Chieti, com Luciano D&#x27;Amico.</p></div><div class="l-en" lang="en"><h4>Pesquisas eleitorais: Meloni perde terreno e a centro-esquerda lidera entre as coalizões</h4><p>Segundo o instituto SWG, a centro-esquerda tem 44,9% e a centro-direita 43,6%. O partido Fratelli d&#x27;Italia cai para 28,6%, o PD tem 20,7% e o M5S 12,5%. A coalizão de centro-esquerda também venceu a eleição suplementar para a Câmara em Chieti, com Luciano D&#x27;Amico.</p></div></div></div></article><article class="cad art" style="--c:#3b3631"><header><span>🚨</span><b>Cronaca</b></header>
       <div class="bd"><div class="src">La Nazione · 22/11</div>
-      <h3>🇮🇹 «Ho la coscienza a posto. L&#x27;archivio? Distrutto tutto»: le intercettazioni di De Gennaro</h3><p>Le intercettazioni della Procura di Caltanissetta raccontano gli ultimi mesi dell&#x27;ex capo della Polizia, morto suicida il 21 novembre in Maremma. Il 3 novembre la gip aveva respinto la richiesta di arresti domiciliari; la Procura ha fatto appello il 12 novembre. Al centro dell&#x27;inchiesta, l&#x27;agenda rossa di Paolo Borsellino.</p>
-      <div class="ptl">🇧🇷 Em português</div><h4>&quot;Tenho a consciência tranquila. O arquivo? Destruí tudo&quot;: as escutas de De Gennaro</h4><p class="pt">As escutas da Procuradoria de Caltanissetta contam os últimos meses do ex-chefe da Polícia, que se suicidou em 21 de novembro na Maremma. Em 3 de novembro a juíza havia negado o pedido de prisão domiciliar, e a Procuradoria recorreu em 12 de novembro. No centro da investigação está a agenda vermelha do juiz Paolo Borsellino.</p></div></article><article class="cad" style="--c:#a85a17"><header><span>🧳</span><b>Turismo</b><small>Turismo</small></header>
+      <h3>«Ho la coscienza a posto. L&#x27;archivio? Distrutto tutto»: le intercettazioni di De Gennaro</h3><p>Le intercettazioni della Procura di Caltanissetta raccontano gli ultimi mesi dell&#x27;ex capo della Polizia, morto suicida il 21 novembre in Maremma. Il 3 novembre la gip aveva respinto la richiesta di arresti domiciliari; la Procura ha fatto appello il 12 novembre. Al centro dell&#x27;inchiesta, l&#x27;agenda rossa di Paolo Borsellino.</p><div class="barra"><button type="button" class="ouvir" data-t="«Ho la coscienza a posto. L&#x27;archivio? Distrutto tutto»: le intercettazioni di De Gennaro. Le intercettazioni della Procura di Caltanissetta raccontano gli ultimi mesi dell&#x27;ex capo della Polizia, morto suicida il 21 novembre in Maremma. Il 3 novembre la gip aveva respinto la richiesta di arresti domiciliari; la Procura ha fatto appello il 12 novembre. Al centro dell&#x27;inchiesta, l&#x27;agenda rossa di Paolo Borsellino" aria-label="Ascolta in italiano" title="Ascolta in italiano">🔊</button><button type="button" class="tbtn" data-lang="pt" aria-pressed="false">🇧🇷 PT</button><button type="button" class="tbtn" data-lang="en" aria-pressed="false">🇬🇧 EN</button></div>
+      <div class="trad"><div class="l-pt"><h4>&quot;Tenho a consciência tranquila. O arquivo? Destruí tudo&quot;: as escutas de De Gennaro</h4><p>As escutas da Procuradoria de Caltanissetta contam os últimos meses do ex-chefe da Polícia, que se suicidou em 21 de novembro na Maremma. Em 3 de novembro a juíza havia negado o pedido de prisão domiciliar, e a Procuradoria recorreu em 12 de novembro. No centro da investigação está a agenda vermelha do juiz Paolo Borsellino.</p></div><div class="l-en" lang="en"><h4>&quot;Tenho a consciência tranquila. O arquivo? Destruí tudo&quot;: as escutas de De Gennaro</h4><p>As escutas da Procuradoria de Caltanissetta contam os últimos meses do ex-chefe da Polícia, que se suicidou em 21 de novembro na Maremma. Em 3 de novembro a juíza havia negado o pedido de prisão domiciliar, e a Procuradoria recorreu em 12 de novembro. No centro da investigação está a agenda vermelha do juiz Paolo Borsellino.</p></div></div></div></article><article class="cad art" style="--c:#a85a17"><header><span>🧳</span><b>Turismo</b></header>
       <div class="bd"><div class="src">gonews.it · TravelNoStop · 03/11</div>
-      <h3>🇮🇹 Affitti brevi, la Toscana restringe i Comuni che possono introdurre limiti</h3><p>Il Consiglio regionale ha approvato la modifica al Testo unico del turismo (l.r. 61/2024): solo i 91 Comuni Istat ad alta densità turistica e i capoluoghi di provincia potranno fissare criteri e limiti alle locazioni turistiche brevi. Annullata l&#x27;estensione di giugno ad altri 74 Comuni, dopo i rilievi del Governo.</p>
-      <div class="ptl">🇧🇷 Em português</div><h4>Aluguel por temporada: a Toscana reduz os municípios que podem impor limites</h4><p class="pt">O Conselho Regional aprovou a mudança no Texto Único do Turismo (lei 61/2024): só os 91 municípios de alta densidade turística segundo o Istat e as capitais de província poderão fixar critérios e limites aos aluguéis turísticos curtos. Foi anulada a ampliação de junho para outros 74 municípios, após objeções do Governo.</p></div></article><article class="cad" style="--c:#3f6b2a"><header><span>🏠</span><b>Immobiliare</b><small>Imobiliário</small></header>
+      <h3>Affitti brevi, la Toscana restringe i Comuni che possono introdurre limiti</h3><p>Il Consiglio regionale ha approvato la modifica al Testo unico del turismo (l.r. 61/2024): solo i 91 Comuni Istat ad alta densità turistica e i capoluoghi di provincia potranno fissare criteri e limiti alle locazioni turistiche brevi. Annullata l&#x27;estensione di giugno ad altri 74 Comuni, dopo i rilievi del Governo.</p><div class="barra"><button type="button" class="ouvir" data-t="Affitti brevi, la Toscana restringe i Comuni che possono introdurre limiti. Il Consiglio regionale ha approvato la modifica al Testo unico del turismo (l.r. 61/2024): solo i 91 Comuni Istat ad alta densità turistica e i capoluoghi di provincia potranno fissare criteri e limiti alle locazioni turistiche brevi. Annullata l&#x27;estensione di giugno ad altri 74 Comuni, dopo i rilievi del Governo" aria-label="Ascolta in italiano" title="Ascolta in italiano">🔊</button><button type="button" class="tbtn" data-lang="pt" aria-pressed="false">🇧🇷 PT</button><button type="button" class="tbtn" data-lang="en" aria-pressed="false">🇬🇧 EN</button></div>
+      <div class="trad"><div class="l-pt"><h4>Aluguel por temporada: a Toscana reduz os municípios que podem impor limites</h4><p>O Conselho Regional aprovou a mudança no Texto Único do Turismo (lei 61/2024): só os 91 municípios de alta densidade turística segundo o Istat e as capitais de província poderão fixar critérios e limites aos aluguéis turísticos curtos. Foi anulada a ampliação de junho para outros 74 municípios, após objeções do Governo.</p></div><div class="l-en" lang="en"><h4>Aluguel por temporada: a Toscana reduz os municípios que podem impor limites</h4><p>O Conselho Regional aprovou a mudança no Texto Único do Turismo (lei 61/2024): só os 91 municípios de alta densidade turística segundo o Istat e as capitais de província poderão fixar critérios e limites aos aluguéis turísticos curtos. Foi anulada a ampliação de junho para outros 74 municípios, após objeções do Governo.</p></div></div></div></article><article class="cad art" style="--c:#3f6b2a"><header><span>🏠</span><b>Immobiliare</b></header>
       <div class="bd"><div class="src">QuiFinanza · Immobiliare.it Insights · 04/11</div>
-      <h3>🇮🇹 Prezzi delle case in aumento del 5%, i single possono permettersi il 28% degli immobili</h3><p>A ottobre 2026 il prezzo medio richiesto è salito del 5% in un anno, a 2.229 euro al metro quadro. Gli affitti crescono del 5,6%, a 15,1 euro al metro quadro, con il Centro Italia in testa (+9,3%). Un single con reddito medio può permettersi il 28,3% delle case del proprio Comune, una coppia il 54%.</p>
-      <div class="ptl">🇧🇷 Em português</div><h4>Preço das casas sobe 5%, e quem mora sozinho só consegue pagar 28% dos imóveis</h4><p class="pt">Em outubro de 2026 o preço médio pedido subiu 5% em um ano, para 2.229 euros por metro quadrado. Os aluguéis sobem 5,6%, para 15,1 euros por metro quadrado, com o Centro da Itália na liderança (+9,3%). Uma pessoa sozinha com renda média consegue comprar 28,3% das casas da sua cidade, um casal 54%.</p></div></article></div>
+      <h3>Prezzi delle case in aumento del 5%, i single possono permettersi il 28% degli immobili</h3><p>A ottobre 2026 il prezzo medio richiesto è salito del 5% in un anno, a 2.229 euro al metro quadro. Gli affitti crescono del 5,6%, a 15,1 euro al metro quadro, con il Centro Italia in testa (+9,3%). Un single con reddito medio può permettersi il 28,3% delle case del proprio Comune, una coppia il 54%.</p><div class="barra"><button type="button" class="ouvir" data-t="Prezzi delle case in aumento del 5%, i single possono permettersi il 28% degli immobili. A ottobre 2026 il prezzo medio richiesto è salito del 5% in un anno, a 2.229 euro al metro quadro. Gli affitti crescono del 5,6%, a 15,1 euro al metro quadro, con il Centro Italia in testa (+9,3%). Un single con reddito medio può permettersi il 28,3% delle case del proprio Comune, una coppia il 54%" aria-label="Ascolta in italiano" title="Ascolta in italiano">🔊</button><button type="button" class="tbtn" data-lang="pt" aria-pressed="false">🇧🇷 PT</button><button type="button" class="tbtn" data-lang="en" aria-pressed="false">🇬🇧 EN</button></div>
+      <div class="trad"><div class="l-pt"><h4>Preço das casas sobe 5%, e quem mora sozinho só consegue pagar 28% dos imóveis</h4><p>Em outubro de 2026 o preço médio pedido subiu 5% em um ano, para 2.229 euros por metro quadrado. Os aluguéis sobem 5,6%, para 15,1 euros por metro quadrado, com o Centro da Itália na liderança (+9,3%). Uma pessoa sozinha com renda média consegue comprar 28,3% das casas da sua cidade, um casal 54%.</p></div><div class="l-en" lang="en"><h4>Preço das casas sobe 5%, e quem mora sozinho só consegue pagar 28% dos imóveis</h4><p>Em outubro de 2026 o preço médio pedido subiu 5% em um ano, para 2.229 euros por metro quadrado. Os aluguéis sobem 5,6%, para 15,1 euros por metro quadrado, com o Centro da Itália na liderança (+9,3%). Uma pessoa sozinha com renda média consegue comprar 28,3% das casas da sua cidade, um casal 54%.</p></div></div></div></article></div>
 
-<h2 class="st">Montepulciano <small>Turismo e notícias da cidade</small></h2>
-<article class="local"><div class="ic">🎄</div><div>
-      <div class="src">Comune di Montepulciano · 13/11</div><h3>Natale a Montepulciano: è aperto il mercatino</h3><h4>Natal em Montepulciano: o mercadinho está aberto</h4>
-      <p>Começou ontem a 13ª edição, que vai até 6 de janeiro: mais de 65 casinhas de madeira entre a Piazza Grande e a via San Donato, das 10h30 às 19h30, com entrada grátis. Tem o Castelo do Papai Noel na Fortezza e a Christmas Terrace no Palazzo Ricci com o Consórcio do Vino Nobile. Ônibus gratuitos nos dias de maior movimento.</p></div></article><article class="local"><div class="ic">🎷</div><div>
-      <div class="src">Gazzetta di Siena · 02/11</div><h3>Stagione &quot;Ascolti&quot;: stasera &quot;Gershwin in Blue&quot;</h3><h4>Temporada &quot;Ascolti&quot;: hoje à noite &quot;Gershwin in Blue&quot;</h4>
-      <p>A temporada musical da Fundação Cantiere Internazionale d&#x27;Arte tem sete concertos gratuitos até maio. Hoje, 22, o Instituto H. W. Henze apresenta &quot;Gershwin in Blue&quot;. Em 3 de dezembro, retrato musical de Piero Calamandrei com Tomaso Montanari, e em 20 de dezembro o Concerto de Natal. Lugares livres, sem reserva.</p></div></article><article class="local"><div class="ic">💜</div><div>
-      <div class="src">SienaPost · 20/11</div><h3>Cinque giorni contro la violenza sulle donne</h3><h4>Cinco dias contra a violência contra as mulheres</h4>
-      <p>De 24 a 28 de novembro, debates, mostras, cinema e teatro. Destaques: debate &quot;Donne e potere&quot; dia 24 às 18h30 no Ex Macelli e o espetáculo &quot;Note dolenti&quot; dia 28 às 21h no Teatro Poliziano, com renda doada à associação Amica Donna.</p></div></article><article class="local"><div class="ic">♻️</div><div>
-      <div class="src">Gazzetta di Siena · 05/11</div><h3>Rifiuti: arrivano i cassonetti con la tessera</h3><h4>Lixo: chegam as lixeiras com cartão</h4>
-      <p>A coleta seletiva subiu de 56% para quase 73%. A partir de março de 2027, as lixeiras de Abbadia, Acquaviva, Gracciano, Montepulciano Stazione e Valiano só abrem com o cartão 6Card da TARI, e o vidro passa a ser recolhido separado. Reunião pública dia 26/11 às 18h no Centro Cívico de Acquaviva.</p></div></article>
+<div class="anc" id="s-monte"></div><h2 class="st">Montepulciano <small>e dintorni</small></h2>
+<article class="local art"><div class="ic">🎄</div><div>
+      <div class="src">Comune di Montepulciano · 13/11</div><h3>Natale a Montepulciano: è aperto il mercatino</h3><div class="barra"><button type="button" class="ouvir" data-t="Natale a Montepulciano: è aperto il mercatino" aria-label="Ascolta in italiano" title="Ascolta in italiano">🔊</button><button type="button" class="tbtn" data-lang="pt" aria-pressed="false">🇧🇷 PT</button><button type="button" class="tbtn" data-lang="en" aria-pressed="false">🇬🇧 EN</button></div>
+      <div class="trad"><div class="l-pt"><h4>Natal em Montepulciano: o mercadinho está aberto</h4><p>Começou ontem a 13ª edição, que vai até 6 de janeiro: mais de 65 casinhas de madeira entre a Piazza Grande e a via San Donato, das 10h30 às 19h30, com entrada grátis. Tem o Castelo do Papai Noel na Fortezza e a Christmas Terrace no Palazzo Ricci com o Consórcio do Vino Nobile. Ônibus gratuitos nos dias de maior movimento.</p></div><div class="l-en" lang="en"><h4>Natal em Montepulciano: o mercadinho está aberto</h4><p>Começou ontem a 13ª edição, que vai até 6 de janeiro: mais de 65 casinhas de madeira entre a Piazza Grande e a via San Donato, das 10h30 às 19h30, com entrada grátis. Tem o Castelo do Papai Noel na Fortezza e a Christmas Terrace no Palazzo Ricci com o Consórcio do Vino Nobile. Ônibus gratuitos nos dias de maior movimento.</p></div></div></div></article><article class="local art"><div class="ic">🎷</div><div>
+      <div class="src">Gazzetta di Siena · 02/11</div><h3>Stagione &quot;Ascolti&quot;: stasera &quot;Gershwin in Blue&quot;</h3><div class="barra"><button type="button" class="ouvir" data-t="Stagione &quot;Ascolti&quot;: stasera &quot;Gershwin in Blue&quot;" aria-label="Ascolta in italiano" title="Ascolta in italiano">🔊</button><button type="button" class="tbtn" data-lang="pt" aria-pressed="false">🇧🇷 PT</button><button type="button" class="tbtn" data-lang="en" aria-pressed="false">🇬🇧 EN</button></div>
+      <div class="trad"><div class="l-pt"><h4>Temporada &quot;Ascolti&quot;: hoje à noite &quot;Gershwin in Blue&quot;</h4><p>A temporada musical da Fundação Cantiere Internazionale d&#x27;Arte tem sete concertos gratuitos até maio. Hoje, 22, o Instituto H. W. Henze apresenta &quot;Gershwin in Blue&quot;. Em 3 de dezembro, retrato musical de Piero Calamandrei com Tomaso Montanari, e em 20 de dezembro o Concerto de Natal. Lugares livres, sem reserva.</p></div><div class="l-en" lang="en"><h4>Temporada &quot;Ascolti&quot;: hoje à noite &quot;Gershwin in Blue&quot;</h4><p>A temporada musical da Fundação Cantiere Internazionale d&#x27;Arte tem sete concertos gratuitos até maio. Hoje, 22, o Instituto H. W. Henze apresenta &quot;Gershwin in Blue&quot;. Em 3 de dezembro, retrato musical de Piero Calamandrei com Tomaso Montanari, e em 20 de dezembro o Concerto de Natal. Lugares livres, sem reserva.</p></div></div></div></article><article class="local art"><div class="ic">💜</div><div>
+      <div class="src">SienaPost · 20/11</div><h3>Cinque giorni contro la violenza sulle donne</h3><div class="barra"><button type="button" class="ouvir" data-t="Cinque giorni contro la violenza sulle donne" aria-label="Ascolta in italiano" title="Ascolta in italiano">🔊</button><button type="button" class="tbtn" data-lang="pt" aria-pressed="false">🇧🇷 PT</button><button type="button" class="tbtn" data-lang="en" aria-pressed="false">🇬🇧 EN</button></div>
+      <div class="trad"><div class="l-pt"><h4>Cinco dias contra a violência contra as mulheres</h4><p>De 24 a 28 de novembro, debates, mostras, cinema e teatro. Destaques: debate &quot;Donne e potere&quot; dia 24 às 18h30 no Ex Macelli e o espetáculo &quot;Note dolenti&quot; dia 28 às 21h no Teatro Poliziano, com renda doada à associação Amica Donna.</p></div><div class="l-en" lang="en"><h4>Cinco dias contra a violência contra as mulheres</h4><p>De 24 a 28 de novembro, debates, mostras, cinema e teatro. Destaques: debate &quot;Donne e potere&quot; dia 24 às 18h30 no Ex Macelli e o espetáculo &quot;Note dolenti&quot; dia 28 às 21h no Teatro Poliziano, com renda doada à associação Amica Donna.</p></div></div></div></article><article class="local art"><div class="ic">♻️</div><div>
+      <div class="src">Gazzetta di Siena · 05/11</div><h3>Rifiuti: arrivano i cassonetti con la tessera</h3><div class="barra"><button type="button" class="ouvir" data-t="Rifiuti: arrivano i cassonetti con la tessera" aria-label="Ascolta in italiano" title="Ascolta in italiano">🔊</button><button type="button" class="tbtn" data-lang="pt" aria-pressed="false">🇧🇷 PT</button><button type="button" class="tbtn" data-lang="en" aria-pressed="false">🇬🇧 EN</button></div>
+      <div class="trad"><div class="l-pt"><h4>Lixo: chegam as lixeiras com cartão</h4><p>A coleta seletiva subiu de 56% para quase 73%. A partir de março de 2027, as lixeiras de Abbadia, Acquaviva, Gracciano, Montepulciano Stazione e Valiano só abrem com o cartão 6Card da TARI, e o vidro passa a ser recolhido separado. Reunião pública dia 26/11 às 18h no Centro Cívico de Acquaviva.</p></div><div class="l-en" lang="en"><h4>Lixo: chegam as lixeiras com cartão</h4><p>A coleta seletiva subiu de 56% para quase 73%. A partir de março de 2027, as lixeiras de Abbadia, Acquaviva, Gracciano, Montepulciano Stazione e Valiano só abrem com o cartão 6Card da TARI, e o vidro passa a ser recolhido separado. Reunião pública dia 26/11 às 18h no Centro Cívico de Acquaviva.</p></div></div></div></article>
 
-<h2 class="st">Sport <small>Forza Viola! ⚜️</small></h2>
-<section class="viola"><div class="k">ACF Fiorentina · Serie A</div><h3>Pellegrino, de reserva a titular</h3>
-<div class="match"><div class="box"><div class="l">Próximo jogo</div><div class="b">Monza × Fiorentina</div><div class="i">Segunda, 23/11 · noite · 12ª rodada da Serie A</div></div>
-<div class="box"><div class="l">Último resultado</div><div class="b">Fiorentina 2 × 2 Juventus</div><div class="i">Gols de Njie e Pellegrino</div></div></div>
-<ul><li><b>Artilheiro:</b> o argentino Pellegrino chegou como reserva e virou o centroavante titular de Vanoli. Já são 4 gols na Serie A, marcando em dois jogos seguidos (Sassuolo e Juventus).</li><li><b>Escalação:</b> Vanoli garante Atta e Njie contra o Monza. Gonçalves deve jogar como camisa 10 e Oulai está à frente de Fagioli no meio-campo.</li><li><b>Desfalque:</b> Pongracic está fora e a defesa viola precisa se reorganizar.</li><li><b>Mercado:</b> Estupiñán é alvo para janeiro e Udogie é disputado com a Juventus. Ndour não está à venda.</li></ul></section>
+<div class="anc" id="s-meteo"></div>
 
-<a class="ad" href="https://airbnb.com/h/casafioridivite" target="_blank" rel="noopener"><div class="band">📣 Pubblicità · Propaganda</div>
+<div class="anc" id="s-cine"></div>
+
+<div class="anc" id="s-sport"></div><h2 class="st">Sport <small>Forza Viola! ⚜️</small></h2>
+<section class="viola art"><div class="k">ACF Fiorentina · Serie A</div>
+<div class="match"><div class="box"><div class="l">Prossima partita</div><div class="b">Monza × Fiorentina</div><div class="i">Segunda, 23/11 · noite · 12ª rodada da Serie A</div></div>
+<div class="box"><div class="l">Ultimo risultato</div><div class="b">Fiorentina 2 × 2 Juventus</div><div class="i">Gols de Njie e Pellegrino</div></div></div>
+
+<h3>Pellegrino, de reserva a titular</h3><ul><li><b>Artilheiro:</b> o argentino Pellegrino chegou como reserva e virou o centroavante titular de Vanoli. Já são 4 gols na Serie A, marcando em dois jogos seguidos (Sassuolo e Juventus).</li><li><b>Escalação:</b> Vanoli garante Atta e Njie contra o Monza. Gonçalves deve jogar como camisa 10 e Oulai está à frente de Fagioli no meio-campo.</li><li><b>Desfalque:</b> Pongracic está fora e a defesa viola precisa se reorganizar.</li><li><b>Mercado:</b> Estupiñán é alvo para janeiro e Udogie é disputado com a Juventus. Ndour não está à venda.</li></ul></section>
+
+<div class="anc" id="s-casa"></div><a class="ad" href="https://airbnb.com/h/casafioridivite" target="_blank" rel="noopener"><div class="band">📣 Pubblicità</div>
 <div class="hero"><img src="../logo.jpg" alt="Casa Fiori di Vite"><div><h3>Casa Fiori di Vite</h3>
-<div class="sl">Il tuo rifugio nel cuore di Montepulciano. Seu refúgio no coração da Toscana, entre vinhedos, ciprestes e o Vino Nobile.</div>
-<div class="st">★★★★★ 4,94<small>48 avaliações · Superhost · Preferido dos hóspedes</small></div></div></div>
-<div class="feat"><span>🏡 Apto inteiro · até 4 pessoas</span><span>🌄 2 terraços com vista</span><span>❄️ Ar-condicionado</span><span>🅿️ Estacionamento grátis</span><span>🍷 Terra do Vino Nobile</span><span>🔑 Self check-in</span></div>
-<span class="cta">Reserve no Airbnb<small>airbnb.com/h/casafioridivite</small></span></a>
+<div class="sl">Il tuo rifugio nel cuore di Montepulciano. Seu refúgio no coração da Toscana. Your retreat in the heart of Tuscany.</div>
+<div class="st">★★★★★ 4,94<small>48 reviews · Superhost · Guest favourite</small></div></div></div>
+<div class="feat"><span>🏡 4 ospiti</span><span>🌄 2 terrazze panoramiche</span><span>❄️ Aria condizionata</span><span>🅿️ Parcheggio gratuito</span><span>🍷 Vino Nobile</span><span>🔑 Self check-in</span></div>
+<span class="cta">Prenota su Airbnb · Reserve · Book<small>airbnb.com/h/casafioridivite</small></span><div class="cin">CIN IT052015C237T698MO</div></a>
+<section class="partner"><div class="ph">Pubblicità · I nostri partner</div><div class="pg"><a class="pc" href="https://www.instagram.com/salamoia_gelateria_naturale/" target="_blank" rel="noopener" style="--c:#1f8a45">
+<span class="lg"><img src="../parceiros/salamoia.png" alt="Salamoia" loading="lazy"></span><span class="pt"><small>Gelateria Naturale</small><em>Gelato naturale, con coni senza glutine</em><span class="loc"><svg class="fl" viewBox="0 0 3 2" aria-label="Italia"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/><rect width="3" height="2" fill="none" stroke="#0002" stroke-width=".08"/></svg>Montepulciano (SI)</span><span class="inf">Via di Voltaia nel Corso 14 · ⭐ 4,6 Google</span><span class="ig"><span><svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>@salamoia_gelateria_naturale</span></span></span></a><a class="pc" href="https://www.instagram.com/scuolaculturaitaliana/" target="_blank" rel="noopener" style="--c:#1f5f9e">
+<span class="lg"><img src="../parceiros/scuola.png" alt="Scuola Cultura Italiana" loading="lazy"></span><span class="pt"><small>Lingua e cultura</small><em>Impara l&#x27;italiano e la cultura italiana</em><span class="loc"><svg class="fl" viewBox="0 0 30 21" aria-label="Brasil"><rect width="30" height="21" fill="#009c3b"/><path d="M15 2.5 27 10.5 15 18.5 3 10.5z" fill="#ffdf00"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.6 9.6q4.6-1 8.8 1.8" stroke="#fff" stroke-width=".9" fill="none"/></svg>Ribeirão Preto (SP)</span><span class="inf">R. Itacolomi 484 · ⭐ 4,8 Google</span><span class="ig"><span><svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>@scuolaculturaitaliana</span></span></span></a><a class="pc" href="https://www.instagram.com/it.mobili/" target="_blank" rel="noopener" style="--c:#33306e">
+<span class="lg"><img src="../parceiros/itmobili.png" alt="iT Mobili" loading="lazy"></span><span class="pt"><small>Falegnameria su misura</small><em>Mobili su misura, fatti in falegnameria</em><span class="loc"><svg class="fl" viewBox="0 0 3 2" aria-label="Italia"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/><rect width="3" height="2" fill="none" stroke="#0002" stroke-width=".08"/></svg>Negrar di Valpolicella (VR)</span><span class="inf">Via Ballarin 2c · ⭐ 5,0 Google</span><span class="ig"><span><svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>@it.mobili</span></span></span></a><a class="pc" href="https://www.ilteatrocucinatoscana.com/" target="_blank" rel="noopener" style="--c:#a8432a">
+<span class="lg"><img src="../parceiros/ilteatro.png" alt="Il Teatro" loading="lazy"></span><span class="pt"><small>Cucina Toscana</small><em>Cucina tipica toscana, ai piedi di Piazza Grande</em><span class="loc"><svg class="fl" viewBox="0 0 3 2" aria-label="Italia"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/><rect width="3" height="2" fill="none" stroke="#0002" stroke-width=".08"/></svg>Montepulciano (SI)</span><span class="inf">Piazzetta del Teatro 5 · ⭐ 4,6 Google</span><span class="ig"><span><svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>ilteatrocucinatoscana.com</span></span></span></a><a class="pc" href="https://www.instagram.com/kismeteventstuscany/" target="_blank" rel="noopener" style="--c:#6e625c">
+<span class="lg"><img src="../parceiros/kismet.png" alt="Kismet Events" loading="lazy"></span><span class="pt"><small>Wedding &amp; Event Planner</small><em>Matrimoni ed eventi di lusso in Toscana, e cerimonie simboliche</em><span class="loc"><svg class="fl" viewBox="0 0 3 2" aria-label="Italia"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/><rect width="3" height="2" fill="none" stroke="#0002" stroke-width=".08"/></svg>Montepulciano (SI)</span><span class="ig"><span><svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>@kismeteventstuscany</span></span></span></a><a class="pc" href="https://www.instagram.com/amprivate.chef/" target="_blank" rel="noopener" style="--c:#4b5a3a">
+<span class="lg"><img src="../parceiros/amprivatechef.png" alt="Alessio Magliozzi" loading="lazy"></span><span class="pt"><small>Private Chef</small><em>Cene private e corsi di cucina, in villa o a casa vostra</em><span class="loc"><svg class="fl" viewBox="0 0 3 2" aria-label="Italia"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/><rect width="3" height="2" fill="none" stroke="#0002" stroke-width=".08"/></svg>Montepulciano (SI)</span><span class="ig"><span><svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>@amprivate.chef</span></span></span></a></div></section>
+<div class="anc" id="s-arq"></div>
+<div class="foot">Fonti: Corriere della Sera (capa de 22/11 via Agenzia Opinione) · Il Corriere Nazionale · QuiFinanza · La Nazione · gonews.it · TravelNoStop · comune.montepulciano.si.it · Gazzetta di Siena · SienaPost · Corriere dello Sport · Labaro Viola · FiorentinaUno<br>Sintesi e traduzioni a cura della redazione Fiori di Vite; i titoli sono citati con la fonte a scopo di cronaca (artt. 65 e 70 L. 633/1941) · Casa Fiori di Vite, Montepulciano (SI) · CIN IT052015C237T698MO</div>
+</div>
+<script>
+(function(){
+  document.querySelectorAll('.car').forEach(function(car){
+    var tr = car.querySelector('.track'), dots = car.querySelectorAll('.dot');
+    function idx(){ var w = tr.firstElementChild.offsetWidth + 12; return Math.round(tr.scrollLeft / w); }
+    tr.addEventListener('scroll', function(){ var i = idx(); dots.forEach(function(d,j){ d.classList.toggle('on', j===i); }); }, {passive:true});
+    dots.forEach(function(d){ d.addEventListener('click', function(){ var s = tr.children[+d.dataset.i]; tr.scrollTo({left: s.offsetLeft - tr.offsetLeft - 4, behavior:'smooth'}); }); });
+  });
+})();
+(function(){
+  var synth = window.speechSynthesis, atual = null;
+  function voz(){ var v = synth ? synth.getVoices() : []; return v.find(function(x){return /^it/i.test(x.lang)}) || null; }
+  function reset(){ if(atual){ atual.classList.remove('on'); atual.textContent = '🔊'; atual.setAttribute('aria-label','Ascolta in italiano'); atual = null; } }
+  document.querySelectorAll('.ouvir').forEach(function(b){
+    if(!synth){ b.hidden = true; return; }
+    b.addEventListener('click', function(){
+      var era = atual === b; synth.cancel(); reset();
+      if(era) return;
+      var u = new SpeechSynthesisUtterance(b.dataset.t); u.lang = 'it-IT'; u.rate = 0.95;
+      var v = voz(); if(v) u.voice = v;
+      u.onend = u.onerror = function(){ if(atual === b) reset(); };
+      atual = b; b.classList.add('on'); b.textContent = '⏹'; b.setAttribute('aria-label','Stop');
+      synth.speak(u);
+    });
+  });
+  document.querySelectorAll('.tab .exp').forEach(function(b){
+    b.addEventListener('click', function(){ var t = b.closest('.tab'); var o = t.classList.toggle('aberta'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+  });
+  document.querySelectorAll('.tbtn').forEach(function(b){
+    b.addEventListener('click', function(){
+      var box = b.closest('.art'), l = b.dataset.lang, aberto = b.getAttribute('aria-pressed') === 'true';
+      box.querySelectorAll('.tbtn').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      box.classList.remove('show-pt','show-en');
+      if(!aberto){ box.classList.add('show-' + l); b.setAttribute('aria-pressed','true'); }
+    });
+  });
+})();
 
-<div class="foot">Fontes: Corriere della Sera (capa de 22/11 via Agenzia Opinione) · Il Corriere Nazionale · QuiFinanza · La Nazione · gonews.it · TravelNoStop · comune.montepulciano.si.it · Gazzetta di Siena · SienaPost · Corriere dello Sport · Labaro Viola · FiorentinaUno<br>Traduções livres para o português · Casa Fiori di Vite, Montepulciano (SI) · CIN IT052015C237T698MO</div>
-</div></body></html>
+(function(){
+  var nav = document.querySelector('.menu'); if(!nav) return;
+  var tr = nav.querySelector('.mtr'), links = {}, atual = null;
+  nav.querySelectorAll('a[data-s]').forEach(function(a){ links[a.dataset.s] = a; });
+  var ancs = Array.prototype.slice.call(document.querySelectorAll('.anc'));
+  function marca(){
+    nav.classList.toggle('su', nav.getBoundingClientRect().top <= 0 && scrollY > 10);
+    var y = 80, id = null;
+    ancs.forEach(function(x){ if(x.getBoundingClientRect().top - y <= 0) id = x.id.slice(2); });
+    if((innerHeight + scrollY) >= document.body.scrollHeight - 4 && links.arq) id = 'arq';
+    if(id === atual) return; atual = id;
+    for(var k in links) links[k].classList.toggle('on', k === id);
+    var a = links[id]; if(a) tr.scrollTo({left: a.offsetLeft - tr.clientWidth/2 + a.offsetWidth/2, behavior:'smooth'});
+  }
+  addEventListener('scroll', marca, {passive:true}); marca();
+})();
+</script>
+<script>
+(function(){
+  var ok = /(^|\.)fioridivite\.com$/.test(location.hostname) || window.GC_FORCE;
+  if(!ok) return;
+  var s = document.createElement('script'); s.async = true;
+  s.src = 'https://gc.zgo.at/count.js'; s.setAttribute('data-goatcounter', 'https://fioridivite.goatcounter.com/count');
+  document.head.appendChild(s);
+  var fila = [], uma = {};
+  function enviar(){
+    if(!(window.goatcounter && window.goatcounter.count)) return setTimeout(enviar, 500);
+    while(fila.length){ window.goatcounter.count({path: fila.shift(), event: true}); }
+  }
+  function ev(nome, soUmaVez){
+    nome = nome.replace(/\s+/g, ' ').trim().slice(0, 120);
+    if(soUmaVez){ if(uma[nome]) return; uma[nome] = 1; }
+    fila.push(nome); enviar();
+  }
+  window.gcEvento = ev;
+  var naCarta = !!document.querySelector('.carta, #q');
+  function txt(el){ return el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : ''; }
+  function secao(el){
+    var a = el.closest('.art'); if(!a) return 'página';
+    if(a.classList.contains('paper')) return 'Capa ' + txt(a.querySelector('.pname'));
+    if(a.classList.contains('cad')) return 'Quaderno ' + txt(a.querySelector('header b'));
+    if(a.classList.contains('local')) return 'Montepulciano';
+    if(a.classList.contains('vino')) return 'Enoteca';
+    if(a.classList.contains('cine')) return 'Cineteca';
+    if(a.classList.contains('viola')) return 'Fiorentina';
+    if(a.classList.contains('wc')) return txt(a.querySelector('h3'));
+    return 'outra';
+  }
+  var naCapa = !!document.querySelector('.mandala');
+  var P = naCarta ? 'Carta · ' : naCapa ? 'Capa · ' : '';
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('a,button,[role=button],summary'); if(!t) return;
+    if(t.tagName === 'A'){
+      var h = t.href || '', u; try{ u = new URL(h); }catch(x){ return; }
+      if(t.classList.contains('ad')) return ev('Saída · Airbnb (anúncio da casa)');
+      if(t.classList.contains('pc')){ var im = t.querySelector('img'); return ev('Saída · Instagram ' + (im ? im.alt : txt(t.querySelector('.lg')))); }
+      if(u.hostname !== location.hostname){
+        var nome = /airbnb/.test(u.hostname) ? 'Airbnb' : /instagram/.test(u.hostname) ? 'Instagram ' + u.pathname.replace(/\//g, '') : /google/.test(u.hostname) ? 'Google Maps' : u.hostname;
+        return ev(P + 'Saída · ' + nome);
+      }
+      if(t.classList.contains('cartalink')) return ev('Abriu a Carta dei vini (botão da Enoteca)');
+      if(t.classList.contains('cback')) return ev('Carta · voltou à capa');
+      if(t.classList.contains('home')) return ev('Voltou à capa (Gazzetta)');
+      if(t.classList.contains('sat')) return ev('Capa · ' + (t.getAttribute('aria-label') || ''));
+      var m = u.pathname.match(/arquivo\/(\d{4})-(\d\d)-(\d\d)/);
+      if(m) return ev('Arquivo · abriu a edição de ' + m[3] + '/' + m[2] + '/' + m[1]);
+      return ev(P + 'Link · ' + (txt(t).slice(0, 40) || u.pathname));
+    }
+    if(t.classList.contains('ouvir')){ if(!t.classList.contains('on')) ev('Áudio 🔊 · ' + secao(t)); return; }
+    if(t.classList.contains('tbtn')){
+      var l = (t.dataset.lang || t.dataset.l || '').toUpperCase();
+      return ev((naCarta ? 'Carta · tradução ' + l : 'Tradução ' + l + ' · ' + secao(t)));
+    }
+    if(t.classList.contains('exp')) return ev('Tabela Serie A · abriu a completa');
+    if(t.classList.contains('dot')) return ev('Capas · trocou de jornal (bolinhas)');
+    if(t.tagName === 'SUMMARY') return ev('Carta · abriu curiosidade e harmonização');
+    if(t.dataset.tipo !== undefined) return ev('Carta · filtro de tipo: ' + (t.dataset.tipo || 'todos'));
+    if(t.dataset.cat !== undefined) return ev('Carta · filtro ' + (t.dataset.cat || 'todas as categorias'));
+    if(t.classList.contains('rg')){ if(t.classList.contains('on')) ev('Carta · mapa: ' + t.dataset.reg); return; }
+    if(t.dataset.reg !== undefined) return ev('Carta · região: ' + t.dataset.reg);
+    if(t.id === 'piu') return ev('Carta · mostrar mais vinhos', true);
+    if(t.classList.contains('azzera')) return ev('Carta · limpou os filtros');
+    ev(P + 'Botão · ' + (t.getAttribute('aria-label') || txt(t)).slice(0, 40));
+  }, true);
+  // carrossel das capas: conta uma vez por visita quem deslizou para o lado
+  var tr = document.querySelector('.car .track');
+  if(tr) tr.addEventListener('scroll', function(){ if(tr.scrollLeft > 40) ev('Capas · deslizou o carrossel', true); }, {passive:true});
+  // busca da carta: conta o termo depois que a pessoa para de digitar
+  var q = document.getElementById('q'), tq;
+  if(q) q.addEventListener('input', function(){
+    clearTimeout(tq); var v = q.value.trim().toLowerCase();
+    if(v.length >= 3) tq = setTimeout(function(){ ev('Carta · busca: ' + v.slice(0, 40), true); }, 1500);
+  });
+  // quem chegou a VER cada parte (para comparar visualizações com cliques)
+  if('IntersectionObserver' in window){
+    var alvos = [['.vino', 'Enoteca'], ['.cads', 'Quaderni'], ['.cine', 'Cineteca'], ['.viola', 'Sport'], ['.ad', 'anúncio Airbnb'], ['.partner', 'parceiros']];
+    var io = new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.isIntersecting){ ev('Viu · ' + x.target.dataset.gcv, true); io.unobserve(x.target); } }); }, {rootMargin: '0px 0px -40% 0px'});
+    alvos.forEach(function(a){ var el = document.querySelector(a[0]); if(el){ el.dataset.gcv = a[1]; io.observe(el); } });
+  }
+})();
+</script></body></html>
