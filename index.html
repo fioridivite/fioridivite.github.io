@@ -280,6 +280,7 @@ body{border-top:6px solid;border-image:linear-gradient(90deg,#009246 0 33.3%,#f4
 .capa{max-width:1080px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px 30px}
 .ctopo{display:flex;justify-content:center;gap:10px;font:700 .7rem var(--ui);letter-spacing:.2em;text-transform:uppercase;color:var(--wine);padding:4px 0 0}
 .ctopo i{font-style:normal;color:var(--gold)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .mandala{position:relative;width:min(100%,560px);aspect-ratio:1;margin:6px auto 0;container-type:inline-size}
 .mandala svg.anel{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .mandala .gira{transform-origin:50% 50%;animation:gira 120s linear infinite}
@@ -287,7 +288,7 @@ body{border-top:6px solid;border-image:linear-gradient(90deg,#009246 0 33.3%,#f4
 @media (prefers-reduced-motion:reduce){.mandala .gira{animation:none}}
 .mandala .centro{position:absolute;left:50%;top:50%;width:53%;transform:translate(-50%,-50%);display:block}
 .mandala .centro img{width:100%;height:auto;display:block;filter:drop-shadow(0 1px 0 rgba(255,244,200,.9)) drop-shadow(0 2px 2px rgba(90,60,10,.35)) drop-shadow(0 6px 14px rgba(110,21,48,.18)) saturate(1.15) contrast(1.05)}
-.sat{position:absolute;width:22%;aspect-ratio:1;border-radius:50%;background:var(--c);color:#fff;text-decoration:none;
+.sat{position:absolute;width:22%;height:22%;overflow:hidden;border-radius:50%;background:var(--c);color:#fff;text-decoration:none;
   display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.4cqw;padding:2cqw;
   border:1cqw solid transparent;
   background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.16),transparent 55%) padding-box,linear-gradient(var(--c),var(--c)) padding-box,
@@ -296,8 +297,9 @@ body{border-top:6px solid;border-image:linear-gradient(90deg,#009246 0 33.3%,#f4
   transition:transform .2s ease,box-shadow .2s;-webkit-tap-highlight-color:transparent}
 .sat:hover,.sat:focus-visible{transform:scale(1.07);outline:none;box-shadow:0 0 0 .5cqw var(--paper),0 2.4cqw 4cqw -1cqw rgba(60,30,10,.6),inset 0 -1cqw 2cqw rgba(0,0,0,.25)}
 .sat:active{transform:scale(.97)}
-.sat svg{width:7cqw;height:7cqw;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:.4cqw}
-.sat b{font:700 2.75cqw/1.05 var(--display);letter-spacing:.01em}
+.sat[data-k="gazzetta"]{padding-bottom:3.2cqw}  /* nome um pouco mais alto (dono, 26/12/2026) */
+.sat svg{flex:none;width:7cqw;height:7cqw;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:.4cqw}
+.sat b{display:block;max-width:100%;font:700 2.75cqw/1.05 var(--display);letter-spacing:.01em}
 .sat small{font:700 1.5cqw var(--ui);letter-spacing:.16em;text-transform:uppercase;color:#f3dfb0;opacity:.95}
 .sat small{}@media (max-width:520px){.sat small{display:none}.sat b{font-size:3.15cqw}.sat svg{width:7.5cqw;height:7.5cqw}}
 .sat.n{left:39%;top:0}.sat.e{right:0;top:39%}.sat.s{left:39%;bottom:0}.sat.w{left:0;top:39%}
@@ -353,6 +355,15 @@ body{border-top:6px solid;border-image:linear-gradient(90deg,#009246 0 33.3%,#f4
 <span class="lg"><img src="parceiros/amprivatechef.png" alt="Alessio Magliozzi" loading="lazy"></span><span class="pt"><small>Private Chef</small><em>Cene private e corsi di cucina, in villa o a casa vostra</em><span class="loc"><svg class="fl" viewBox="0 0 3 2" aria-label="Italia"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/><rect width="3" height="2" fill="none" stroke="#0002" stroke-width=".08"/></svg>Montepulciano (SI)</span><span class="ig"><span><svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>@amprivate.chef</span></span></span></a></div></section>
 <div class="cfoot">Fiori di Vite · Montepulciano (SI)<br>Casa Fiori di Vite · CIN IT052015C237T698MO</div>
 </main>
+<script>
+(function(){ // circulos sempre redondos: se o celular aumentar a letra, o nome encolhe ate caber (dono, 26/12/2026)
+  function cabe(){ document.querySelectorAll('.sat').forEach(function(s){ var b = s.querySelector('b'), ic = s.querySelector('svg'); if(!b) return;
+    b.style.fontSize = ''; var f = parseFloat(getComputedStyle(b).fontSize), n = 0, H = s.clientHeight * .74, W = s.clientWidth * .84;
+    function alto(){ return b.offsetHeight + (ic ? ic.getBoundingClientRect().height : 0) > H || b.scrollWidth > W; }
+    while(alto() && n++ < 40){ f *= .94; b.style.fontSize = f + 'px'; } }); }
+  cabe(); window.addEventListener('resize', cabe); if(document.fonts) document.fonts.ready.then(cabe);
+})();
+</script>
 <script>
 (function(){ // Instagram: mostra os 3 posts mais recentes que existirem no site
   var ims = [].slice.call(document.querySelectorAll('.igbox .gr img')), fim = 0;
