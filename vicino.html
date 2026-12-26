@@ -865,10 +865,11 @@ function dist(x){var k=kmOf(x)*1.35; // ruas e ladeiras
   return '≈ '+num(k)+' '+(me?t('car_me'):tr('car_c'))}
 function dest(x){return encodeURIComponent(x.nome+', '+x.ind+', '+D.comuni[x.comune].cap)}
 function route(x){var mode=(kmOf(x)*1.35)<=2.6?'walking':'driving';
-  return 'https://www.google.com/maps/dir/?api=1&destination='+dest(x)+'&travelmode='+mode}
+  return 'https://www.google.com/maps/dir/?api=1&destination='+(x.g==='chiese'?ll(x):dest(x))+'&travelmode='+mode}
+function ll(x){return x.lat+','+x.lon} // roteiros por coordenadas: nomes como "Porta al Prato" caiam em Florenca (dono, 26/12/2026)
 function itinRoute(it){var s=it.tappe.map(function(i){return byId[i]});
-  return 'https://www.google.com/maps/dir/?api=1&origin='+dest(s[0])+'&destination='+dest(s[s.length-1])+
-    (s.length>2?'&waypoints='+s.slice(1,-1).map(dest).join('%7C'):'')+'&travelmode=walking'}
+  return 'https://www.google.com/maps/dir/?api=1&origin='+ll(s[0])+'&destination='+ll(s[s.length-1])+
+    (s.length>2?'&waypoints='+s.slice(1,-1).map(ll).join('%7C'):'')+'&travelmode=walking'}
 function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
 function match(x){
   if(st.only)return st.only.indexOf(x.id)>=0;
