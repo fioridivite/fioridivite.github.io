@@ -1,6 +1,6 @@
 // Textos da página inicial. As instruções da casa ficam cifradas em p/ e só abrem com o link do hóspede.
 const TEXTOS = {
-it:{nome:'Italiano',loc:'it-IT',ciao:'Ciao',de:'dal',a:'al',
+it:{nome:'Italiano',loc:'it-IT',ciao:'Ciao',de:'da',a:'a',
  bem:'È un piacere avervi con noi.',
  lockT:'Il vostro check-in online',lockP:'Quando avete due minuti, vi chiediamo per favore di compilare il check-in con i documenti di tutti gli ospiti. È una richiesta della legge italiana e vi ringraziamo per la gentilezza.',lockB:'Vai al check-in online',lockD:'Appena avremo verificato i dati, in questa stessa pagina troverete il percorso, il parcheggio, la chiave e il Wi-Fi.',
  go:'Il vostro arrivo',goP:'Vi accompagniamo passo per passo, dalla strada alla porta di casa.',goB:'Vedi il percorso',

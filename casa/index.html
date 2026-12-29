@@ -19,7 +19,7 @@ img,svg{display:block;max-width:100%}button,a{font:inherit;color:inherit}button{
 .linguas button{display:grid;justify-items:center;gap:5px;min-height:64px;padding:4px 0;border:0;background:none;font-size:11.5px;color:var(--soft)}
 .linguas svg{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 1px #0000001a}
 .linguas [aria-pressed=true]{color:var(--wine);font-weight:700}.linguas [aria-pressed=true] svg{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--wine)}
-.ola{text-align:center;padding:26px 0 30px}.ola img{width:168px;height:168px;margin:0 auto 20px}
+.ola{text-align:center;padding:24px 0 30px}.ola img{width:224px;height:auto;margin:0 auto 18px}
 .ola .d{text-wrap:balance;color:var(--soft);font-size:18px;margin-top:8px}.ola .m{font:italic 700 18px var(--display);color:var(--wine);margin-top:10px}
 .cx{background:var(--fundo);border-radius:20px;padding:24px;margin-bottom:14px}.cx h2{font-size:25px;margin-bottom:8px}.cx p+.b,.cx p+button{margin-top:18px}.cx .n{color:var(--soft);font-size:16px;margin-top:16px}
 .b{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:52px;padding:10px 24px;border:0;border-radius:999px;background:var(--wine);color:#fff;font-weight:700;font-size:17px;text-decoration:none}
@@ -29,10 +29,10 @@ img,svg{display:block;max-width:100%}button,a{font:inherit;color:inherit}button{
 .menu button{display:flex;align-items:center;gap:12px;min-height:62px;padding:10px 16px;border:1px solid var(--line);border-radius:16px;background:#fff;font-weight:600;text-align:start}
 .menu button:last-child:nth-child(odd){grid-column:1/-1;justify-content:center}.menu svg{flex:none;width:26px;height:26px;fill:none;stroke:var(--wine);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .mais{text-align:center;padding-top:36px}.mais h2{font-size:25px}
-.sats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0 24px}
-.sats a{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;border:3px solid transparent;color:#fff;text-decoration:none;font:700 12px/1.05 var(--display);text-align:center;box-shadow:0 5px 12px -5px #3c1e0a80;transition:transform .15s;background:radial-gradient(circle at 35% 28%,#ffffff29,transparent 55%) padding-box,linear-gradient(var(--c),var(--c)) padding-box,linear-gradient(135deg,#7a5a17,#e8c766 25%,#fff3c2 40%,#b8862b 58%,#f1d27a 78%,#7a5a17) border-box}
-.sats a:hover{transform:scale(1.05)}.sats svg{width:24px;height:24px;margin-bottom:2px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-@media(min-width:480px){.sats{gap:18px}.sats a{font-size:16px}.sats svg{width:36px;height:36px}}
+.sats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 24px}
+.sats a{display:grid;justify-items:center;gap:8px;color:var(--ink);text-decoration:none;font:700 14px/1.15 var(--display);text-align:center}
+.sats i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:2.5px solid transparent;box-shadow:0 4px 10px -5px #3c1e0a80;transition:transform .15s;background:radial-gradient(circle at 35% 28%,#ffffff29,transparent 55%) padding-box,linear-gradient(var(--c),var(--c)) padding-box,linear-gradient(135deg,#7a5a17,#e8c766 25%,#fff3c2 40%,#b8862b 58%,#f1d27a 78%,#7a5a17) border-box}
+.sats a:hover i{transform:scale(1.06)}.sats svg{width:25px;height:25px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .insta{display:flex;align-items:center;gap:12px;text-align:start;text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:14px 16px}.insta>svg{flex:none;width:42px;height:42px}.insta span{flex:1}.insta b{display:block;font-weight:800}.insta small{display:block;font-size:15px;line-height:1.3;color:var(--soft)}
 .ajuda{text-align:center;color:var(--soft);margin-top:28px}
 .barra{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;color:var(--soft)}.barra button{min-height:44px;border:0;background:none;color:var(--wine);font-weight:700;padding:0 8px 0 0}
@@ -46,7 +46,7 @@ img,svg{display:block;max-width:100%}button,a{font:inherit;color:inherit}button{
 ul{list-style:none;margin:14px 0;padding:0}li{border-bottom:1px solid var(--line);padding:15px 0;font-size:18px}li small{display:block;color:var(--soft);font-size:16px}li a{display:block;color:var(--wine);font-weight:600;text-decoration:none}
 label{display:flex;gap:14px;align-items:center}input[type=checkbox]{width:26px;height:26px;accent-color:var(--wine);flex:none}
 .cartao{width:100%;border-radius:14px;border:1px solid var(--line);margin:16px 0}
-.so{min-height:80vh;display:grid;align-content:center;justify-items:center;text-align:center;gap:14px;color:var(--soft)}.so img{width:150px}.so h1{color:var(--ink);font-size:32px}.so .b{width:auto}
+.so{min-height:80vh;display:grid;align-content:center;justify-items:center;text-align:center;gap:14px;color:var(--soft)}.so img{width:200px}.so h1{color:var(--ink);font-size:32px}.so .b{width:auto}
 </style></head><body><div class="tri"></div><main id="app" aria-live="polite"></main>
 <script src="textos.js"></script>
 <script>
@@ -90,8 +90,8 @@ const SATS=[['vicino.html','Vicino<br>a Me','#1f4f7a','<path d="M24 42s-12-11.50
 const IG='<svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="igc" cx="30%" cy="107%" r="150%"><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="32" height="32" rx="8" fill="url(#igc)"/><g fill="none" stroke="#fff" stroke-width="2.4"><rect x="7" y="7" width="18" height="18" rx="5.500"/><circle cx="16" cy="16" r="4.400"/></g><circle cx="21.600" cy="10.400" r="1.400" fill="#fff"/></svg>';
 const CURTO={it:'Italiano',en:'English',pt:'Português',fr:'Français',de:'Deutsch',es:'Español'};
 const linguas=()=>`<div class="linguas">${Object.keys(TEXTOS).map(k=>`<button data-l="${k}" lang="${k}" aria-pressed="${k===L}"><svg viewBox="0 0 36 36" aria-hidden="true">${BAN[k]}</svg>${CURTO[k]}</button>`).join('')}</div>`;
-const dia=(s,c)=>{const[a,m,d]=s.split('-').map(Number);return new Date(a,m-1,d).toLocaleDateString(c,{day:'numeric',month:'long'})};
-const datas=t=>[t.de,dia(E.entrada,t.loc),t.a,dia(E.saida,t.loc)].filter(Boolean).join(' ');
+const dia=(s,c)=>{const[a,m,d]=s.split('-').map(Number);return new Date(a,m-1,d).toLocaleDateString(c,{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
+const datas=(t,sep=' ')=>`${t.de} ${dia(E.entrada,t.loc)}${sep}${t.a} ${dia(E.saida,t.loc)}`.trim();
 const maps=()=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(CASA.endereco);
 const vurl=i=>'https://photos.app.goo.gl/'+CASA.videos[i];
 const FOTO=[null,'rua','rota','vaga','porta','escada','portacasa',null],VID={1:0,4:2,5:3};
@@ -100,17 +100,17 @@ const cod=(r,v,t,n)=>`<div class="cod"><span><small>${r}</small><b class="${n?'n
 const wifi=t=>cod(t.net,E.rede,t)+cod(t.pw,E.senha,t);
 const foto=(f,a='',c='foto')=>f?`<img class="${c}${['porta','escada','portacasa','cofre'].includes(f)&&c?' alta':''}" data-f="${f}" alt="${esc(a)}">`:'';
 const T={
-home:t=>`${linguas()}<div class="ola"><img src="brasao.webp" alt="Fiori di Vite" width="168" height="168"><h1>${t.ciao}${E.nome?', '+esc(E.nome):''}!</h1><p class="d">Casa Fiori di Vite<br>${datas(t)}</p><p class="m">${t.bem}</p></div>
+home:t=>`${linguas()}<div class="ola"><img src="emblema.webp" alt="Fiori di Vite" width="560" height="517"><h1>${t.ciao}${E.nome?', '+esc(E.nome):''}!</h1><p class="d">${datas(t,'<br>')}</p><p class="m">${t.bem}</p></div>
 ${E.ok?`<section class="cx"><h2>${t.go}</h2><p>${t.goP}</p><button class="b" data-t="passo">${t.goB}</button></section>
 <section class="cx"><h2>${t.save}</h2><p>${t.saveP}</p><button class="b s" data-t="salvar">${t.save}</button></section>
 <div class="menu">${[['wifi',t.wifi],['regras',t.rules],['lixo',t.waste],['videos',t.videos],['checkout',t.out]].map(([h,n])=>`<button data-t="${h}"><svg viewBox="0 0 48 48" aria-hidden="true">${ICO[h]}</svg>${n}</button>`).join('')}</div>`
 :`<section class="cx"><h2>${t.lockT}</h2><p>${t.lockP}</p>${E.check?`<a class="b" href="${esc(E.check)}" target="_blank" rel="noopener">${t.lockB}</a>`:''}<p class="n">${t.lockD}</p></section>`}
-<section class="mais"><h2>${t.more}</h2><div class="sats">${SATS.map(([u,n,c,p])=>`<a href="../${u}" target="_blank" rel="noopener" style="--c:${c}"><svg viewBox="0 0 48 48" aria-hidden="true">${p}</svg>${n}</a>`).join('')}</div>
+<section class="mais"><h2>${t.more}</h2><div class="sats">${SATS.map(([u,n,c,p])=>`<a href="../${u}" target="_blank" rel="noopener" style="--c:${c}"><i><svg viewBox="0 0 48 48" aria-hidden="true">${p}</svg></i><span>${n}</span></a>`).join('')}</div>
 <a class="insta" href="https://www.instagram.com/fioridivite/" target="_blank" rel="noopener">${IG}<span><b>@fioridivite</b><small>${t.ig}</small></span><em class="b ig" style="font-style:normal">${t.seg}</em></a></section>
 <p class="ajuda">${t.help}</p>`,
 passo:t=>{const i=passo-1,[a,b]=t.steps[i];
 return topo(t,`${t.step} ${passo} ${t.of} 8`)+`<div class="prog">${t.steps.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div>
-${i===0?'<img src="brasao.webp" alt="" width="180" style="margin:20px auto">':''}${foto(FOTO[i],a)}
+${i===0?'<img src="emblema.webp" alt="" width="180" style="margin:20px auto">':''}${foto(FOTO[i],a)}
 <div class="txt"><h2>${a}</h2><p>${b}</p></div>
 ${i===0?`<a class="b s" href="${esc(maps())}" target="_blank" rel="noopener">${t.maps}</a>`:''}
 ${i===4?cod(t.code,E.codigo,t,1)+foto('cofre',t.code):''}
@@ -131,7 +131,7 @@ async function cartao(t){
  const txt=(s,f,cor='#1c1712',lh=1.28)=>{g.font=f;g.fillStyle=cor;const h=parseInt(f.match(/(\d+)px/)[1])*lh;let l='';for(const p of s.split(' ')){if(l&&g.measureText(l+' '+p).width>W-2*M){y+=h;g.fillText(l,M,y);l=p}else l=l?l+' '+p:p}y+=h;g.fillText(l,M,y)};
  const S='"Source Sans 3",sans-serif',P='"Playfair Display",serif';
  try{await Promise.all(['900 60px "Playfair Display"','700 40px "Source Sans 3"','400 40px "Source Sans 3"'].map(f=>document.fonts.load(f)))}catch(e){}
- g.fillStyle='#6e1530';g.fillRect(0,0,W,210);y=20;txt('Casa Fiori di Vite','900 68px '+P,'#fff');txt(`${E.nome?E.nome+', ':''}${datas(t)}`,'600 38px '+S,'#f3dfb0');y=236;
+ g.fillStyle='#6e1530';g.fillRect(0,0,W,250);y=20;txt('Casa Fiori di Vite','900 68px '+P,'#fff');txt(`${E.nome?E.nome+', ':''}${datas(t)}`,'600 38px '+S,'#f3dfb0');y=276;
  const caixa=(r,v,big)=>{y+=20;const h=big?170:130,y0=y;g.fillStyle='#f6efe0';g.fillRect(M-20,y,W-2*M+40,h);txt(r,'600 34px '+S,'#6e1530');txt(v,(big?'700 78px ':'700 44px ')+S,'#1c1712',1.05);y=y0+h+10};
  for(let i=0;i<8;i++){const[a,b]=t.steps[i];txt(`${i+1}. ${a}`,'700 46px '+S,'#6e1530');txt(b,'400 38px '+S);
   if(i===4)caixa(t.code,E.codigo,1);if(i===5)txt(t.plat.join(' '),'400 34px '+S,'#6b5d50');if(i===7){caixa(t.net,E.rede);caixa(t.pw,E.senha)}
@@ -148,7 +148,7 @@ async function preparaCartao(t){
 }
 function pinta(){
  L=idioma();document.documentElement.lang=L;const u=TEXTOS[L];
- if(estado!=='ok'){app.innerHTML=estado==='carrega'?'':`${linguas()}<div class="so"><img src="brasao.webp" alt="Fiori di Vite"><h1>${estado==='fim'?u.fimT:u.semT}</h1><p>${estado==='fim'?u.fimP:estado==='sem'?u.semP:u.redeP}</p>${estado==='rede'?`<button class="b" id="tenta">${u.tenta}</button>`:'<a class="b" href="../">fioridivite.com</a>'}</div>`;return}
+ if(estado!=='ok'){app.innerHTML=estado==='carrega'?'':`${linguas()}<div class="so"><img src="emblema.webp" alt="Fiori di Vite"><h1>${estado==='fim'?u.fimT:u.semT}</h1><p>${estado==='fim'?u.fimP:estado==='sem'?u.semP:u.redeP}</p>${estado==='rede'?`<button class="b" id="tenta">${u.tenta}</button>`:'<a class="b" href="../">fioridivite.com</a>'}</div>`;return}
  const t=E.ok?{...CASA.T[L],...u}:u;app.innerHTML=(E.ok?T[tela]||T.home:T.home)(t);
  for(const im of app.querySelectorAll('[data-f]'))fotoUrl(im.dataset.f).then(b=>{im.src=URL.createObjectURL(b);im.onload=()=>URL.revokeObjectURL(im.src)}).catch(()=>{});
  if(E.ok&&tela==='salvar')preparaCartao(t);
