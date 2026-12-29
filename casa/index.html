@@ -4,33 +4,35 @@
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="../logo_medalha.jpg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Sans+3:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Sans+3:wght@400;600;700;800&display=swap">
 <style>
 :root{--ink:#1c1712;--soft:#6b5d50;--line:#ece5da;--wine:#6e1530;--gold:#c9a14a;--fundo:#faf7f1;--display:'Playfair Display',Georgia,serif;color-scheme:light}
+:root:lang(zh){--display:'PingFang SC','Noto Sans SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif}:lang(zh) body{font-family:'Source Sans 3','PingFang SC','Noto Sans SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif}:lang(zh) h1,:lang(zh) h2{font-weight:700}
+:root:lang(ru){--h1:34px}:lang(ru) .b.ig{font-size:15px;padding-inline:14px}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 'Source Sans 3',system-ui,sans-serif;overflow-x:clip}
 main{max-width:560px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right)) 48px max(20px,env(safe-area-inset-left))}
-h1,h2{font-family:var(--display);line-height:1.12;margin:0;text-wrap:balance}h1{font-weight:900;font-size:40px}h2{font-weight:900;font-size:29px}p{margin:0}
+h1,h2{font-family:var(--display);line-height:1.12;margin:0;text-wrap:balance}h1{font-weight:900;font-size:var(--h1,40px)}h2{font-weight:900;font-size:29px}p{margin:0}
 img,svg{display:block;max-width:100%}button,a{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
 .tri{height:4px;background:linear-gradient(90deg,#009246 0 33.3%,#f4f1ea 33.3% 66.6%,#ce2b37 66.6%)}
-.linguas{display:grid;grid-template-columns:repeat(6,1fr);padding:16px 0 0;max-width:420px;margin:0 auto}
-.linguas button{display:grid;justify-items:center;gap:5px;min-height:64px;padding:4px 0;border:0;background:none;font-size:11.5px;color:var(--soft)}
+.linguas{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 0;padding:16px 0 0;max-width:320px;margin:0 auto}@media(min-width:560px){.linguas{grid-template-columns:repeat(8,1fr);max-width:none}}
+.linguas button{display:grid;justify-items:center;gap:5px;min-height:64px;padding:4px 0;border:0;background:none;font-size:13px;color:var(--soft)}
 .linguas svg{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 1px #0000001a}
 .linguas [aria-pressed=true]{color:var(--wine);font-weight:700}.linguas [aria-pressed=true] svg{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--wine)}
 .ola{text-align:center;padding:24px 0 30px}.ola img{width:224px;height:auto;margin:0 auto 18px}
 .ola .d{text-wrap:balance;color:var(--soft);font-size:18px;margin-top:8px}.ola .m{font:italic 700 18px var(--display);color:var(--wine);margin-top:10px}
-.cx{background:var(--fundo);border-radius:20px;padding:24px;margin-bottom:14px}.cx h2{font-size:25px;margin-bottom:8px}.cx p+.b,.cx p+button{margin-top:18px}.cx .n{color:var(--soft);font-size:16px;margin-top:16px}
+:lang(zh) .ola .m{font-style:normal}.cx{background:var(--fundo);border-radius:20px;padding:24px;margin-bottom:14px}.cx h2{font-size:25px;margin-bottom:8px}.cx p+.b,.cx p+button{margin-top:18px}.cx .n{color:var(--soft);font-size:16px;margin-top:16px}
 .b{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:52px;padding:10px 24px;border:0;border-radius:999px;background:var(--wine);color:#fff;font-weight:700;font-size:17px;text-decoration:none}
 .b.s{background:#fff;color:var(--wine);box-shadow:inset 0 0 0 1.5px var(--wine)}
-.b.ig{width:auto;min-height:44px;padding:6px 20px;background:linear-gradient(90deg,#c01d8f,#d8322c)}
+.b.ig{width:auto;flex:none;min-height:44px;padding:6px 20px;background:linear-gradient(90deg,#c01d8f,#d8322c)}
 .menu{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0 0}
 .menu button{display:flex;align-items:center;gap:12px;min-height:62px;padding:10px 16px;border:1px solid var(--line);border-radius:16px;background:#fff;font-weight:600;text-align:start}
 .menu button:last-child:nth-child(odd){grid-column:1/-1;justify-content:center}.menu svg{flex:none;width:26px;height:26px;fill:none;stroke:var(--wine);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .mais{text-align:center;padding-top:36px}.mais h2{font-size:25px}
 .sats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0 24px}
-.sats a{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;border:3px solid transparent;color:#fff;text-decoration:none;font:700 12px/1.05 var(--display);text-align:center;box-shadow:0 5px 12px -5px #3c1e0a80;transition:transform .15s;background:radial-gradient(circle at 35% 28%,#ffffff29,transparent 55%) padding-box,linear-gradient(var(--c),var(--c)) padding-box,linear-gradient(135deg,#7a5a17,#e8c766 25%,#fff3c2 40%,#b8862b 58%,#f1d27a 78%,#7a5a17) border-box}
+.sats a{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;border:3px solid transparent;color:#fff;text-decoration:none;font:700 12px/1.05 'Playfair Display',Georgia,serif;text-align:center;box-shadow:0 5px 12px -5px #3c1e0a80;transition:transform .15s;background:radial-gradient(circle at 35% 28%,#ffffff29,transparent 55%) padding-box,linear-gradient(var(--c),var(--c)) padding-box,linear-gradient(135deg,#7a5a17,#e8c766 25%,#fff3c2 40%,#b8862b 58%,#f1d27a 78%,#7a5a17) border-box}
 .sats a:hover{transform:scale(1.05)}.sats svg{width:24px;height:24px;margin-bottom:2px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 @media(min-width:480px){.sats{gap:18px}.sats a{font-size:16px}.sats svg{width:36px;height:36px}}
 .insta{display:flex;align-items:center;gap:12px;text-align:start;text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:14px 16px}.insta>svg{flex:none;width:42px;height:42px}.insta span{flex:1}.insta b{display:block;font-weight:800}.insta small{display:block;font-size:15px;line-height:1.3;color:var(--soft)}
@@ -83,12 +85,14 @@ en:'<path fill="#012169" d="M0 0h36v36H0z"/><path stroke="#fff" stroke-width="7"
 pt:'<path fill="#009c3b" d="M0 0h36v36H0z"/><path fill="#ffdf00" d="M18 6l14 12-14 12L4 18z"/><circle cx="18" cy="18" r="6.2" fill="#002776"/><path d="M12.300 16.500q6-1.200 11.400 3" stroke="#fff" stroke-width="1.300" fill="none"/>',
 fr:'<path fill="#0055a4" d="M0 0h12v36H0z"/><path fill="#fff" d="M12 0h12v36H12z"/><path fill="#ef4135" d="M24 0h12v36H24z"/>',
 de:'<path d="M0 0h36v12H0z"/><path fill="#d00" d="M0 12h36v12H0z"/><path fill="#ffce00" d="M0 24h36v12H0z"/>',
-es:'<path fill="#aa151b" d="M0 0h36v36H0z"/><path fill="#f1bf00" d="M0 9h36v18H0z"/><path fill="#aa151b" d="M9 14h6v6a3 3 0 0 1-6 0z"/>'};
+es:'<path fill="#aa151b" d="M0 0h36v36H0z"/><path fill="#f1bf00" d="M0 9h36v18H0z"/><path fill="#aa151b" d="M9 14h6v6a3 3 0 0 1-6 0z"/>',
+ru:'<path fill="#fff" d="M0 0h36v12H0z"/><path fill="#0039a6" d="M0 12h36v12H0z"/><path fill="#d52b1e" d="M0 24h36v12H0z"/>',
+zh:'<path fill="#ee1c25" d="M0 0h36v36H0z"/><g fill="#ff0">'+[[12.5,15,5.6],[20.5,8.5,1.9],[23.8,12,1.9],[23.8,16.8,1.9],[20.5,20.4,1.9]].map(([x,y,r])=>`<path d="M${[...Array(10)].map((_,i)=>{const a=i*Math.PI/5-Math.PI/2,q=i%2?r*.382:r;return (x+q*Math.cos(a)).toFixed(2)+' '+(y+q*Math.sin(a)).toFixed(2)}).join('L')}z"/>`).join('')+'</g>'};
 const ICO={wifi:'<path d="M6 19a26 26 0 0 1 36 0M13 27a16 16 0 0 1 22 0M20 34a6 6 0 0 1 8 0"/>',regras:'<path d="M24 41S7 31 7 18.500A9 9 0 0 1 24 14a9 9 0 0 1 17 4.500C41 31 24 41 24 41z"/>',lixo:'<path d="M9 14h30M19 14V8h10v6M13 14l2 27h18l2-27M21 22v11M27 22v11"/>',videos:'<path d="M7 11h34v26H7zM20 18v12l10-6z"/>',checkout:'<circle cx="16" cy="32" r="8"/><path d="M22 26L40 8M33 15l6 6"/>'};
 // Mesmos botões redondos da capa do fioridivite.com
 const SATS=[['vicino.html','Vicino<br>a Me','#1f4f7a','<path d="M24 42s-12-11.500-12-21a12 12 0 0 1 24 0c0 9.500-12 21-12 21z"/><circle cx="24" cy="21" r="4.500"/>'],['gazzetta.html','La<br>Gazzetta','#1c1712','<path d="M9 11h24v26a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3z"/><path d="M33 18h6v19a3 3 0 0 1-6 0M14 17h14M14 23h6M14 28h6M14 33h14"/><rect x="23" y="22" width="5" height="7" rx="1"/>'],['carta.html','Carta<br>dei vini','#6e1530','<path d="M16 7h16l-1 12a7 7 0 0 1-14 0zM24 26v12M17 41h14M17.600 15h12.800"/>'],['oli.html','Carta<br>degli oli','#4f6b2a','<path d="M24 7c-6 9-10 15-10 21a10 10 0 0 0 20 0c0-6-4-12-10-21z"/><path d="M19 30c1 3 3 5 6 5"/>']];
 const IG='<svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="igc" cx="30%" cy="107%" r="150%"><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="32" height="32" rx="8" fill="url(#igc)"/><g fill="none" stroke="#fff" stroke-width="2.4"><rect x="7" y="7" width="18" height="18" rx="5.500"/><circle cx="16" cy="16" r="4.400"/></g><circle cx="21.600" cy="10.400" r="1.400" fill="#fff"/></svg>';
-const CURTO={it:'Italiano',en:'English',pt:'Português',fr:'Français',de:'Deutsch',es:'Español'};
+const CURTO={it:'Italiano',en:'English',pt:'Português',fr:'Français',de:'Deutsch',es:'Español',ru:'Русский',zh:'中文'};
 const linguas=()=>`<div class="linguas">${Object.keys(TEXTOS).map(k=>`<button data-l="${k}" lang="${k}" aria-pressed="${k===L}"><svg viewBox="0 0 36 36" aria-hidden="true">${BAN[k]}</svg>${CURTO[k]}</button>`).join('')}</div>`;
 const dia=(s,c)=>{const[a,m,d]=s.split('-').map(Number);return new Date(a,m-1,d).toLocaleDateString(c,{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
 const datas=(t,sep=' ')=>`${t.de} ${dia(E.entrada,t.loc)}${sep}${t.a} ${dia(E.saida,t.loc)}`.trim();
@@ -100,7 +104,7 @@ const cod=(r,v,t,n)=>`<div class="cod"><span><small>${r}</small><b class="${n?'n
 const wifi=t=>cod(t.net,E.rede,t)+cod(t.pw,E.senha,t);
 const foto=(f,a='',c='foto')=>f?`<img class="${c}${['porta','escada','portacasa','cofre'].includes(f)&&c?' alta':''}" data-f="${f}" alt="${esc(a)}">`:'';
 const T={
-home:t=>`${linguas()}<div class="ola"><img src="emblema.webp" alt="Fiori di Vite" width="560" height="517"><h1>${t.ciao}${E.nome?', '+esc(E.nome):''}!</h1><p class="d">${datas(t,'<br>')}</p><p class="m">${t.bem}</p></div>
+home:t=>`${linguas()}<div class="ola"><img src="emblema.webp" alt="Fiori di Vite" width="560" height="517"><h1>${t.ciao}${E.nome?(L==='zh'?'，':', ')+esc(E.nome):''}${L==='zh'?'！':'!'}</h1><p class="d">${datas(t,'<br>')}</p><p class="m">${t.bem}</p></div>
 ${E.ok?`<section class="cx"><h2>${t.go}</h2><p>${t.goP}</p><button class="b" data-t="passo">${t.goB}</button></section>
 <section class="cx"><h2>${t.save}</h2><p>${t.saveP}</p><button class="b s" data-t="salvar">${t.save}</button></section>
 <div class="menu">${[['wifi',t.wifi],['regras',t.rules],['lixo',t.waste],['videos',t.videos],['checkout',t.out]].map(([h,n])=>`<button data-t="${h}"><svg viewBox="0 0 48 48" aria-hidden="true">${ICO[h]}</svg>${n}</button>`).join('')}</div>`
@@ -128,9 +132,11 @@ salvar:t=>topo(t)+`<h2>${t.savT}</h2><div class="txt"><p>${t.savP}</p></div><but
 // ---- cartão para usar sem internet: uma imagem só, na língua escolhida
 async function cartao(t){
  const W=1080,M=64,c=document.createElement('canvas'),g=c.getContext('2d');c.width=W;c.height=6400;g.fillStyle='#fff';g.fillRect(0,0,W,6400);let y=0;
- const txt=(s,f,cor='#1c1712',lh=1.28)=>{g.font=f;g.fillStyle=cor;const h=parseInt(f.match(/(\d+)px/)[1])*lh;let l='';for(const p of s.split(' ')){if(l&&g.measureText(l+' '+p).width>W-2*M){y+=h;g.fillText(l,M,y);l=p}else l=l?l+' '+p:p}y+=h;g.fillText(l,M,y)};
- const S='"Source Sans 3",sans-serif',P='"Playfair Display",serif';
- try{await Promise.all(['900 60px "Playfair Display"','700 40px "Source Sans 3"','400 40px "Source Sans 3"'].map(f=>document.fonts.load(f)))}catch(e){}
+ const txt=(s,f,cor='#1c1712',lh=1.28)=>{g.font=f;g.fillStyle=cor;const h=parseInt(f.match(/(\d+)px/)[1])*lh;let l='';for(const p of pedacos(s)){if(l&&g.measureText((l+p).trimEnd()).width>W-2*M){y+=h;g.fillText(l.trimEnd(),M,y);l=p}else l+=p}y+=h;g.fillText(l,M,y)};
+ // Chinês não tem espaços: quebra entre ideogramas, sem começar linha com pontuação.
+ const pedacos=s=>s.match(/[\u3400-\u9fff“（][，。：！？、；”）]*|[^\s\u3400-\u9fff“（]+\s*|\s+/g)||[];
+ const zh=L==='zh',C='"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif',S='"Source Sans 3",'+(zh?C:'sans-serif'),P='"Playfair Display",serif',am='AaЖж'+t.savT;
+ try{await Promise.all(['900 60px "Playfair Display"','700 40px "Source Sans 3"','600 38px "Source Sans 3"','400 40px "Source Sans 3"'].map(f=>document.fonts.load(f,am)))}catch(e){}
  g.fillStyle='#6e1530';g.fillRect(0,0,W,250);y=20;txt('Casa Fiori di Vite','900 68px '+P,'#fff');txt(`${E.nome?E.nome+', ':''}${datas(t)}`,'600 38px '+S,'#f3dfb0');y=276;
  const caixa=(r,v,big)=>{y+=20;const h=big?170:130,y0=y;g.fillStyle='#f6efe0';g.fillRect(M-20,y,W-2*M+40,h);txt(r,'600 34px '+S,'#6e1530');txt(v,(big?'700 78px ':'700 44px ')+S,'#1c1712',1.05);y=y0+h+10};
  for(let i=0;i<8;i++){const[a,b]=t.steps[i];txt(`${i+1}. ${a}`,'700 46px '+S,'#6e1530');txt(b,'400 38px '+S);
