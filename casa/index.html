@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Casa Fiori di Vite</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="../logo_medalha.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Sans+3:wght@400;600;700;800&display=swap">
+<style>
+:root{--ink:#1c1712;--soft:#6b5d50;--line:#ece5da;--wine:#6e1530;--gold:#c9a14a;--fundo:#faf7f1;--display:'Playfair Display',Georgia,serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 'Source Sans 3',system-ui,sans-serif;overflow-x:clip}
+main{max-width:560px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right)) 48px max(20px,env(safe-area-inset-left))}
+h1,h2{font-family:var(--display);line-height:1.12;margin:0;text-wrap:balance}h1{font-weight:900;font-size:40px}h2{font-weight:900;font-size:29px}p{margin:0}
+img,svg{display:block;max-width:100%}button,a{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.tri{height:4px;background:linear-gradient(90deg,#009246 0 33.3%,#f4f1ea 33.3% 66.6%,#ce2b37 66.6%)}
+.linguas{display:grid;grid-template-columns:repeat(6,1fr);padding:16px 0 0;max-width:420px;margin:0 auto}
+.linguas button{display:grid;justify-items:center;gap:5px;min-height:64px;padding:4px 0;border:0;background:none;font-size:11.5px;color:var(--soft)}
+.linguas svg{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 1px #0000001a}
+.linguas [aria-pressed=true]{color:var(--wine);font-weight:700}.linguas [aria-pressed=true] svg{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--wine)}
+.ola{text-align:center;padding:26px 0 30px}.ola img{width:168px;height:168px;margin:0 auto 20px}
+.ola .d{text-wrap:balance;color:var(--soft);font-size:18px;margin-top:8px}.ola .m{font:italic 700 18px var(--display);color:var(--wine);margin-top:10px}
+.cx{background:var(--fundo);border-radius:20px;padding:24px;margin-bottom:14px}.cx h2{font-size:25px;margin-bottom:8px}.cx p+.b,.cx p+button{margin-top:18px}.cx .n{color:var(--soft);font-size:16px;margin-top:16px}
+.b{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:52px;padding:10px 24px;border:0;border-radius:999px;background:var(--wine);color:#fff;font-weight:700;font-size:17px;text-decoration:none}
+.b.s{background:#fff;color:var(--wine);box-shadow:inset 0 0 0 1.5px var(--wine)}
+.b.ig{width:auto;min-height:44px;padding:6px 20px;background:linear-gradient(90deg,#c01d8f,#d8322c)}
+.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0 0}
+.menu button{display:flex;align-items:center;gap:12px;min-height:62px;padding:10px 16px;border:1px solid var(--line);border-radius:16px;background:#fff;font-weight:600;text-align:start}
+.menu button:last-child:nth-child(odd){grid-column:1/-1;justify-content:center}.menu svg{flex:none;width:26px;height:26px;fill:none;stroke:var(--wine);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.mais{text-align:center;padding-top:36px}.mais h2{font-size:25px}
+.sats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0 24px}
+.sats a{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;border:3px solid transparent;color:#fff;text-decoration:none;font:700 12px/1.05 var(--display);text-align:center;box-shadow:0 5px 12px -5px #3c1e0a80;transition:transform .15s;background:radial-gradient(circle at 35% 28%,#ffffff29,transparent 55%) padding-box,linear-gradient(var(--c),var(--c)) padding-box,linear-gradient(135deg,#7a5a17,#e8c766 25%,#fff3c2 40%,#b8862b 58%,#f1d27a 78%,#7a5a17) border-box}
+.sats a:hover{transform:scale(1.05)}.sats svg{width:24px;height:24px;margin-bottom:2px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:480px){.sats{gap:18px}.sats a{font-size:16px}.sats svg{width:36px;height:36px}}
+.insta{display:flex;align-items:center;gap:12px;text-align:start;text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:14px 16px}.insta>svg{flex:none;width:42px;height:42px}.insta span{flex:1}.insta b{display:block;font-weight:800}.insta small{display:block;font-size:15px;line-height:1.3;color:var(--soft)}
+.ajuda{text-align:center;color:var(--soft);margin-top:28px}
+.barra{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;color:var(--soft)}.barra button{min-height:44px;border:0;background:none;color:var(--wine);font-weight:700;padding:0 8px 0 0}
+.prog{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-bottom:16px}.prog i{height:4px;border-radius:2px;background:var(--line)}.prog i.on{background:var(--gold)}
+.foto{width:100%;border-radius:18px;background:var(--line);min-height:120px}.foto.alta{max-height:50vh;object-fit:cover}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:16px}.par img{border-radius:14px;width:100%;aspect-ratio:4/5;object-fit:cover;margin-bottom:8px;background:var(--line)}
+.txt{padding:18px 0}.txt p{font-size:18px;margin-top:8px;color:var(--soft)}
+.cod{background:var(--fundo);border-radius:18px;padding:16px 18px;margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}.cod small{display:block;color:var(--soft);font-size:15px}.cod b{font-size:20px;overflow-wrap:anywhere}.cod b.n{font-size:38px;letter-spacing:.12em;line-height:1.1}.cod button{min-height:44px;padding:0 18px;border-radius:999px;border:0;box-shadow:inset 0 0 0 1.5px var(--wine);background:none;color:var(--wine);font-weight:700}
+.nav{position:sticky;bottom:0;background:#fff;padding:12px 0 max(12px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 2fr;gap:10px}
+.vid{display:inline-flex;min-height:44px;align-items:center;color:var(--wine);font-weight:700}
+ul{list-style:none;margin:14px 0;padding:0}li{border-bottom:1px solid var(--line);padding:15px 0;font-size:18px}li small{display:block;color:var(--soft);font-size:16px}li a{display:block;color:var(--wine);font-weight:600;text-decoration:none}
+label{display:flex;gap:14px;align-items:center}input[type=checkbox]{width:26px;height:26px;accent-color:var(--wine);flex:none}
+.cartao{width:100%;border-radius:14px;border:1px solid var(--line);margin:16px 0}
+.so{min-height:80vh;display:grid;align-content:center;justify-items:center;text-align:center;gap:14px;color:var(--soft)}.so img{width:150px}.so h1{color:var(--ink);font-size:32px}.so .b{width:auto}
+</style></head><body><div class="tri"></div><main id="app" aria-live="polite"></main>
+<script src="textos.js"></script>
+<script>
+{
+const app=document.getElementById('app'),$=s=>app.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const guarda=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+// ---- a chave da estadia vem no link, depois do #, e nunca é enviada ao servidor
+const token=location.hash.slice(1),valido=/^[\w-]{22}$/.test(token||'');
+const enc=new TextEncoder,sha=s=>crypto.subtle.digest('SHA-256',enc.encode(s));
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const b64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const importa=k=>crypto.subtle.importKey('raw',k,'AES-GCM',false,['decrypt']);
+const decifra=async(k,b)=>crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12));
+const baixa=async u=>{const r=await fetch(u,{cache:'no-cache'});if(r.status===404)return null;if(!r.ok)throw Error(r.status);return r.arrayBuffer()};
+let E=null,CASA=null,kf=null,estado='carrega',L='',tela='home',passo=1,feitos={},cartaoUrl=null;const fotos={};
+const roma=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Rome'});
+const idioma=()=>{const s=guarda('lingua:'+(token||'').slice(0,6)),n=(navigator.language||'it').slice(0,2);return TEXTOS[s]?s:E&&TEXTOS[E.lingua]?E.lingua:TEXTOS[n]?n:'en'};
+const fotoUrl=f=>fotos[f]||=(async()=>{const b=await baixa(`p/${f}.bin`);return new Blob([await decifra(kf,b)],{type:'image/jpeg'})})().catch(e=>{delete fotos[f];throw e});
+async function abre(){
+ estado='carrega';
+ try{
+  if(!valido){estado='sem';return}
+  const b=await baixa(`e/${hex(await sha('id:'+token)).slice(0,32)}.bin`);
+  if(!b){estado='fim';return}
+  E=JSON.parse(new TextDecoder().decode(await decifra(await importa(await sha('chave:'+token)),b)));
+  if(roma()>E.saida){E=null;estado='fim';return}
+  if(E.ok){kf=await importa(b64(E.chave));CASA=JSON.parse(new TextDecoder().decode(await decifra(kf,await baixa('p/textos.bin'))))}
+  estado='ok';
+ }catch(e){console.error(e);E=null;estado='rede'}
+}
+const BAN={it:'<path fill="#009246" d="M0 0h12v36H0z"/><path fill="#fff" d="M12 0h12v36H12z"/><path fill="#ce2b37" d="M24 0h12v36H24z"/>',
+en:'<path fill="#012169" d="M0 0h36v36H0z"/><path stroke="#fff" stroke-width="7" d="M0 0l36 36M36 0L0 36"/><path stroke="#c8102e" stroke-width="3" d="M0 0l36 36M36 0L0 36"/><path stroke="#fff" stroke-width="11" d="M18 0v36M0 18h36"/><path stroke="#c8102e" stroke-width="6.5" d="M18 0v36M0 18h36"/>',
+pt:'<path fill="#009c3b" d="M0 0h36v36H0z"/><path fill="#ffdf00" d="M18 6l14 12-14 12L4 18z"/><circle cx="18" cy="18" r="6.2" fill="#002776"/><path d="M12.300 16.500q6-1.200 11.400 3" stroke="#fff" stroke-width="1.300" fill="none"/>',
+fr:'<path fill="#0055a4" d="M0 0h12v36H0z"/><path fill="#fff" d="M12 0h12v36H12z"/><path fill="#ef4135" d="M24 0h12v36H24z"/>',
+de:'<path d="M0 0h36v12H0z"/><path fill="#d00" d="M0 12h36v12H0z"/><path fill="#ffce00" d="M0 24h36v12H0z"/>',
+es:'<path fill="#aa151b" d="M0 0h36v36H0z"/><path fill="#f1bf00" d="M0 9h36v18H0z"/><path fill="#aa151b" d="M9 14h6v6a3 3 0 0 1-6 0z"/>'};
+const ICO={wifi:'<path d="M6 19a26 26 0 0 1 36 0M13 27a16 16 0 0 1 22 0M20 34a6 6 0 0 1 8 0"/>',regras:'<path d="M24 41S7 31 7 18.500A9 9 0 0 1 24 14a9 9 0 0 1 17 4.500C41 31 24 41 24 41z"/>',lixo:'<path d="M9 14h30M19 14V8h10v6M13 14l2 27h18l2-27M21 22v11M27 22v11"/>',videos:'<path d="M7 11h34v26H7zM20 18v12l10-6z"/>',checkout:'<circle cx="16" cy="32" r="8"/><path d="M22 26L40 8M33 15l6 6"/>'};
+// Mesmos botões redondos da capa do fioridivite.com
+const SATS=[['vicino.html','Vicino<br>a Me','#1f4f7a','<path d="M24 42s-12-11.500-12-21a12 12 0 0 1 24 0c0 9.500-12 21-12 21z"/><circle cx="24" cy="21" r="4.500"/>'],['gazzetta.html','La<br>Gazzetta','#1c1712','<path d="M9 11h24v26a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3z"/><path d="M33 18h6v19a3 3 0 0 1-6 0M14 17h14M14 23h6M14 28h6M14 33h14"/><rect x="23" y="22" width="5" height="7" rx="1"/>'],['carta.html','Carta<br>dei vini','#6e1530','<path d="M16 7h16l-1 12a7 7 0 0 1-14 0zM24 26v12M17 41h14M17.600 15h12.800"/>'],['oli.html','Carta<br>degli oli','#4f6b2a','<path d="M24 7c-6 9-10 15-10 21a10 10 0 0 0 20 0c0-6-4-12-10-21z"/><path d="M19 30c1 3 3 5 6 5"/>']];
+const IG='<svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="igc" cx="30%" cy="107%" r="150%"><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="32" height="32" rx="8" fill="url(#igc)"/><g fill="none" stroke="#fff" stroke-width="2.4"><rect x="7" y="7" width="18" height="18" rx="5.500"/><circle cx="16" cy="16" r="4.400"/></g><circle cx="21.600" cy="10.400" r="1.400" fill="#fff"/></svg>';
+const CURTO={it:'Italiano',en:'English',pt:'Português',fr:'Français',de:'Deutsch',es:'Español'};
+const linguas=()=>`<div class="linguas">${Object.keys(TEXTOS).map(k=>`<button data-l="${k}" lang="${k}" aria-pressed="${k===L}"><svg viewBox="0 0 36 36" aria-hidden="true">${BAN[k]}</svg>${CURTO[k]}</button>`).join('')}</div>`;
+const dia=(s,c)=>{const[a,m,d]=s.split('-').map(Number);return new Date(a,m-1,d).toLocaleDateString(c,{day:'numeric',month:'long'})};
+const datas=t=>[t.de,dia(E.entrada,t.loc),t.a,dia(E.saida,t.loc)].filter(Boolean).join(' ');
+const maps=()=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(CASA.endereco);
+const vurl=i=>'https://photos.app.goo.gl/'+CASA.videos[i];
+const FOTO=[null,'rua','rota','vaga','porta','escada','portacasa',null],VID={1:0,4:2,5:3};
+const topo=(t,x='')=>`<div class="barra"><button data-t="home">‹ ${t.home}</button><span>${x}</span></div>`;
+const cod=(r,v,t,n)=>`<div class="cod"><span><small>${r}</small><b class="${n?'n':''}">${esc(v)}</b></span><button data-copia="${esc(v)}">${t.copy}</button></div>`;
+const wifi=t=>cod(t.net,E.rede,t)+cod(t.pw,E.senha,t);
+const foto=(f,a='',c='foto')=>f?`<img class="${c}${['porta','escada','portacasa','cofre'].includes(f)&&c?' alta':''}" data-f="${f}" alt="${esc(a)}">`:'';
+const T={
+home:t=>`${linguas()}<div class="ola"><img src="brasao.webp" alt="Fiori di Vite" width="168" height="168"><h1>${t.ciao}${E.nome?', '+esc(E.nome):''}!</h1><p class="d">Casa Fiori di Vite<br>${datas(t)}</p><p class="m">${t.bem}</p></div>
+${E.ok?`<section class="cx"><h2>${t.go}</h2><p>${t.goP}</p><button class="b" data-t="passo">${t.goB}</button></section>
+<section class="cx"><h2>${t.save}</h2><p>${t.saveP}</p><button class="b s" data-t="salvar">${t.save}</button></section>
+<div class="menu">${[['wifi',t.wifi],['regras',t.rules],['lixo',t.waste],['videos',t.videos],['checkout',t.out]].map(([h,n])=>`<button data-t="${h}"><svg viewBox="0 0 48 48" aria-hidden="true">${ICO[h]}</svg>${n}</button>`).join('')}</div>`
+:`<section class="cx"><h2>${t.lockT}</h2><p>${t.lockP}</p>${E.check?`<a class="b" href="${esc(E.check)}" target="_blank" rel="noopener">${t.lockB}</a>`:''}<p class="n">${t.lockD}</p></section>`}
+<section class="mais"><h2>${t.more}</h2><div class="sats">${SATS.map(([u,n,c,p])=>`<a href="../${u}" target="_blank" rel="noopener" style="--c:${c}"><svg viewBox="0 0 48 48" aria-hidden="true">${p}</svg>${n}</a>`).join('')}</div>
+<a class="insta" href="https://www.instagram.com/fioridivite/" target="_blank" rel="noopener">${IG}<span><b>@fioridivite</b><small>${t.ig}</small></span><em class="b ig" style="font-style:normal">${t.seg}</em></a></section>
+<p class="ajuda">${t.help}</p>`,
+passo:t=>{const i=passo-1,[a,b]=t.steps[i];
+return topo(t,`${t.step} ${passo} ${t.of} 8`)+`<div class="prog">${t.steps.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div>
+${i===0?'<img src="brasao.webp" alt="" width="180" style="margin:20px auto">':''}${foto(FOTO[i],a)}
+<div class="txt"><h2>${a}</h2><p>${b}</p></div>
+${i===0?`<a class="b s" href="${esc(maps())}" target="_blank" rel="noopener">${t.maps}</a>`:''}
+${i===4?cod(t.code,E.codigo,t,1)+foto('cofre',t.code):''}
+${i===5?`<div class="par">${['plat1','plat2'].map((f,j)=>`<div>${foto(f,'','')}${t.plat[j]}</div>`).join('')}</div>`:''}
+${i===7?wifi(t):''}
+${i in VID?`<a class="vid" href="${vurl(VID[i])}" target="_blank" rel="noopener">${t.video}</a>`:''}
+<div class="nav"><button class="b s" data-p="${i}">${t.back}</button><button class="b" data-p="${passo+1}">${i<7?t.next:t.end}</button></div>`},
+wifi:t=>topo(t)+`<h2>${t.wifi}</h2><div style="margin-top:18px">${wifi(t)}</div>`,
+regras:t=>topo(t)+`<h2>${t.rules}</h2><div class="txt"><p>${t.rulesP}</p></div><ul>${t.rulesL.map(x=>`<li>${x}</li>`).join('')}</ul>`,
+lixo:t=>topo(t)+`<h2>${t.waste}</h2><div class="txt"><p>${t.wasteP}</p></div>${foto('rua',t.waste)}<ul>${t.wasteL.map(([a,b])=>`<li><b>${a}</b><small>${b}</small></li>`).join('')}</ul>`,
+videos:t=>topo(t)+`<h2>${t.videos}</h2><ul>${t.vidL.map((x,i)=>`<li><a href="${vurl(i)}" target="_blank" rel="noopener">${x}</a></li>`).join('')}</ul>`,
+checkout:t=>topo(t)+`<h2>${t.out}</h2><div class="txt"><p>${t.outP}</p></div><ul>${t.outL.map((x,i)=>`<li><label><input type="checkbox" data-c="${i}" ${feitos[i]?'checked':''}>${x}</label></li>`).join('')}</ul><p>${t.outE}</p>`,
+salvar:t=>topo(t)+`<h2>${t.savT}</h2><div class="txt"><p>${t.savP}</p></div><button class="b" id="baixa" disabled>${t.savB}</button><img class="cartao" id="cartao" alt="${t.savT}"><p class="ajuda">${t.savH}</p>`
+};
+// ---- cartão para usar sem internet: uma imagem só, na língua escolhida
+async function cartao(t){
+ const W=1080,M=64,c=document.createElement('canvas'),g=c.getContext('2d');c.width=W;c.height=6400;g.fillStyle='#fff';g.fillRect(0,0,W,6400);let y=0;
+ const txt=(s,f,cor='#1c1712',lh=1.28)=>{g.font=f;g.fillStyle=cor;const h=parseInt(f.match(/(\d+)px/)[1])*lh;let l='';for(const p of s.split(' ')){if(l&&g.measureText(l+' '+p).width>W-2*M){y+=h;g.fillText(l,M,y);l=p}else l=l?l+' '+p:p}y+=h;g.fillText(l,M,y)};
+ const S='"Source Sans 3",sans-serif',P='"Playfair Display",serif';
+ try{await Promise.all(['900 60px "Playfair Display"','700 40px "Source Sans 3"','400 40px "Source Sans 3"'].map(f=>document.fonts.load(f)))}catch(e){}
+ g.fillStyle='#6e1530';g.fillRect(0,0,W,210);y=20;txt('Casa Fiori di Vite','900 68px '+P,'#fff');txt(`${E.nome?E.nome+', ':''}${datas(t)}`,'600 38px '+S,'#f3dfb0');y=236;
+ const caixa=(r,v,big)=>{y+=20;const h=big?170:130,y0=y;g.fillStyle='#f6efe0';g.fillRect(M-20,y,W-2*M+40,h);txt(r,'600 34px '+S,'#6e1530');txt(v,(big?'700 78px ':'700 44px ')+S,'#1c1712',1.05);y=y0+h+10};
+ for(let i=0;i<8;i++){const[a,b]=t.steps[i];txt(`${i+1}. ${a}`,'700 46px '+S,'#6e1530');txt(b,'400 38px '+S);
+  if(i===4)caixa(t.code,E.codigo,1);if(i===5)txt(t.plat.join(' '),'400 34px '+S,'#6b5d50');if(i===7){caixa(t.net,E.rede);caixa(t.pw,E.senha)}
+  if(FOTO[i]&&i<5){const b=await createImageBitmap(await fotoUrl(FOTO[i])),w=W-2*M,h=Math.min(w*b.height/b.width,560),sh=b.width*h/w;y+=22;g.drawImage(b,0,(b.height-sh)*.25,b.width,sh,M,y,w,h);y+=h}y+=36}
+ txt(t.out,'700 46px '+S,'#6e1530');txt(t.outP,'400 38px '+S);t.outL.forEach(x=>txt('• '+x,'400 38px '+S));y+=20;txt(t.help,'600 34px '+S,'#6b5d50');y+=56;
+ const d=document.createElement('canvas');d.width=W;d.height=y;d.getContext('2d').drawImage(c,0,0);return new Promise(r=>d.toBlob(r,'image/jpeg',.86));
+}
+async function preparaCartao(t){
+ const l=L;let b;try{b=await cartao(t)}catch(e){console.error(e);return}
+ const im=$('#cartao'),bt=$('#baixa');if(!im||l!==L)return;if(cartaoUrl)URL.revokeObjectURL(cartaoUrl);cartaoUrl=URL.createObjectURL(b);im.src=cartaoUrl;bt.disabled=false;
+ bt.onclick=async()=>{const f=new File([b],'casa-fiori-di-vite.jpg',{type:'image/jpeg'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=cartaoUrl;a.download=f.name;document.body.append(a);a.click();a.remove()}
+}
+function pinta(){
+ L=idioma();document.documentElement.lang=L;const u=TEXTOS[L];
+ if(estado!=='ok'){app.innerHTML=estado==='carrega'?'':`${linguas()}<div class="so"><img src="brasao.webp" alt="Fiori di Vite"><h1>${estado==='fim'?u.fimT:u.semT}</h1><p>${estado==='fim'?u.fimP:estado==='sem'?u.semP:u.redeP}</p>${estado==='rede'?`<button class="b" id="tenta">${u.tenta}</button>`:'<a class="b" href="../">fioridivite.com</a>'}</div>`;return}
+ const t=E.ok?{...CASA.T[L],...u}:u;app.innerHTML=(E.ok?T[tela]||T.home:T.home)(t);
+ for(const im of app.querySelectorAll('[data-f]'))fotoUrl(im.dataset.f).then(b=>{im.src=URL.createObjectURL(b);im.onload=()=>URL.revokeObjectURL(im.src)}).catch(()=>{});
+ if(E.ok&&tela==='salvar')preparaCartao(t);
+}
+// O botão Voltar do celular anda pelas telas; o endereço com a chave não muda.
+const vai=(t,p=1)=>{tela=t;passo=p;history.pushState({t,p},'');pinta();scrollTo(0,0)};
+addEventListener('popstate',e=>{tela=e.state?.t||'home';passo=e.state?.p||1;pinta();scrollTo(0,0)});
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.l){guarda('lingua:'+(token||'').slice(0,6),d.l);const y=scrollY;pinta();scrollTo(0,y)}
+ else if(d.p)+d.p<1||+d.p>8?vai('home'):vai('passo',+d.p);
+ else if(d.t)vai(d.t);
+ else if(b.id==='tenta')abre().then(pinta);
+ else if(d.copia)navigator.clipboard.writeText(d.copia).then(()=>{b.textContent=CASA.T[L].copied}).catch(()=>{})});
+app.addEventListener('change',e=>{if(e.target.dataset.c)feitos[e.target.dataset.c]=e.target.checked});
+// Voltou do check-in online ou deixou a página aberta: confere se já há novidade.
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!valido)return;if(estado==='ok'&&E.ok&&roma()<=E.saida)return;const a=E,s=estado;abre().then(()=>{if(estado==='rede'&&s==='ok'){E=a;estado=s}pinta()})});
+addEventListener('hashchange',()=>location.reload());
+abre().then(pinta);
+}
+</script></body></html>
