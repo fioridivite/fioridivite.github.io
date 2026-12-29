@@ -29,10 +29,10 @@ img,svg{display:block;max-width:100%}button,a{font:inherit;color:inherit}button{
 .menu button{display:flex;align-items:center;gap:12px;min-height:62px;padding:10px 16px;border:1px solid var(--line);border-radius:16px;background:#fff;font-weight:600;text-align:start}
 .menu button:last-child:nth-child(odd){grid-column:1/-1;justify-content:center}.menu svg{flex:none;width:26px;height:26px;fill:none;stroke:var(--wine);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .mais{text-align:center;padding-top:36px}.mais h2{font-size:25px}
-.sats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 24px}
-.sats a{display:grid;justify-items:center;gap:8px;color:var(--ink);text-decoration:none;font:700 14px/1.15 var(--display);text-align:center}
-.sats i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:2.5px solid transparent;box-shadow:0 4px 10px -5px #3c1e0a80;transition:transform .15s;background:radial-gradient(circle at 35% 28%,#ffffff29,transparent 55%) padding-box,linear-gradient(var(--c),var(--c)) padding-box,linear-gradient(135deg,#7a5a17,#e8c766 25%,#fff3c2 40%,#b8862b 58%,#f1d27a 78%,#7a5a17) border-box}
-.sats a:hover i{transform:scale(1.06)}.sats svg{width:25px;height:25px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.sats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0 24px}
+.sats a{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;border:3px solid transparent;color:#fff;text-decoration:none;font:700 12px/1.05 var(--display);text-align:center;box-shadow:0 5px 12px -5px #3c1e0a80;transition:transform .15s;background:radial-gradient(circle at 35% 28%,#ffffff29,transparent 55%) padding-box,linear-gradient(var(--c),var(--c)) padding-box,linear-gradient(135deg,#7a5a17,#e8c766 25%,#fff3c2 40%,#b8862b 58%,#f1d27a 78%,#7a5a17) border-box}
+.sats a:hover{transform:scale(1.05)}.sats svg{width:24px;height:24px;margin-bottom:2px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:480px){.sats{gap:18px}.sats a{font-size:16px}.sats svg{width:36px;height:36px}}
 .insta{display:flex;align-items:center;gap:12px;text-align:start;text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:14px 16px}.insta>svg{flex:none;width:42px;height:42px}.insta span{flex:1}.insta b{display:block;font-weight:800}.insta small{display:block;font-size:15px;line-height:1.3;color:var(--soft)}
 .ajuda{text-align:center;color:var(--soft);margin-top:28px}
 .barra{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;color:var(--soft)}.barra button{min-height:44px;border:0;background:none;color:var(--wine);font-weight:700;padding:0 8px 0 0}
@@ -105,7 +105,7 @@ ${E.ok?`<section class="cx"><h2>${t.go}</h2><p>${t.goP}</p><button class="b" dat
 <section class="cx"><h2>${t.save}</h2><p>${t.saveP}</p><button class="b s" data-t="salvar">${t.save}</button></section>
 <div class="menu">${[['wifi',t.wifi],['regras',t.rules],['lixo',t.waste],['videos',t.videos],['checkout',t.out]].map(([h,n])=>`<button data-t="${h}"><svg viewBox="0 0 48 48" aria-hidden="true">${ICO[h]}</svg>${n}</button>`).join('')}</div>`
 :`<section class="cx"><h2>${t.lockT}</h2><p>${t.lockP}</p>${E.check?`<a class="b" href="${esc(E.check)}" target="_blank" rel="noopener">${t.lockB}</a>`:''}<p class="n">${t.lockD}</p></section>`}
-<section class="mais"><h2>${t.more}</h2><div class="sats">${SATS.map(([u,n,c,p])=>`<a href="../${u}" target="_blank" rel="noopener" style="--c:${c}"><i><svg viewBox="0 0 48 48" aria-hidden="true">${p}</svg></i><span>${n}</span></a>`).join('')}</div>
+<section class="mais"><h2>${t.more}</h2><div class="sats">${SATS.map(([u,n,c,p])=>`<a href="../${u}" target="_blank" rel="noopener" style="--c:${c}"><svg viewBox="0 0 48 48" aria-hidden="true">${p}</svg>${n}</a>`).join('')}</div>
 <a class="insta" href="https://www.instagram.com/fioridivite/" target="_blank" rel="noopener">${IG}<span><b>@fioridivite</b><small>${t.ig}</small></span><em class="b ig" style="font-style:normal">${t.seg}</em></a></section>
 <p class="ajuda">${t.help}</p>`,
 passo:t=>{const i=passo-1,[a,b]=t.steps[i];
