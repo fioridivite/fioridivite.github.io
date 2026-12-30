@@ -70,7 +70,7 @@ img,svg{display:block;max-width:100%}button,a{font:inherit;color:inherit}button{
 .vd .pal{flex:1 0 260px;min-height:0;display:grid;place-items:center;container-type:size}.vd .filme{position:relative;width:min(100%,300px);width:min(100cqw,100cqh*var(--r));aspect-ratio:var(--r)}.vd .filme :is(button,img,video){width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:contain}.vd video:focus-visible{outline:0}.vd .erro{position:absolute;inset:auto 12px 12px;margin:0;padding:10px 14px;border-radius:12px;background:#fff;color:var(--ink)}
 ul{list-style:none;margin:14px 0;padding:0}li{border-bottom:1px solid var(--line);padding:15px 0;font-size:18px}li small{display:block;color:var(--soft);font-size:16px}li a{display:block;color:var(--wine);font-weight:600;text-decoration:none}
 label{display:flex;gap:14px;align-items:center}input[type=checkbox]{width:26px;height:26px;accent-color:var(--wine);flex:none}
-.cartao{width:100%;border-radius:14px;border:1px solid var(--line);margin:16px 0}
+.cartoes{display:grid;gap:14px;margin:16px 0}@media(min-width:700px){.cartoes{grid-template-columns:repeat(3,1fr)}}.cartao{width:100%;border-radius:14px;border:1px solid var(--line)}
 .so{min-height:80vh;display:grid;align-content:center;justify-items:center;text-align:center;gap:14px;color:var(--soft)}.so img{width:200px}.so h1{color:var(--ink);font-size:32px}.so .b{width:auto}
 </style></head><body><div class="tri"></div><main id="app" aria-live="polite"></main><dialog class="pn" id="pn" aria-labelledby="pt"></dialog>
 <script>
@@ -159,7 +159,7 @@ const b64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.ch
 const importa=k=>crypto.subtle.importKey('raw',k,'AES-GCM',false,['decrypt']);
 const decifra=async(k,b)=>crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12));
 const baixa=async u=>{const r=await fetch(u,{cache:'no-cache'});if(r.status===404)return null;if(!r.ok)throw Error(r.status);return r.arrayBuffer()};
-let E=null,CASA=null,kf=null,estado='carrega',L='',tela='home',passo=1,emVideo=false,cartaoUrl=null;const fotos={};
+let E=null,CASA=null,kf=null,estado='carrega',L='',tela='home',passo=1,emVideo=false,cartaoUrl=[];const fotos={};
 const roma=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Rome'});
 const idioma=()=>{const s=guarda('lingua:'+(token||'').slice(0,6)),n=(navigator.language||'it').slice(0,2);return TEXTOS[s]?s:E&&TEXTOS[E.lingua]?E.lingua:TEXTOS[n]?n:'en'};
 const fotoUrl=(f,tipo='image/jpeg')=>fotos[f]||=(async()=>{const b=await baixa(`p/${f}.bin`);return new Blob([await decifra(kf,b)],{type:tipo})})().catch(e=>{delete fotos[f];throw e});
@@ -282,38 +282,46 @@ lixo:t=>[t.waste,`<div class="txt"><p>${t.lx[0]}</p></div><img class="foto" styl
 lavar:t=>[t.lava.t,`${lavar(t)}`],
 videos:t=>[t.videos,`${MURAL.map((g,k)=>`${t.mur?`<h3 class="gr">${t.mur[k]}</h3>`:''}<div class="mural">${g.filter(i=>CASA.vid?.[i]&&nomeV(t,i)).map(i=>`<button data-abre="${i}"><img data-f="${CASA.vid[i][0]}c" alt="" style="object-position:50% ${CORTE[i]}%"><i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 13v22l17-11z"/></svg></i><b>${nomeV(t,i)}</b></button>`).join('')}</div>`).join('')}`],
 checkout:t=>[t.out,`<div class="txt"><p>${t.outP}</p></div>${saida(t)}<p>${t.outE}</p>`],
-salvar:t=>[t.savT,`<div class="txt"><p>${t.savP}</p></div><button class="b" id="baixa" disabled>${t.savB}</button><img class="cartao" id="cartao" alt="${t.savT}"><p class="ajuda">${t.savH}</p>`]
+salvar:t=>[t.savT,`<div class="txt"><p>${t.savP}</p></div><button class="b" id="baixa" disabled>${t.savB}</button><div class="cartoes" id="cartoes"></div><p class="ajuda">${t.savH}</p>`]
 };
-// ---- cartão para usar sem internet: uma imagem só, na língua escolhida
+// ---- cartão para usar sem internet: algumas imagens no formato da tela do celular, na língua escolhida.
+// Uma imagem só, muito comprida, perdia a nitidez: o WhatsApp reduz o lado maior para cerca de 1600 pontos.
 async function cartao(t){
- const W=1080,M=64,c=document.createElement('canvas'),g=c.getContext('2d');c.width=W;c.height=12000;g.fillStyle='#fff';g.fillRect(0,0,W,12000);let y=0;
+ const W=1080,M=64,c=document.createElement('canvas'),g=c.getContext('2d');c.width=W;c.height=12000;g.fillStyle='#fff';g.fillRect(0,0,W,12000);let y=0;const corte=[];
  const txt=(s,f,cor='#1c1712',lh=1.28)=>{g.font=f;g.fillStyle=cor;const h=parseInt(f.match(/(\d+)px/)[1])*lh;let l='';for(const p of pedacos(s)){if(l&&g.measureText((l+p).trimEnd()).width>W-2*M){y+=h;g.fillText(l.trimEnd(),M,y);l=p}else l+=p}y+=h;g.fillText(l,M,y)};
  // Chinês não tem espaços: quebra entre ideogramas, sem começar linha com pontuação.
  const pedacos=s=>s.match(/[\u3400-\u9fff“（][，。：！？、；”）]*|[^\s\u3400-\u9fff“（]+\s*|\s+/g)||[];
  const zh=L==='zh',C='"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif',S='"Source Sans 3",'+(zh?C:'sans-serif'),P='"Playfair Display",serif',am='AaЖж'+t.savT;
  try{await Promise.all(['900 60px "Playfair Display"','700 40px "Source Sans 3"','600 38px "Source Sans 3"','400 40px "Source Sans 3"'].map(f=>document.fonts.load(f,am)))}catch(e){}
- g.fillStyle='#6e1530';g.fillRect(0,0,W,250);y=20;txt('Casa Fiori di Vite','900 68px '+P,'#fff');txt(`${E.nome?E.nome+', ':''}${datas(t)}`,'600 38px '+S,'#f3dfb0');y=276;
+ g.fillStyle='#6e1530';g.fillRect(0,0,W,250);y=20;txt('Casa Fiori di Vite','900 68px '+P,'#fff');txt(`${E.nome?E.nome+', ':''}${datas(t)}`,'600 38px '+S,'#f3dfb0');y=276;corte.push(0);
  const caixa=(r,v,big)=>{y+=20;const h=big?170:130,y0=y;g.fillStyle='#f6efe0';g.fillRect(M-20,y,W-2*M+40,h);txt(r,'600 34px '+S,'#6e1530');txt(v,(big?'700 78px ':'700 44px ')+S,'#1c1712',1.05);y=y0+h+10};
  const T1='700 46px '+S,T2='400 38px '+S,T3='700 38px '+S,w=W-2*M,s=t.steps,bmp=async f=>createImageBitmap(await fotoUrl(f));
  // Desenha a imagem na largura do cartão; `prop` corta a altura (altura/largura).
  const im=(b,prop=1e4)=>{const h=Math.min(w*b.height/b.width,w*prop),sh=b.width*h/w;y+=22;g.drawImage(b,0,(b.height-sh)/2,b.width,sh,M,y,w,h);y+=h+8};
  const sobre=async(v,p)=>g.drawImage(await svgImg('data:image/svg+xml,'+encodeURIComponent(v)),M,y-8-w*p,w,w*p);
- for(const[i,[a,b]]of passos(t).entries()){txt(`${i+1}. ${a}`,T1,'#6e1530');if(i===0)txt(s[0][0]+', Montepulciano',T3);else if(b)txt(i===4&&t.cartaoEsc||b,T2);
-  if(i===1)for(const[f,v,p,x]of[['rua',tracoRampa(),1082/1200,s[1]],['aerea',tracoAerea(t),1602/1422,[t.rua[1],s[2][1]]]]){im(await bmp(f));await sobre(v,p);txt(x[0],T3);txt(x[1],T2)}
+ for(const[i,[a,b]]of passos(t).entries()){if(i)corte.push(y);txt(`${i+1}. ${a}`,T1,'#6e1530');if(i===0)txt(s[0][0]+', Montepulciano',T3);else if(b)txt(i===4&&t.cartaoEsc||b,T2);
+  if(i===1)for(const[f,v,p,x]of[['rua',tracoRampa(),1082/1200,s[1]],['aerea',tracoAerea(t),1602/1422,[t.rua[1],s[2][1]]]]){if(f==='aerea'){y+=40;corte.push(y)}im(await bmp(f));await sobre(v,p);txt(x[0],T3);txt(x[1],T2)}
   if(i===2){im(await bmp('vaga'));await sobre(etiqueta(t),892/1300)}
   if(i===3){im(await bmp('porta'));await sobre(balao(t),1322/1200)}
   if(i===4){im(await bmp('portacasa'));txt(s[6][0],T3);txt(s[6][1],T2);y+=16;txt(t.porta[0],T3);txt(t.porta[1],T2)}
   if(i===6){for(const[a,b]of t.sair){y+=14;txt(a,T3);txt(b,T2)}y+=14;txt(t.outE,T2);for(const[a,b]of avalia(t)){y+=30;g.save();g.translate(M-6,y+2);g.scale(1.15,1.15);g.strokeStyle='#b8862f';g.lineWidth=2.6;g.lineJoin='round';g.stroke(new Path2D(IS[3].match(/d="([^"]+)/)[1]));g.restore();g.font=T3;g.fillStyle='#1c1712';g.fillText(a,M+62,y+42);y+=54;txt(b,T2)}}
-  if(i===5){caixa(t.net,E.rede);caixa(t.pw,E.senha);if(t.qr){y+=30;txt(t.qr[0],T3);txt(t.qr[1],T2);const l=460;y+=16;g.drawImage(await svgImg('data:image/svg+xml,'+encodeURIComponent(qrWifi())),(W-l)/2,y,l,l);y+=l}}y+=40}
+  if(i===5){caixa(t.net,E.rede);caixa(t.pw,E.senha);if(t.qr){y+=30;txt(t.qr[0],T3);txt(t.qr[1],T2);const l=380;y+=16;g.drawImage(await svgImg('data:image/svg+xml,'+encodeURIComponent(qrWifi())),(W-l)/2,y,l,l);y+=l}}y+=40}
  txt(t.help,'600 34px '+S,'#6b5d50');y+=56;
- const d=document.createElement('canvas');d.width=W;d.height=y;d.getContext('2d').drawImage(c,0,0);return new Promise(r=>d.toBlob(r,'image/jpeg',.86));
+ corte.push(y);
+ // Reparte nos pontos de corte: o menor número de imagens que cabem na tela e, entre essas divisões, a mais equilibrada.
+ const TOPO=112,MAX=2340,K=corte.length-1,tam=(a,b)=>corte[b]-corte[a]+(a?TOPO:0),melhor=[[0,0,[]]];
+ for(let b=1;b<=K;b++)for(let a=0;a<b;a++){const m=melhor[a],h=tam(a,b);if(!m||(h>MAX&&b-a>1))continue;const q=[m[0]+1,Math.max(m[1],h),[...m[2],[a,b]]];if(!melhor[b]||q[0]<melhor[b][0]||(q[0]===melhor[b][0]&&q[1]<melhor[b][1]))melhor[b]=q}
+ const pg=melhor[K][2];
+ return Promise.all(pg.map(([a,b],i)=>{const d=document.createElement('canvas'),x=d.getContext('2d'),h=corte[b]-corte[a];d.width=W;d.height=tam(a,b)+20;x.fillStyle='#fff';x.fillRect(0,0,W,d.height);x.drawImage(c,0,corte[a],W,h,0,a?TOPO:0,W,h);
+  x.fillStyle='#6e1530';if(a){x.fillRect(0,0,W,88);x.fillStyle='#fff';x.font='900 40px '+P;x.fillText('Casa Fiori di Vite',M,58)}
+  x.font='700 38px '+S;x.fillStyle='#f3dfb0';x.textAlign='right';x.fillText(`${i+1}/${pg.length}`,W-M,a?58:100);return new Promise(r=>d.toBlob(r,'image/jpeg',.88))}));
 }
 async function preparaCartao(t){
  const l=L;let b;try{b=await cartao(t)}catch(e){console.error(e);return}
- const im=pn.querySelector('#cartao'),bt=pn.querySelector('#baixa');if(!im||l!==L)return;if(cartaoUrl)URL.revokeObjectURL(cartaoUrl);cartaoUrl=URL.createObjectURL(b);im.src=cartaoUrl;bt.disabled=false;
- bt.onclick=async()=>{const f=new File([b],'casa-fiori-di-vite.jpg',{type:'image/jpeg'});
-  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
-  const a=document.createElement('a');a.href=cartaoUrl;a.download=f.name;document.body.append(a);a.click();a.remove()}
+ const q=pn.querySelector('#cartoes'),bt=pn.querySelector('#baixa');if(!q||l!==L)return;cartaoUrl.forEach(u=>URL.revokeObjectURL(u));cartaoUrl=b.map(x=>URL.createObjectURL(x));q.innerHTML=cartaoUrl.map((u,i)=>`<img class="cartao" src="${u}" alt="${esc(t.savT)} ${i+1}/${b.length}">`).join('');bt.disabled=false;
+ bt.onclick=async()=>{const fs=b.map((x,i)=>new File([x],`casa-fiori-di-vite-${i+1}.jpg`,{type:'image/jpeg'}));
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:fs})){try{await navigator.share({files:fs});return}catch(e){if(e.name==='AbortError')return}}
+  for(const[i,f]of fs.entries()){const a=document.createElement('a');a.href=cartaoUrl[i];a.download=f.name;document.body.append(a);a.click();a.remove();await new Promise(r=>setTimeout(r,350))}}
 }
 // Troca {onde} pela conversa da plataforma de onde veio a reserva; sem origem conhecida, usa o texto neutro.
 const textos=l=>{const o=TEXTOS[l],i=['airbnb','booking'].indexOf(E?.via);return Object.fromEntries(Object.entries(o).map(([k,v])=>[k,typeof v==='string'?v.replace('{onde}',o.onde[i<0?2:i]):v]))};
