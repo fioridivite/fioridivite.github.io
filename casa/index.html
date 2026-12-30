@@ -22,7 +22,7 @@ img,svg{display:block;max-width:100%}button,a{font:inherit;color:inherit}button{
 .linguas svg{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 1px #0000001a}
 .linguas [aria-pressed=true]{color:var(--wine);font-weight:700}.linguas [aria-pressed=true] svg{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--wine)}
 .ola{text-align:center;padding:24px 0 30px}.ola img{width:224px;height:auto;margin:0 auto 18px}
-.ola .d{text-wrap:balance;color:var(--soft);font-size:18px;margin-top:8px}.ola .m{font:italic 700 18px var(--display);color:var(--wine);margin-top:10px}
+.est{display:grid;grid-template-columns:1fr 1fr;max-width:400px;margin:18px auto 0}.est div+div{border-left:1px solid var(--line)}.est div{padding:2px 8px}.est svg{width:34px;height:34px;margin:0 auto 6px;fill:none;stroke:var(--wine);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.est small,.est b,.est span{display:block}.est small{font-size:15px;font-weight:700;color:var(--wine);margin-bottom:4px}.est b{font:700 22px/1.3 var(--display);white-space:nowrap}.est span{color:var(--soft);font-size:16px;line-height:1.35}.ola .m{font:italic 700 18px var(--display);color:var(--wine);margin-top:18px}
 :lang(zh) .ola .m{font-style:normal}.cx{background:var(--fundo);border-radius:20px;padding:24px;margin-bottom:14px}.cx h2{font-size:25px;margin-bottom:8px}.cx p+.b,.cx p+button{margin-top:18px}.cx .n{color:var(--soft);font-size:16px;margin-top:16px}
 .b{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:52px;padding:10px 24px;border:0;border-radius:999px;background:var(--wine);color:#fff;font-weight:700;font-size:17px;text-decoration:none}
 .b.s{background:#fff;color:var(--wine);box-shadow:inset 0 0 0 1.5px var(--wine)}
@@ -94,8 +94,12 @@ const SATS=[['vicino.html','Vicino<br>a Me','#1f4f7a','<path d="M24 42s-12-11.50
 const IG='<svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="igc" cx="30%" cy="107%" r="150%"><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="32" height="32" rx="8" fill="url(#igc)"/><g fill="none" stroke="#fff" stroke-width="2.4"><rect x="7" y="7" width="18" height="18" rx="5.500"/><circle cx="16" cy="16" r="4.400"/></g><circle cx="21.600" cy="10.400" r="1.400" fill="#fff"/></svg>';
 const CURTO={it:'Italiano',en:'English',pt:'Português',fr:'Français',de:'Deutsch',es:'Español',ru:'Русский',zh:'中文'};
 const linguas=()=>`<div class="linguas">${Object.keys(TEXTOS).map(k=>`<button data-l="${k}" lang="${k}" aria-pressed="${k===L}"><svg viewBox="0 0 36 36" aria-hidden="true">${BAN[k]}</svg>${CURTO[k]}</button>`).join('')}</div>`;
-const dia=(s,c)=>{const[a,m,d]=s.split('-').map(Number);return new Date(a,m-1,d).toLocaleDateString(c,{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
-const datas=(t,sep=' ')=>`${t.de} ${dia(E.entrada,t.loc)}${sep}${t.a} ${dia(E.saida,t.loc)}`.trim();
+// Data curta, com o mês abreviado de cada língua: [dia da semana, 29 abr 27]
+const dia=(s,t)=>{const[a,m,d]=s.split('-').map(Number),x=o=>new Date(a,m-1,d).toLocaleDateString(t.loc,o);
+ return [x({weekday:'long'}),x({day:'numeric',month:'short',year:'numeric'}).replace(L==='pt'?/ de |\./g:/ г\.$/,m=>m===' de '?' ':'').replace(String(a),String(a).slice(2))]};
+const junta=(s,t)=>L==='zh'?dia(s,t).reverse().join(' '):dia(s,t).join(', ');
+const datas=t=>`${t.de} ${junta(E.entrada,t)} ${t.a} ${junta(E.saida,t)}`.trim();
+const bloco=(n,s,t,p)=>{const[w,d]=dia(s,t);return `<div><svg viewBox="0 0 48 48" aria-hidden="true">${p}</svg><small>${n}</small><span>${w}</span><b>${d}</b></div>`};
 const maps=()=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(CASA.endereco);
 const vurl=i=>'https://photos.app.goo.gl/'+CASA.videos[i];
 const FOTO=[null,'rua','rota','vaga','porta','escada','portacasa',null],VID={1:0,4:2,5:3};
@@ -104,7 +108,7 @@ const cod=(r,v,t,n)=>`<div class="cod"><span><small>${r}</small><b class="${n?'n
 const wifi=t=>cod(t.net,E.rede,t)+cod(t.pw,E.senha,t);
 const foto=(f,a='',c='foto')=>f?`<img class="${c}${['porta','escada','portacasa','cofre'].includes(f)&&c?' alta':''}" data-f="${f}" alt="${esc(a)}">`:'';
 const T={
-home:t=>`${linguas()}<div class="ola"><img src="emblema.webp" alt="Fiori di Vite" width="560" height="517"><h1>${t.ciao}${E.nome?(L==='zh'?'，':', ')+esc(E.nome):''}${L==='zh'?'！':'!'}</h1><p class="d">${datas(t,'<br>')}</p><p class="m">${t.bem}</p></div>
+home:t=>`${linguas()}<div class="ola"><img src="emblema.webp" alt="Fiori di Vite" width="560" height="517"><h1>${t.ciao}${E.nome?(L==='zh'?'，':', ')+esc(E.nome):''}${L==='zh'?'！':'!'}</h1><div class="est">${bloco(t.ent,E.entrada,t,'<path d="M27 8h12v32H27M8 24h21M21 16l8 8-8 8"/>')}${bloco(t.sai,E.saida,t,'<path d="M21 8H9v32h12M19 24h21M32 16l8 8-8 8"/>')}</div><p class="m">${t.bem}</p></div>
 ${E.ok?`<section class="cx"><h2>${t.go}</h2><p>${t.goP}</p><button class="b" data-t="passo">${t.goB}</button></section>
 <section class="cx"><h2>${t.save}</h2><p>${t.saveP}</p><button class="b s" data-t="salvar">${t.save}</button></section>
 <div class="menu">${[['wifi',t.wifi],['regras',t.rules],['lixo',t.waste],['videos',t.videos],['checkout',t.out]].map(([h,n])=>`<button data-t="${h}"><svg viewBox="0 0 48 48" aria-hidden="true">${ICO[h]}</svg>${n}</button>`).join('')}</div>`
