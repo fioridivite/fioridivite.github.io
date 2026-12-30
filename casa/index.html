@@ -151,8 +151,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 const app=document.getElementById('app'),pn=document.getElementById('pn'),$=s=>app.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const guarda=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
-// ---- a chave da estadia vem no link, depois do #, e nunca é enviada ao servidor
-const token=location.hash.slice(1),valido=/^[\w-]{22}$/.test(token||'');
+// ---- a chave da estadia vem no link: ?k=chave. O aplicativo do Airbnb joga fora o que vem depois do #, então o formato antigo (#chave) só segue valendo para links já enviados.
+const chaveOk=x=>/^[\w-]{22}$/.test(x||''),token=[location.hash.slice(1),new URLSearchParams(location.search).get('k')].find(chaveOk)||'',valido=!!token;
 const enc=new TextEncoder,sha=s=>crypto.subtle.digest('SHA-256',enc.encode(s));
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 const b64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
