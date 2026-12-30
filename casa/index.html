@@ -184,6 +184,11 @@ const filme=(i,t,nome='')=>{const v=CASA.vid?.[i];return v?`<div class="filme"><
 const mapa=(t,q='mapa')=>'data:image/svg+xml,'+encodeURIComponent(CASA[q].replace('{rampa}',t.mapa[0]).replace('{lixeiras}',t.mapa[1]).replace('{vaga}',t.mapa[2]));
 // Etiqueta "Vaga" sobre a foto do carro, na língua do hóspede (cobre a palavra PARKING da foto original).
 const etiqueta=t=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 888" width="1300" height="888" aria-hidden="true"><g transform="translate(518 584) rotate(8)"><rect x="-165" y="-42" width="330" height="84" rx="14" fill="#fff21a"/><text y="19" text-anchor="middle" font-family="'Source Sans 3','PingFang SC','Noto Sans SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-weight="700" font-size="56" fill="#c8182c">${t.mapa[2]}</text></g></svg>`;
+const FT=`font-family="'Source Sans 3','PingFang SC','Noto Sans SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-weight="700"`;
+// Traçado do manual do Mauricio, na vista aérea e na foto da rampa, com os nomes na língua do hóspede.
+const larg=x=>[...x].reduce((n,c)=>n+(c>'\u2fff'?1:.53),0),tag=(x,y,n,f,fim)=>{const w=larg(n)*f+30,x0=fim?x:x-w/2;return `<rect x="${x0}" y="${y-f*.7}" width="${w}" height="${f*1.4}" rx="8" fill="#fff21a" stroke="#ee2a35" stroke-width="7"/><text x="${x0+w/2}" y="${y+f*.35}" text-anchor="middle" font-size="${f}" fill="#d3161f">${n}</text>`};
+const tracoAerea=t=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1422 1602" width="1422" height="1602" aria-hidden="true" ${FT}><g fill="none" stroke="#ee2a35" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"><path d="M112 1530L133 1281 832 1271 847 862 978 577 986 225M986 281H1066M1046 259l22 22-22 22"/></g><text transform="translate(290 815) rotate(-79)" text-anchor="middle" font-size="84" fill="#fff" stroke="#1c1712" stroke-width="10" paint-order="stroke" stroke-linejoin="round">${t.mapa[4]}</text>${tag(980,190,t.mapa[2],74)}${tag(1078,293,t.mapa[3],48,1)}</svg>`;
+const tracoRampa=()=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" aria-hidden="true"><path d="M560 872L596 640 690 292M664 326L692 286 712 332" fill="none" stroke="#ee2a35" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
 const cena=(im,[a,b])=>`<figure class="cena">${im}<figcaption><b>${a}</b>${b}</figcaption></figure>`;
 const svgImg=async u=>{const m=new Image;m.src=u;await m.decode();return m};
 const T={
@@ -198,7 +203,7 @@ ${E.ok?`<section class="cx"><h2>${t.go}</h2><p>${t.goP}</p><button class="b" dat
 passo:t=>{const i=passo-1,[a,b]=telas(t)[i],s=t.steps;
 return topo(t,`${t.step} ${passo} ${t.of} ${N}`)+`<div class="prog">${VID.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div>
 <h2>${a}</h2><div class="txt" style="padding-top:0"><p>${b}</p></div>
-${i===0?cena(foto('rua',s[1][0],'foto larga'),s[1])+cena(`<img class="foto" src="${mapa(t,'rota')}" alt="${esc(s[2][1])}">`,s[2])+`<a class="b s" href="${esc(maps())}" target="_blank" rel="noopener">${t.maps}</a><div class="txt"><p>${t.cedo}</p></div>`:''}
+${i===0?cena(`<div class="mk">${foto('rua',s[1][0],'foto larga')}${tracoRampa()}</div>`,s[1])+cena(`<div class="mk">${foto('aerea',s[2][1])}${tracoAerea(t)}</div>`,s[2])+`<a class="b s" href="${esc(maps())}" target="_blank" rel="noopener">${t.maps}</a><div class="txt"><p>${t.cedo}</p></div>`:''}
 ${i===1?`<div class="mk">${foto('vaga',a)}${etiqueta(t)}</div>`:''}
 ${i===2?cod(t.code,E.codigo,t,1)+foto('porta',b):''}
 ${i===3?cena(foto('escada',s[5][0],'foto larga'),[s[5][0],''])+cena(foto('portacasa',s[6][1]),s[6]):''}
@@ -226,9 +231,10 @@ async function cartao(t){
  const T1='700 46px '+S,T2='400 38px '+S,T3='700 38px '+S,w=W-2*M,s=t.steps,bmp=async f=>createImageBitmap(await fotoUrl(f));
  // Desenha a imagem na largura do cartão; `prop` corta a altura (altura/largura).
  const im=(b,prop=1e4)=>{const h=Math.min(w*b.height/b.width,w*prop),sh=b.width*h/w;y+=22;g.drawImage(b,0,(b.height-sh)/2,b.width,sh,M,y,w,h);y+=h+8};
+ const sobre=async(v,p)=>g.drawImage(await svgImg('data:image/svg+xml,'+encodeURIComponent(v)),M,y-8-w*p,w,w*p);
  for(const[i,[a,b]]of telas(t).entries()){txt(`${i+1}. ${a}`,T1,'#6e1530');txt(b,T2);
-  if(i===0){txt(t.cedo,T2);im(await bmp('rua'),.62);txt(s[1][0],T3);txt(s[1][1],T2);im(await svgImg(mapa(t,'rota')));txt(s[2][0],T3);txt(s[2][1],T2)}
-  if(i===1){im(await bmp('vaga'));const e=await svgImg('data:image/svg+xml,'+encodeURIComponent(etiqueta(t))),h=w*888/1300;g.drawImage(e,M,y-8-h,w,h)}
+  if(i===0){txt(t.cedo,T2);im(await bmp('rua'));await sobre(tracoRampa(),.75);txt(s[1][0],T3);txt(s[1][1],T2);im(await bmp('aerea'));await sobre(tracoAerea(t),1602/1422);txt(s[2][0],T3);txt(s[2][1],T2)}
+  if(i===1){im(await bmp('vaga'));await sobre(etiqueta(t),888/1300)}
   if(i===2){caixa(t.code,E.codigo,1);im(await bmp('porta'))}
   if(i===3){im(await bmp('portacasa'));txt(s[6][0],T3);txt(s[6][1],T2)}
   if(i===4){const y0=y+22,l=(w-24)/2;for(const[j,f]of['plat1','plat2'].entries()){const b=await bmp(f),sh=Math.min(b.height,b.width*1.2);g.drawImage(b,0,(b.height-sh)/2,b.width,sh,M+j*(l+24),y0,l,l*sh/b.width);y=Math.max(y,y0+l*sh/b.width)}y+=8;txt('1. '+t.plat[0],T2);txt('2. '+t.plat[1],T2)}
