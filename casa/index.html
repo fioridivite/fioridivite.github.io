@@ -185,7 +185,7 @@ const bloco=(n,s,t,p)=>{const[w,d]=dia(s,t);return `<div><svg viewBox="0 0 48 48
 const maps=()=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(CASA.endereco);
 const vurl=i=>'https://photos.app.goo.gl/'+CASA.videos[i];
 // Sete passos, sempre abertos na página inicial: endereço, chegar e estacionar, vaga, chave, escada e porta, Wi-Fi, check-out.
-const N=7,VID=[null,0,null,2,1,null,null];
+const N=7,VID=[null,0,10,2,1,null,null];
 const passos=t=>{const s=t.steps,[en,ch,k,e]=t.telas;return[[en,s[0][1]],[ch,''],s[3],[k,s[4][1]],[e,s[5][1]],s[7],[t.out,t.outP]]};
 const topo=(t,x='')=>`<div class="barra"><button data-t="home">‹ ${t.home}</button><span>${x}</span></div>`;
 const cod=(r,v,t,n)=>`<div class="cod"><span><small>${r}</small><b class="${n?'n':''}">${esc(v)}</b></span><button data-copia="${esc(v)}">${t.copy}</button></div>`;
@@ -228,11 +228,13 @@ const i=passo-1,[a,b]=passos(t)[i],s=t.steps;
 return `<div class="topo"><div><button class="r s" data-p="${i}" aria-label="${t.back}" ${i?'':'disabled'}>${ico('e')}</button><span>${t.step} ${passo} ${t.of} ${N}</span><button class="r" data-p="${passo+1}" aria-label="${t.next}" ${passo<N?'':'disabled'}>${ico('d')}</button></div><div class="prog">${VID.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div></div>
 <h2>${a}</h2>${i===0?`<p class="end"><span>${s[0][0]}</span><a class="b s" href="${esc(maps())}" target="_blank" rel="noopener" aria-label="${t.maps}"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44S9 29 9 19a15 15 0 0 1 30 0c0 10-15 25-15 25z"/><circle cx="24" cy="19" r="5"/></svg><i>Google&nbsp;</i>Maps</a></p>`:''}${b?`<p class="tx">${b}</p>`:''}${i===0?`<p class="tx">${t.cedo}</p>`:''}
 ${i===1?midia(t,i,[['rua',tracoRampa(),s[1]],['aerea',tracoAerea(t),[t.rua[1],s[2][1]]],['ruazinha',tracoRuazinha(t),[s[2][0],t.rua[0]]]]):''}
-${i===2?quadroFotos(t,[['vaga',etiqueta(t),['']]]):''}
+${i===2?midia(t,i,[['vaga',etiqueta(t),['']]]):''}
 ${i===3?midia(t,i,[['porta',balao(t),['']]]):''}
 ${i===4?midia(t,i,[['escada','',[s[5][0],'']],['portacasa','',s[6]]])+`<p class="porta"><svg viewBox="0 0 48 48" aria-hidden="true">${ICO.checkout}</svg><span><b>${t.porta[0]}</b>${t.porta[1]}</span></p>`:''}
 ${i===5?wifi(t):''}${i===6?saida(t)+`<p class="tx">${t.outE}</p>`:''}
 <button class="pe" data-t="salvar"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7v23M14 21l10 10 10-10M9 39h30"/></svg><span><b>${t.pe[0]}</b>${t.pe[1]}</span></button>`};
+// Vídeo com um aviso antes: o hóspede lê a orientação e só depois assiste.
+const comAviso=(t,i,[a,b],d)=>`<p class="porta"><svg viewBox="0 0 48 48" aria-hidden="true">${d}</svg><span><b>${a}</b>${b}</span></p><div class="filmes">${filme(i,t,a)}</div>`;
 const T={
 home:t=>`${linguas()}<div class="ola"><img src="emblema.webp" alt="Fiori di Vite" width="560" height="517"><h1>${t.ciao}${E.nome?(L==='zh'?'，':', ')+esc(E.nome):''}${L==='zh'?'！':'!'}</h1><div class="est">${bloco(t.ent,E.entrada,t,'<path d="M27 8h12v32H27M8 24h21M21 16l8 8-8 8"/>')}${bloco(t.sai,E.saida,t,'<path d="M21 8H9v32h12M19 24h21M32 16l8 8-8 8"/>')}</div><p class="m">${t.bem}</p></div>
 ${E.ok?`<section class="cx aberta" id="chegada">${chegada(t)}</section>
@@ -245,7 +247,7 @@ ${E.ok?`<section class="cx aberta" id="chegada">${chegada(t)}</section>
 wifi:t=>topo(t)+`<h2>${t.wifi}</h2><div style="margin-top:18px">${wifi(t)}</div>`,
 regras:t=>topo(t)+`<h2>${t.rules}</h2><div class="txt"><p>${t.rulesP}</p></div><ul>${t.rulesL.map(x=>`<li>${x}</li>`).join('')}</ul>`,
 lixo:t=>topo(t)+`<h2>${t.waste}</h2><div class="txt"><p>${t.wasteP}</p></div><img class="foto" src="${mapa(t)}" alt="${esc(t.wasteP)}"><ul>${t.wasteL.map(([a,b])=>`<li><b>${a}</b><small>${b}</small></li>`).join('')}</ul>`,
-videos:t=>topo(t)+`<h2>${t.videos}</h2><div class="filmes">${t.vidL.map((x,i)=>x&&filme(i,t,x)).join('')}</div>`,
+videos:t=>topo(t)+`<h2>${t.videos}</h2><div class="filmes">${[0,10,1,2,4,5,6,7,8].map(i=>t.vidL[i]?filme(i,t,t.vidL[i]):'').join('')}</div>${t.gas?comAviso(t,9,t.gas,'<path d="M24 5c2 9 13 14 13 25a13 13 0 0 1-26 0c0-6 4-9 6-14 3 2 4 4 4 7 3-4 5-10 3-18z"/>'):''}${t.platV?comAviso(t,3,t.platV,'<path d="M6 40h9v-9h9v-9h9v-9h9"/>'):''}`,
 checkout:t=>topo(t)+`<h2>${t.out}</h2><div class="txt"><p>${t.outP}</p></div>${saida(t)}<p>${t.outE}</p>`,
 salvar:t=>topo(t)+`<h2>${t.savT}</h2><div class="txt"><p>${t.savP}</p></div><button class="b" id="baixa" disabled>${t.savB}</button><img class="cartao" id="cartao" alt="${t.savT}"><p class="ajuda">${t.savH}</p>`
 };
