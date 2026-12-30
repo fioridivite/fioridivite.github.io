@@ -37,7 +37,6 @@ img,svg{display:block;max-width:100%}button,a{font:inherit;color:inherit}button{
 @media(min-width:480px){.sats{gap:18px}.sats a{font-size:16px}.sats svg{width:36px;height:36px}}
 .insta{display:flex;align-items:center;gap:12px;text-align:start;text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:14px 16px}.insta>svg{flex:none;width:42px;height:42px}.insta span{flex:1}.insta b{display:block;font-weight:800}.insta small{display:block;font-size:15px;line-height:1.3;color:var(--soft)}
 .ajuda{text-align:center;color:var(--soft);margin-top:28px}
-.barra{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;color:var(--soft)}.barra button{min-height:44px;border:0;background:none;color:var(--wine);font-weight:700;padding:0 8px 0 0}
 .prog{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:16px}.prog i{height:4px;border-radius:2px;background:var(--line)}.prog i.on{background:var(--gold)}
 .foto{width:100%;border-radius:18px;background:var(--line);min-height:120px}
 .mk{position:relative}.mk .foto{display:block}.mk svg{position:absolute;inset:0;width:100%;height:100%}.cena{margin:0 0 26px}.cena figcaption{padding:12px 2px 0;color:var(--soft)}.cena figcaption b{display:block;color:var(--ink);font-size:19px}.foto.larga{aspect-ratio:4/3;object-fit:cover}
@@ -59,14 +58,21 @@ img,svg{display:block;max-width:100%}button,a{font:inherit;color:inherit}button{
 .hoje{margin-top:12px;padding:12px 16px;border-radius:14px;background:var(--fundo);font-size:17px;line-height:1.4}.hoje p{display:flex;align-items:center;gap:10px;margin:8px 0 0}.hoje b{display:block;color:var(--wine)}.lx li{color:var(--soft);font-size:16px}.lx b{display:block;color:var(--ink);font-size:18px}.lx small{display:block;margin-top:4px;color:var(--wine);font-size:15px;font-weight:600}
 .gr{margin:20px 0 10px;font:700 17px/1.3 inherit;font-family:inherit;color:var(--soft)}.mural{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(min-width:600px){.mural{grid-template-columns:repeat(4,1fr);gap:12px}}
 .mural button{position:relative;display:block;aspect-ratio:5/4;padding:0;border:0;border-radius:16px;overflow:hidden;background:#3b322c;color:#fff;text-align:start}@media(min-width:600px){.mural button{aspect-ratio:4/5}.mural button b{inset:auto 9px 10px;font-size:15px}}.mural img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .25s}.mural button:hover img{transform:scale(1.04)}.mural button::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#1c1712e6)}.mural b{position:absolute;z-index:1;inset:auto 12px 10px;font-size:16px;line-height:1.2;overflow-wrap:break-word;hyphens:auto}.mural i{position:absolute;z-index:1;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:#6e1530e6;display:grid;place-items:center}.mural i svg{width:21px;fill:#fff}
-@media(min-width:820px){main:has(.mural){max-width:780px}.mural button b{font-size:17px!important}}
-.cine{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:14px 20px 20px;border:0;background:none;color:#fff;overflow:auto}.cine::backdrop{background:#1c1712ee}.cine[open]{display:flex;flex-direction:column;align-items:center;gap:14px}.cine>div{width:100%;max-width:560px}.cine .cab{display:flex;align-items:center;gap:14px}.cine .cab button{flex:none;display:flex;align-items:center;gap:8px;min-height:46px;padding:0 20px 0 14px;border:0;border-radius:999px;background:#fff;color:var(--wine);font-weight:700}.cine .cab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.cine .cab b{font-size:18px;line-height:1.2}.cine .av{display:flex;gap:12px;font-size:16px;line-height:1.4}.cine .av svg{flex:none;width:26px;height:26px;fill:none;stroke:#e8c766;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.cine .pal{flex:1 0 260px;min-height:0;display:grid;place-items:center;container-type:size}.cine .filme{position:relative;width:min(100%,300px);width:min(100cqw,100cqh*var(--r));aspect-ratio:var(--r)}.cine .filme :is(button,img,video){width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:contain}.cine .erro{position:absolute;inset:auto 12px 12px;margin:0;padding:10px 14px;border-radius:12px;background:#fff;color:var(--ink)}
+/* Painel por cima da página inicial: sobe de baixo no celular, fica no centro no computador */
+.pn{position:fixed;inset:auto 0 0;width:100%;max-width:none;height:calc(100vh - 40px);height:calc(100dvh - 40px);max-height:none;margin:0;padding:0;border:0;border-radius:26px 26px 0 0;background:#fff;color:var(--ink);overflow:hidden;animation:sobe .28s cubic-bezier(.2,.8,.2,1)}.pn::backdrop{background:#1c1712a8;animation:surge .28s}.pn.sai{animation:desce .18s ease-in forwards}.pn.sai::backdrop{animation:some .18s forwards}
+@keyframes sobe{from{transform:translateY(100%)}}@keyframes surge{from{opacity:0}}@keyframes desce{to{transform:translateY(100%)}}@keyframes some{to{opacity:0}}@keyframes encolhe{to{opacity:0;transform:translateY(16px) scale(.98)}}@keyframes cresce{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.pn>div{height:100%;display:flex;flex-direction:column}.pc{flex:none;display:flex;align-items:center;gap:14px;padding:14px 20px 12px;border-bottom:1px solid var(--line)}.pc h2{font-size:25px;outline:0}
+.corpo{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:18px 20px 28px;outline-offset:-3px}.corpo>.txt:first-child{padding-top:0}.corpo>.txt:first-child p,.corpo>.gr:first-child{margin-top:0}
+.fila{flex:none;display:flex;justify-content:space-around;padding:8px 10px max(8px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}.fila button{display:grid;place-items:center;width:52px;height:48px;padding:0;border:0;border-radius:16px;background:none;color:var(--soft)}.fila svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.fila [aria-current]{background:#f6e3e7;color:var(--wine)}@media(hover:hover){.fila button:hover{color:var(--wine)}}
+@media(min-width:700px){.pn{inset:0;margin:auto;width:min(720px,100vw - 48px);height:min(800px,100vh - 56px);border-radius:26px;animation-name:cresce}.pn.sai{animation-name:encolhe}.pc{padding:18px 28px 16px}.corpo{padding:22px 28px 32px}.fila{justify-content:center;gap:14px}}
+@media(prefers-reduced-motion:reduce){.pn,.pn::backdrop{animation:none!important}}
+.vd{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px;padding:16px 20px max(20px,env(safe-area-inset-bottom));overflow:auto}.av{display:flex;gap:12px;font-size:16px;line-height:1.4;color:var(--soft)}.av svg{flex:none;width:26px;height:26px;fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.vd .pal{flex:1 0 260px;min-height:0;display:grid;place-items:center;container-type:size}.vd .filme{position:relative;width:min(100%,300px);width:min(100cqw,100cqh*var(--r));aspect-ratio:var(--r)}.vd .filme :is(button,img,video){width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:contain}.vd video:focus-visible{outline:0}.vd .erro{position:absolute;inset:auto 12px 12px;margin:0;padding:10px 14px;border-radius:12px;background:#fff;color:var(--ink)}
 ul{list-style:none;margin:14px 0;padding:0}li{border-bottom:1px solid var(--line);padding:15px 0;font-size:18px}li small{display:block;color:var(--soft);font-size:16px}li a{display:block;color:var(--wine);font-weight:600;text-decoration:none}
 label{display:flex;gap:14px;align-items:center}input[type=checkbox]{width:26px;height:26px;accent-color:var(--wine);flex:none}
 .cartao{width:100%;border-radius:14px;border:1px solid var(--line);margin:16px 0}
 .so{min-height:80vh;display:grid;align-content:center;justify-items:center;text-align:center;gap:14px;color:var(--soft)}.so img{width:200px}.so h1{color:var(--ink);font-size:32px}.so .b{width:auto}
-</style></head><body><div class="tri"></div><main id="app" aria-live="polite"></main>
+</style></head><body><div class="tri"></div><main id="app" aria-live="polite"></main><dialog class="pn" id="pn" aria-labelledby="pt"></dialog>
 <script>
 // Textos da página inicial. As instruções da casa ficam cifradas em p/ e só abrem com o link do hóspede.
 // {onde}: onde o hóspede escreve, pela origem da reserva: [Airbnb, Booking.com, direta ou outra]. A escolha é feita em index.html.
@@ -142,7 +148,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 </script>
 <script>
 {
-const app=document.getElementById('app'),$=s=>app.querySelector(s);
+const app=document.getElementById('app'),pn=document.getElementById('pn'),$=s=>app.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const guarda=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 // ---- a chave da estadia vem no link, depois do #, e nunca é enviada ao servidor
@@ -194,7 +200,6 @@ const vurl=i=>'https://photos.app.goo.gl/'+CASA.videos[i];
 // Sete passos, sempre abertos na página inicial: endereço, chegar e estacionar, vaga, chave, escada e porta, Wi-Fi, check-out.
 const N=7,VID=[null,0,10,2,1,null,null];
 const passos=t=>{const s=t.steps,[en,ch,k,e]=t.telas;return[[en,s[0][1]],[ch,''],s[3],[k,s[4][1]],[e,s[5][1]],s[7],[t.out,t.outP]]};
-const topo=(t,x='')=>`<div class="barra"><button data-t="home">‹ ${t.home}</button><span>${x}</span></div>`;
 const cod=(r,v,t,n)=>`<div class="cod"><span><small>${r}</small><b class="${n?'n':''}">${esc(v)}</b></span><button data-copia="${esc(v)}">${t.copy}</button></div>`;
 // Código QR do Wi-Fi, desenhado aqui com a rede e a senha já decifradas; nada sai do aparelho.
 const qrWifi=()=>{const e=v=>v.replace(/([\\;,:"])/g,'\\$1'),q=qrcode(0,'M');q.addData(unescape(encodeURIComponent(`WIFI:T:WPA;S:${e(E.rede)};P:${e(E.senha)};;`)),'Byte');q.make();const n=q.getModuleCount(),m=4;let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x+m} ${y+m}h1v1h-1z`;
@@ -261,22 +266,23 @@ return[`${A}<rect x="2" y="2" width="516" height="346" rx="22" fill="#fff" strok
 `${A}<rect x="2" y="2" width="516" height="346" rx="22" fill="#fff" stroke="#ddd3c4" stroke-width="3"/><rect x="24" y="50" width="472" height="238" rx="14" fill="#17191c"/><text x="52" y="158" font-size="78" font-weight="600" fill="#fff" letter-spacing="3">0:14</text><path d="M300 66v128M40 202h440" stroke="#4a4f56" stroke-width="2"/><text x="413" y="100" font-size="21" fill="#b9bdc3" text-anchor="middle">Temp.</text><rect x="342" y="130" width="142" height="46" rx="12" fill="#fff"/><text x="413" y="161" font-size="24" font-weight="700" fill="#6e1530" text-anchor="middle">Centrifuga</text>${bola(322,153,3)}
 <g font-size="17" fill="#b9bdc3" text-anchor="middle"><text x="78" y="250">Prelavaggio</text><text x="173" y="250">Risciacquo+</text><text x="376" y="250">Timer</text><text x="446" y="242">Pulizia<tspan x="446" dy="19">Vasca</tspan></text></g><rect x="222" y="222" width="126" height="46" rx="12" fill="#fff"/><text x="285" y="252" font-size="21" font-weight="700" fill="#6e1530" text-anchor="middle">Asciugatura</text>${bola(285,210,4)}</svg>`]};
 const lavar=t=>{const l=t.lava,p=painel(),[a,...s]=l.s;return`<div class="txt"><p>${l.p}</p></div><div class="maq"><img data-f="lava" alt="LG D2R3S08NSWW" width="700" height="950"></div><p class="porta"><svg viewBox="0 0 48 48" aria-hidden="true">${ICO.lavar}</svg><span>${a}</span></p><div class="painel">${p.map((x,i)=>`<figure>${x}<figcaption>${l.lado[i]}</figcaption></figure>`).join('')}</div><ol class="pp">${s.map(x=>`<li><span>${x}</span></li>`).join('')}</ol>${l.n.map(([a,b],i)=>`<p class="porta"><svg viewBox="0 0 48 48" aria-hidden="true">${['<path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.500 10.500l4.300 4.300M33.200 33.200l4.300 4.300M10.500 37.500l4.300-4.300M33.200 14.800l4.300-4.300"/><circle cx="24" cy="24" r="8"/>','<path d="M10 7h20v34H10zM30 9l9 5v31l-9-4"/>'][i]}</svg><span><b>${a}</b>${b}</span></p>`).join('')}`};
+const assuntos=t=>[['wifi',t.wifi],['regras',t.rules],['lixo',t.waste],['videos',t.videos],...(t.lava?[['lavar',t.lava.b]]:[]),['checkout',t.out]];
 const T={
 home:t=>`${linguas()}<div class="ola"><img src="emblema.webp" alt="Fiori di Vite" width="560" height="517"><h1>${t.ciao}${E.nome?(L==='zh'?'，':', ')+esc(E.nome):''}${L==='zh'?'！':'!'}</h1><div class="est">${bloco(t.ent,E.entrada,t,'<path d="M27 8h12v32H27M8 24h21M21 16l8 8-8 8"/>')}${bloco(t.sai,E.saida,t,'<path d="M21 8H9v32h12M19 24h21M32 16l8 8-8 8"/>')}</div><p class="m">${t.bem}</p></div>
 ${E.ok?`<section class="cx aberta" id="chegada">${chegada(t)}</section>
-<div class="menu">${[['wifi',t.wifi],['regras',t.rules],['lixo',t.waste],['videos',t.videos],...(t.lava?[['lavar',t.lava.b]]:[]),['checkout',t.out]].map(([h,n])=>`<button data-t="${h}"><svg viewBox="0 0 48 48" aria-hidden="true">${ICO[h]}</svg>${n}</button>`).join('')}</div>`
+<div class="menu">${assuntos(t).map(([h,n])=>`<button data-t="${h}"><svg viewBox="0 0 48 48" aria-hidden="true">${ICO[h]}</svg>${n}</button>`).join('')}</div>`
 :`<section class="cx"><h2>${t.lockT}</h2><p>${t.lockP}</p>${E.check?`<a class="b" href="${esc(E.check)}" target="_blank" rel="noopener">${t.lockB}</a>`:''}<p class="n">${t.lockD}</p></section>`}
 <section class="mais"><h2>${t.more}</h2><div class="sats">${SATS.map(([u,n,c,p])=>`<a href="../${u}" target="_blank" rel="noopener" style="--c:${c}"><svg viewBox="0 0 48 48" aria-hidden="true">${p}</svg>${n}</a>`).join('')}</div>
 <a class="insta" href="https://www.instagram.com/fioridivite/" target="_blank" rel="noopener">${IG}<span><b>@fioridivite</b><small>${t.ig}</small></span><em class="b ig" style="font-style:normal">${t.seg}</em></a></section>
 <p class="ajuda">${t.help}</p>`,
 
-wifi:t=>topo(t)+`<h2>${t.wifi}</h2><div style="margin-top:18px">${wifi(t)}</div>`,
-regras:t=>topo(t)+`<h2>${t.rules}</h2><div class="txt"><p>${t.rulesP}</p></div><ul class="rg">${t.rulesL.map((x,i)=>`<li><i><svg viewBox="0 0 48 48" aria-hidden="true">${IR[i]||''}</svg></i>${x}</li>`).join('')}</ul>`,
-lixo:t=>topo(t)+`<h2>${t.waste}</h2><div class="txt"><p>${t.lx[0]}</p></div><img class="foto" style="aspect-ratio:1240/780" data-f="lixo" alt="${esc(t.lx[0])}">${semana(t)}<h3 class="gr">${t.lx[5]}</h3><ul class="rg lx">${t.wasteL.map(([a,b],i)=>`<li>${tipo('mpor'[i])}<span><b>${a}</b>${b}<small>${lista([1,2,3,4,5,6,0].filter(d=>CASA.coleta[d].includes('mpor'[i])).map(d=>diaS(d,'long')))}</small></span></li>`).join('')}</ul>`,
-lavar:t=>topo(t)+`<h2>${t.lava.t}</h2>${lavar(t)}`,
-videos:t=>topo(t)+`<h2>${t.videos}</h2>${MURAL.map((g,k)=>`${t.mur?`<h3 class="gr">${t.mur[k]}</h3>`:''}<div class="mural">${g.filter(i=>CASA.vid?.[i]&&nomeV(t,i)).map(i=>`<button data-abre="${i}"><img data-f="${CASA.vid[i][0]}c" alt="" style="object-position:50% ${CORTE[i]}%"><i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 13v22l17-11z"/></svg></i><b>${nomeV(t,i)}</b></button>`).join('')}</div>`).join('')}`,
-checkout:t=>topo(t)+`<h2>${t.out}</h2><div class="txt"><p>${t.outP}</p></div>${saida(t)}<p>${t.outE}</p>`,
-salvar:t=>topo(t)+`<h2>${t.savT}</h2><div class="txt"><p>${t.savP}</p></div><button class="b" id="baixa" disabled>${t.savB}</button><img class="cartao" id="cartao" alt="${t.savT}"><p class="ajuda">${t.savH}</p>`
+wifi:t=>[t.wifi,`${wifi(t)}`],
+regras:t=>[t.rules,`<div class="txt"><p>${t.rulesP}</p></div><ul class="rg">${t.rulesL.map((x,i)=>`<li><i><svg viewBox="0 0 48 48" aria-hidden="true">${IR[i]||''}</svg></i>${x}</li>`).join('')}</ul>`],
+lixo:t=>[t.waste,`<div class="txt"><p>${t.lx[0]}</p></div><img class="foto" style="aspect-ratio:1240/780" data-f="lixo" alt="${esc(t.lx[0])}">${semana(t)}<h3 class="gr">${t.lx[5]}</h3><ul class="rg lx">${t.wasteL.map(([a,b],i)=>`<li>${tipo('mpor'[i])}<span><b>${a}</b>${b}<small>${lista([1,2,3,4,5,6,0].filter(d=>CASA.coleta[d].includes('mpor'[i])).map(d=>diaS(d,'long')))}</small></span></li>`).join('')}</ul>`],
+lavar:t=>[t.lava.t,`${lavar(t)}`],
+videos:t=>[t.videos,`${MURAL.map((g,k)=>`${t.mur?`<h3 class="gr">${t.mur[k]}</h3>`:''}<div class="mural">${g.filter(i=>CASA.vid?.[i]&&nomeV(t,i)).map(i=>`<button data-abre="${i}"><img data-f="${CASA.vid[i][0]}c" alt="" style="object-position:50% ${CORTE[i]}%"><i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 13v22l17-11z"/></svg></i><b>${nomeV(t,i)}</b></button>`).join('')}</div>`).join('')}`],
+checkout:t=>[t.out,`<div class="txt"><p>${t.outP}</p></div>${saida(t)}<p>${t.outE}</p>`],
+salvar:t=>[t.savT,`<div class="txt"><p>${t.savP}</p></div><button class="b" id="baixa" disabled>${t.savB}</button><img class="cartao" id="cartao" alt="${t.savT}"><p class="ajuda">${t.savH}</p>`]
 };
 // ---- cartão para usar sem internet: uma imagem só, na língua escolhida
 async function cartao(t){
@@ -304,7 +310,7 @@ async function cartao(t){
 }
 async function preparaCartao(t){
  const l=L;let b;try{b=await cartao(t)}catch(e){console.error(e);return}
- const im=$('#cartao'),bt=$('#baixa');if(!im||l!==L)return;if(cartaoUrl)URL.revokeObjectURL(cartaoUrl);cartaoUrl=URL.createObjectURL(b);im.src=cartaoUrl;bt.disabled=false;
+ const im=pn.querySelector('#cartao'),bt=pn.querySelector('#baixa');if(!im||l!==L)return;if(cartaoUrl)URL.revokeObjectURL(cartaoUrl);cartaoUrl=URL.createObjectURL(b);im.src=cartaoUrl;bt.disabled=false;
  bt.onclick=async()=>{const f=new File([b],'casa-fiori-di-vite.jpg',{type:'image/jpeg'});
   if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
   const a=document.createElement('a');a.href=cartaoUrl;a.download=f.name;document.body.append(a);a.click();a.remove()}
@@ -313,11 +319,8 @@ async function preparaCartao(t){
 const textos=l=>{const o=TEXTOS[l],i=['airbnb','booking'].indexOf(E?.via);return Object.fromEntries(Object.entries(o).map(([k,v])=>[k,typeof v==='string'?v.replace('{onde}',o.onde[i<0?2:i]):v]))};
 function pinta(){
  L=idioma();document.documentElement.lang=L;const u=textos(L);
- if(estado!=='ok'){app.innerHTML=estado==='carrega'?'':`${linguas()}<div class="so"><img src="emblema.webp" alt="Fiori di Vite"><h1>${estado==='fim'?u.fimT:u.semT}</h1><p>${estado==='fim'?u.fimP:estado==='sem'?u.semP:u.redeP}</p>${estado==='rede'?`<button class="b" id="tenta">${u.tenta}</button>`:'<a class="b" href="../">fioridivite.com</a>'}</div>`;return}
- const t=E.ok?{...CASA.T[L],...u}:u;app.innerHTML=(E.ok?T[tela]||T.home:T.home)(t);
- carrega(app);
- if(E.ok&&tela==='salvar')preparaCartao(t);
-
+ if(estado!=='ok'){tela='home';some();app.innerHTML=estado==='carrega'?'':`${linguas()}<div class="so"><img src="emblema.webp" alt="Fiori di Vite"><h1>${estado==='fim'?u.fimT:u.semT}</h1><p>${estado==='fim'?u.fimP:estado==='sem'?u.semP:u.redeP}</p>${estado==='rede'?`<button class="b" id="tenta">${u.tenta}</button>`:'<a class="b" href="../">fioridivite.com</a>'}</div>`;return}
+ const t=E.ok?{...CASA.T[L],...u}:u;app.innerHTML=T.home(t);carrega(app);
 }
 const carrega=el=>{for(const im of el.querySelectorAll('[data-f]'))fotoUrl(im.dataset.f).then(b=>{im.src=URL.createObjectURL(b);im.onload=()=>URL.revokeObjectURL(im.src)}).catch(()=>{});
  const f=el.querySelector('.fotos.n2,.fotos.n3');if(f)f.onscroll=()=>{const n=Math.round(f.scrollLeft/(f.scrollWidth-f.clientWidth||1)*(f.children.length-1));el.querySelectorAll('.pontos i').forEach((p,i)=>p.classList.toggle('on',i===n))}};
@@ -327,25 +330,45 @@ const quadro=()=>{const q=$('#chegada');q.innerHTML=chegada({...CASA.T[L],...tex
 const toca=async(b,f)=>{b.disabled=true;const p=b.parentElement;p.querySelector('.erro')?.remove();
  try{const u=URL.createObjectURL(await fotoUrl(f,'video/mp4'));if(!b.isConnected)return;const v=document.createElement('video');v.controls=v.playsInline=v.muted=true;v.src=u;b.replaceWith(v);v.focus();v.play().catch(()=>{})}
  catch(e){b.disabled=false;const s=document.createElement('p');s.className='erro';s.textContent=TEXTOS[L].redeV;p.append(s)}};
-// O vídeo abre por cima do mural. Fecha no botão, tocando fora, no Esc e no Voltar do aparelho; o mural fica onde estava.
-let cine=null,naPilha=false;
-const abreV=i=>{const t={...CASA.T[L],...textos(L)},a=avisoV(t,i),im=$(`[data-abre="${i}"] img`),d=cine=document.createElement('dialog');d.className='cine';d.style.setProperty('--r',im?.naturalWidth?im.naturalWidth/im.naturalHeight:.4625);d.setAttribute('aria-label',nomeV(t,i));
- d.innerHTML=`<div class="cab"><button data-fecha><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 8L14 24l16 16"/></svg>${t.back}</button><b>${nomeV(t,i)}</b></div>${a?`<div class="av"><svg viewBox="0 0 48 48" aria-hidden="true">${a[2]}</svg><span>${a[1]}</span></div>`:''}<div class="pal">${filme(i,t,nomeV(t,i))}</div>`;
- document.body.append(d);carrega(d);document.documentElement.style.overflow='hidden';history.pushState({t:'videos',p:passo,v:i},'');naPilha=true;d.showModal();
- d.onclick=e=>{const v=e.target.closest('[data-v]');if(v)toca(v,CASA.vid[i][0]);else if(!e.target.closest('video,.av,.erro,.cab b'))d.close()};
- d.onclose=()=>{const v=d.querySelector('video');if(v){v.pause();URL.revokeObjectURL(v.src);v.removeAttribute('src');v.load()}d.remove();cine=null;document.documentElement.style.overflow='';$(`[data-abre="${i}"]`)?.focus({preventScroll:true});if(naPilha)history.back()};
- if(!a)toca(d.querySelector('[data-v]'),CASA.vid[i][0])};
-const vai=(t,p=passo)=>{const q=t==='home'&&tela==='home'&&$('#chegada');tela=t;passo=p;emVideo=false;history.pushState({t,p},'');if(q)quadro();else{pinta();scrollTo(0,0)}};
-addEventListener('popstate',e=>{if(naPilha){naPilha=false;cine?.close();return}const q=tela==='home'&&(e.state?.t||'home')==='home'&&$('#chegada');tela=e.state?.t||'home';passo=e.state?.p||1;emVideo=false;if(q)quadro();else{pinta();scrollTo(0,0)}});
-app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+// Os assuntos abrem num painel por cima da página inicial, que fica parada onde estava.
+// O histórico manda: botão, toque fora, Esc e Voltar do aparelho recuam um nível (vídeo, mural, página inicial).
+let aberto='',vendo=null,rolagem=0,indo=0,saindo=0;const q=s=>pn.querySelector(s);
+const volta=()=>{if(indo||tela==='home')return;indo=setTimeout(()=>indo=0,800);history.back()};
+const some=()=>{clearTimeout(saindo);saindo=0;paraVideo();pn.classList.remove('sai');aberto='';if(pn.open)pn.close();pn.innerHTML='';document.documentElement.style.cssText=''};
+const paraVideo=()=>{const v=q('.vd video');if(v){v.pause();URL.revokeObjectURL(v.src);v.removeAttribute('src');v.load()}q('.vd')?.remove();vendo=null};
+const cab=(n,foco=true)=>{const h=q('#pt');h.textContent=n;if(foco)h.focus({preventScroll:true})};
+const mostra=v=>{
+ if(tela==='home'){if(!pn.open)some();else if(!saindo){q('.vd video')?.pause();if(matchMedia('(prefers-reduced-motion:reduce)').matches)some();else{pn.classList.add('sai');saindo=setTimeout(some,170)}}return}
+ if(saindo)some();const t={...CASA.T[L],...textos(L)};
+ if(aberto!==tela){paraVideo();const [n,c]=T[tela](t);
+  if(!q('.pc'))pn.innerHTML=`<div><div class="pc"><button class="r s" data-volta aria-label="${t.back}">${ico('e')}</button><h2 id="pt" tabindex="-1"></h2></div><div class="corpo"></div><nav class="fila">${assuntos(t).map(([h,n])=>`<button data-t="${h}" aria-label="${esc(n)}" title="${esc(n)}"><svg viewBox="0 0 48 48" aria-hidden="true">${ICO[h]}</svg></button>`).join('')}</nav></div>`;
+  aberto=tela;const c0=q('.corpo');c0.hidden=false;c0.innerHTML=c;c0.scrollTop=0;carrega(c0);q('.fila').hidden=tela==='salvar';
+  for(const b of pn.querySelectorAll('.fila button'))b.dataset.t===tela?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current');
+  if(!pn.open){const e=document.documentElement,w=innerWidth-e.clientWidth;e.style.overflow='hidden';if(w)e.style.paddingRight=w+'px';pn.showModal()}
+  cab(n);if(tela==='salvar')preparaCartao(t)}
+ if(v==null){if(vendo!=null){const i=vendo;paraVideo();q('.corpo').hidden=q('.fila').hidden=false;q('.corpo').scrollTop=rolagem;cab(t.videos,false);q(`[data-abre="${i}"]`)?.focus({preventScroll:true})}return}
+ if(v===vendo)return;paraVideo();const a=avisoV(t,v),im=q(`[data-abre="${v}"] img`),d=document.createElement('div');vendo=v;rolagem=q('.corpo').scrollTop;
+ d.className='vd';d.style.setProperty('--r',im?.naturalWidth?im.naturalWidth/im.naturalHeight:.4625);
+ d.innerHTML=`${a?`<div class="av"><svg viewBox="0 0 48 48" aria-hidden="true">${a[2]}</svg><span>${a[1]}</span></div>`:''}<div class="pal">${filme(v,t,nomeV(t,v))}</div>`;
+ q('.corpo').hidden=q('.fila').hidden=true;q('.pc').after(d);carrega(d);cab(nomeV(t,v));if(!a)toca(d.querySelector('[data-v]'),CASA.vid[v][0])};
+// Trocar de assunto dentro do painel não empilha: um Voltar leva sempre à página inicial.
+const vai=(t,p=passo,v)=>{const novo=t!==tela||v!=null||t==='home',dentro=tela!=='home'&&t!==tela;if(!novo)return;tela=t;passo=p;history[dentro?'replaceState':'pushState']({t,p,v},'');if(t==='home'){emVideo=false;quadro()}else mostra(v)};
+history.replaceState({t:'home',p:1},'');
+addEventListener('popstate',e=>{clearTimeout(indo);indo=0;if(estado!=='ok'||!E.ok)return;const p=passo;tela=e.state?.t||'home';passo=e.state?.p||1;if(passo!==p){emVideo=false;quadro()}mostra(e.state?.v)});
+let dentroP=true;pn.addEventListener('pointerdown',e=>dentroP=e.target!==pn);
+pn.addEventListener('cancel',e=>{e.preventDefault();volta()});
+pn.addEventListener('close',()=>{if(tela!=='home'&&!pn.open&&aberto){aberto='';volta()}});
+const clica=e=>{if(e.target===pn){if(!dentroP)volta();return}const b=e.target.closest('button');if(!b||saindo)return;const d=b.dataset;
  if(d.l){guarda('lingua:'+(token||'').slice(0,6),d.l);const y=scrollY;pinta();scrollTo(0,y)}
  else if(d.p)vai('home',+d.p);
  else if(d.troca){emVideo=!emVideo;quadro();if(emVideo)$('.troca').scrollIntoView({block:'start'});const v=$('.so-video [data-v]');if(v)toca(v,CASA.vid[d.troca][0])}
  else if(d.t)vai(d.t);
- else if(d.abre)abreV(+d.abre);
+ else if('volta' in d)volta();
+ else if(d.abre)vai('videos',passo,+d.abre);
  else if(d.v)toca(b,CASA.vid[d.v][0]);
  else if(b.id==='tenta')abre().then(pinta);
- else if(d.copia)navigator.clipboard.writeText(d.copia).then(()=>{b.textContent=CASA.T[L].copied}).catch(()=>{})});
+ else if(d.copia)navigator.clipboard.writeText(d.copia).then(()=>{b.textContent=CASA.T[L].copied}).catch(()=>{})};
+app.addEventListener('click',clica);pn.addEventListener('click',clica);
 // Voltou do check-in online ou deixou a página aberta: confere se já há novidade.
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!valido)return;if(estado==='ok'&&E.ok&&roma()<=E.saida)return;const a=E,s=estado;abre().then(()=>{if(estado==='rede'&&s==='ok'){E=a;estado=s}pinta()})});
 addEventListener('hashchange',()=>location.reload());
