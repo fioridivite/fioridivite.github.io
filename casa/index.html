@@ -197,7 +197,7 @@ ${i in VID?`<a class="vid" href="${vurl(VID[i])}" target="_blank" rel="noopener"
 <div class="nav"><button class="b s" data-p="${i}">${t.back}</button><button class="b" data-p="${passo+1}">${i<7?t.next:t.end}</button></div>`},
 wifi:t=>topo(t)+`<h2>${t.wifi}</h2><div style="margin-top:18px">${wifi(t)}</div>`,
 regras:t=>topo(t)+`<h2>${t.rules}</h2><div class="txt"><p>${t.rulesP}</p></div><ul>${t.rulesL.map(x=>`<li>${x}</li>`).join('')}</ul>`,
-lixo:t=>topo(t)+`<h2>${t.waste}</h2><div class="txt"><p>${t.wasteP}</p></div>${foto('rua',t.waste)}<ul>${t.wasteL.map(([a,b])=>`<li><b>${a}</b><small>${b}</small></li>`).join('')}</ul>`,
+lixo:t=>topo(t)+`<h2>${t.waste}</h2><div class="txt"><p>${t.wasteP}</p></div><ul>${t.wasteL.map(([a,b])=>`<li><b>${a}</b><small>${b}</small></li>`).join('')}</ul>`,
 videos:t=>topo(t)+`<h2>${t.videos}</h2><ul>${t.vidL.map((x,i)=>`<li><a href="${vurl(i)}" target="_blank" rel="noopener">${x}</a></li>`).join('')}</ul>`,
 checkout:t=>topo(t)+`<h2>${t.out}</h2><div class="txt"><p>${t.outP}</p></div><ul>${t.outL.map((x,i)=>`<li><label><input type="checkbox" data-c="${i}" ${feitos[i]?'checked':''}>${x}</label></li>`).join('')}</ul><p>${t.outE}</p>`,
 salvar:t=>topo(t)+`<h2>${t.savT}</h2><div class="txt"><p>${t.savP}</p></div><button class="b" id="baixa" disabled>${t.savB}</button><img class="cartao" id="cartao" alt="${t.savT}"><p class="ajuda">${t.savH}</p>`
