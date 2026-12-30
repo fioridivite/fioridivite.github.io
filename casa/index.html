@@ -204,8 +204,8 @@ ${E.ok?`<section class="cx"><h2>${t.go}</h2><p>${t.goP}</p><button class="b" dat
 <p class="ajuda">${t.help}</p>`,
 passo:t=>{const i=passo-1,[a,b]=telas(t)[i],s=t.steps;
 return topo(t,`${t.step} ${passo} ${t.of} ${N}`)+`<div class="prog">${VID.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div>
-<h2>${a}</h2><div class="txt" style="padding-top:0">${i===0?`<p style="color:var(--ink)"><b>${s[0][0]}</b></p>`:''}<p>${b}</p>${i===0?`<p>${t.cedo}</p>`:''}</div>
-${i===0?[['rua',tracoRampa(),s[1]],['ruazinha',tracoRuazinha(t),[s[2][0],t.rua[0]]],['aerea',tracoAerea(t),[t.rua[1],s[2][1]]]].map(([f,v,x])=>cena(`<div class="mk">${foto(f,x[0])}${v}</div>`,x)).join('')+`<a class="b s" href="${esc(maps())}" target="_blank" rel="noopener">${t.maps}</a>`:''}
+<h2>${a}</h2><div class="txt" style="padding-top:0">${i===0?`<p style="color:var(--ink)"><b>${s[0][0]}</b></p>`:''}<p>${b}</p>${i===0?`<p>${t.cedo}</p>`:''}</div>${i===0?`<a class="b s" style="margin:4px 0 26px" href="${esc(maps())}" target="_blank" rel="noopener">${t.maps}</a>`:''}
+${i===0?[['rua',tracoRampa(),s[1]],['ruazinha',tracoRuazinha(t),[s[2][0],t.rua[0]]],['aerea',tracoAerea(t),[t.rua[1],s[2][1]]]].map(([f,v,x])=>cena(`<div class="mk">${foto(f,x[0])}${v}</div>`,x)).join(''):''}
 ${i===1?`<div class="mk">${foto('vaga',a)}${etiqueta(t)}</div>`:''}
 ${i===2?cod(t.code,E.codigo,t,1)+foto('porta',b):''}
 ${i===3?cena(foto('escada',s[5][0],'foto larga'),[s[5][0],''])+cena(foto('portacasa',s[6][1]),s[6]):''}
