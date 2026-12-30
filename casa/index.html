@@ -38,8 +38,9 @@ img,svg{display:block;max-width:100%}button,a{font:inherit;color:inherit}button{
 .insta{display:flex;align-items:center;gap:12px;text-align:start;text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:14px 16px}.insta>svg{flex:none;width:42px;height:42px}.insta span{flex:1}.insta b{display:block;font-weight:800}.insta small{display:block;font-size:15px;line-height:1.3;color:var(--soft)}
 .ajuda{text-align:center;color:var(--soft);margin-top:28px}
 .barra{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;color:var(--soft)}.barra button{min-height:44px;border:0;background:none;color:var(--wine);font-weight:700;padding:0 8px 0 0}
-.prog{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-bottom:16px}.prog i{height:4px;border-radius:2px;background:var(--line)}.prog i.on{background:var(--gold)}
-.foto{width:100%;border-radius:18px;background:var(--line);min-height:120px}.foto.alta{max-height:50vh;object-fit:cover}
+.prog{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:16px}.prog i{height:4px;border-radius:2px;background:var(--line)}.prog i.on{background:var(--gold)}
+.foto{width:100%;border-radius:18px;background:var(--line);min-height:120px}
+.mk{position:relative}.mk .foto{display:block}.mk svg{position:absolute;inset:0;width:100%;height:100%}.cena{margin:0 0 26px}.cena figcaption{padding:12px 2px 0;color:var(--soft)}.cena figcaption b{display:block;color:var(--ink);font-size:19px}.foto.larga{aspect-ratio:4/3;object-fit:cover}
 .par{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:16px}.par img{border-radius:14px;width:100%;aspect-ratio:4/5;object-fit:cover;margin-bottom:8px;background:var(--line)}
 .txt{padding:18px 0}.txt p{font-size:18px;margin-top:8px;color:var(--soft)}
 .cod{background:var(--fundo);border-radius:18px;padding:16px 18px;margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}.cod small{display:block;color:var(--soft);font-size:15px}.cod b{font-size:20px;overflow-wrap:anywhere}.cod b.n{font-size:38px;letter-spacing:.12em;line-height:1.1}.cod button{min-height:44px;padding:0 18px;border-radius:999px;border:0;box-shadow:inset 0 0 0 1.5px var(--wine);background:none;color:var(--wine);font-weight:700}
@@ -171,14 +172,19 @@ const datas=t=>`${t.de} ${junta(E.entrada,t)} ${t.a} ${junta(E.saida,t)}`.trim()
 const bloco=(n,s,t,p)=>{const[w,d]=dia(s,t);return `<div><svg viewBox="0 0 48 48" aria-hidden="true">${p}</svg><small>${n}</small><span>${w}</span><b>${d}</b></div>`};
 const maps=()=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(CASA.endereco);
 const vurl=i=>'https://photos.app.goo.gl/'+CASA.videos[i];
-const FOTO=[null,'rua','rota','vaga','porta','escada','portacasa',null],VID={2:[0],4:[2],5:[1,3]};
+// Chegada em seis telas, na ordem do manual do Mauricio: chegar e estacionar, vaga, chave, escada e porta, plataforma, Wi-Fi.
+const N=6,VID=[[0],[],[2],[],[1,3],[]];
+const telas=t=>{const s=t.steps,[ch,k,e,p]=t.telas;return[[ch,s[0][1]],s[3],[k,s[4][1]],[e,s[5][1]],[p,t.platP],s[7]]};
 const topo=(t,x='')=>`<div class="barra"><button data-t="home">‹ ${t.home}</button><span>${x}</span></div>`;
 const cod=(r,v,t,n)=>`<div class="cod"><span><small>${r}</small><b class="${n?'n':''}">${esc(v)}</b></span><button data-copia="${esc(v)}">${t.copy}</button></div>`;
 const wifi=t=>cod(t.net,E.rede,t)+cod(t.pw,E.senha,t);
-const foto=(f,a='',c='foto')=>f?`<img class="${c}${['porta','escada','portacasa','cofre'].includes(f)&&c?' alta':''}" data-f="${f}" alt="${esc(a)}">`:'';
+const foto=(f,a='',c='foto')=>f?`<img class="${c}" data-f="${f}" alt="${esc(a)}">`:'';
 // Vídeo no próprio portal: só baixa quando o hóspede toca. Sem versão preparada, abre o do Google Fotos.
 const filme=(i,t,nome='')=>{const v=CASA.vid?.[i];return v?`<div class="filme"><button data-v="${i}" aria-label="${esc(t.video)}${nome?': '+esc(nome):''}"><img data-f="${v[0]}c" alt=""><i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 13v22l17-11z"/></svg></i></button><p><b>${nome||t.video}</b><small>${v[1]} MB</small></p></div>`:`<a class="b s" href="${vurl(i)}" target="_blank" rel="noopener">${nome||t.video}</a>`};
 const mapa=(t,q='mapa')=>'data:image/svg+xml,'+encodeURIComponent(CASA[q].replace('{rampa}',t.mapa[0]).replace('{lixeiras}',t.mapa[1]).replace('{vaga}',t.mapa[2]));
+// Etiqueta "Vaga" sobre a foto do carro, na língua do hóspede (cobre a palavra PARKING da foto original).
+const etiqueta=t=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 888" width="1300" height="888" aria-hidden="true"><g transform="translate(518 584) rotate(8)"><rect x="-165" y="-42" width="330" height="84" rx="14" fill="#fff21a"/><text y="19" text-anchor="middle" font-family="'Source Sans 3','PingFang SC','Noto Sans SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-weight="700" font-size="56" fill="#c8182c">${t.mapa[2]}</text></g></svg>`;
+const cena=(im,[a,b])=>`<figure class="cena">${im}<figcaption><b>${a}</b>${b}</figcaption></figure>`;
 const svgImg=async u=>{const m=new Image;m.src=u;await m.decode();return m};
 const T={
 home:t=>`${linguas()}<div class="ola"><img src="emblema.webp" alt="Fiori di Vite" width="560" height="517"><h1>${t.ciao}${E.nome?(L==='zh'?'，':', ')+esc(E.nome):''}${L==='zh'?'！':'!'}</h1><div class="est">${bloco(t.ent,E.entrada,t,'<path d="M27 8h12v32H27M8 24h21M21 16l8 8-8 8"/>')}${bloco(t.sai,E.saida,t,'<path d="M21 8H9v32h12M19 24h21M32 16l8 8-8 8"/>')}</div><p class="m">${t.bem}</p></div>
@@ -189,16 +195,17 @@ ${E.ok?`<section class="cx"><h2>${t.go}</h2><p>${t.goP}</p><button class="b" dat
 <section class="mais"><h2>${t.more}</h2><div class="sats">${SATS.map(([u,n,c,p])=>`<a href="../${u}" target="_blank" rel="noopener" style="--c:${c}"><svg viewBox="0 0 48 48" aria-hidden="true">${p}</svg>${n}</a>`).join('')}</div>
 <a class="insta" href="https://www.instagram.com/fioridivite/" target="_blank" rel="noopener">${IG}<span><b>@fioridivite</b><small>${t.ig}</small></span><em class="b ig" style="font-style:normal">${t.seg}</em></a></section>
 <p class="ajuda">${t.help}</p>`,
-passo:t=>{const i=passo-1,[a,b]=t.steps[i];
-return topo(t,`${t.step} ${passo} ${t.of} 8`)+`<div class="prog">${t.steps.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div>
-${i===0?'<img src="emblema.webp" alt="" width="180" style="margin:20px auto">':''}${i===2?`<img class="foto" src="${mapa(t,'rota')}" alt="${esc(b)}">`:foto(FOTO[i],a,i===1?'foto cabe':'foto')}
-<div class="txt"><h2>${a}</h2><p>${b}</p>${i===0?`<p>${t.cedo}</p>`:''}</div>
-${i===0?`<a class="b s" href="${esc(maps())}" target="_blank" rel="noopener">${t.maps}</a>`:''}
-${i===4?cod(t.code,E.codigo,t,1)+foto('cofre',t.code):''}
-${i===5?`<div class="par">${['plat1','plat2'].map((f,j)=>`<div>${foto(f,'','')}${t.plat[j]}</div>`).join('')}</div>`:''}
-${i===7?wifi(t):''}
-${i in VID?`<div class="filmes">${VID[i].map(n=>filme(n,t,t.vidL[n])).join('')}</div>`:''}
-<div class="nav"><button class="b s" data-p="${i}">${t.back}</button><button class="b" data-p="${passo+1}">${i<7?t.next:t.end}</button></div>`},
+passo:t=>{const i=passo-1,[a,b]=telas(t)[i],s=t.steps;
+return topo(t,`${t.step} ${passo} ${t.of} ${N}`)+`<div class="prog">${VID.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div>
+<h2>${a}</h2><div class="txt" style="padding-top:0"><p>${b}</p></div>
+${i===0?cena(foto('rua',s[1][0],'foto larga'),s[1])+cena(`<img class="foto" src="${mapa(t,'rota')}" alt="${esc(s[2][1])}">`,s[2])+`<a class="b s" href="${esc(maps())}" target="_blank" rel="noopener">${t.maps}</a><div class="txt"><p>${t.cedo}</p></div>`:''}
+${i===1?`<div class="mk">${foto('vaga',a)}${etiqueta(t)}</div>`:''}
+${i===2?cod(t.code,E.codigo,t,1)+foto('porta',b):''}
+${i===3?cena(foto('escada',s[5][0],'foto larga'),[s[5][0],''])+cena(foto('portacasa',s[6][1]),s[6]):''}
+${i===4?`<div class="par">${['plat1','plat2'].map((f,j)=>`<div>${foto(f,t.plat[j],'')}${t.plat[j]}</div>`).join('')}</div>`:''}
+${i===5?wifi(t):''}
+${VID[i].length?`<div class="filmes">${VID[i].map(n=>filme(n,t,t.vidL[n])).join('')}</div>`:''}
+<div class="nav"><button class="b s" data-p="${i}">${t.back}</button><button class="b" data-p="${passo+1}">${passo<N?t.next:t.end}</button></div>`},
 wifi:t=>topo(t)+`<h2>${t.wifi}</h2><div style="margin-top:18px">${wifi(t)}</div>`,
 regras:t=>topo(t)+`<h2>${t.rules}</h2><div class="txt"><p>${t.rulesP}</p></div><ul>${t.rulesL.map(x=>`<li>${x}</li>`).join('')}</ul>`,
 lixo:t=>topo(t)+`<h2>${t.waste}</h2><div class="txt"><p>${t.wasteP}</p></div><img class="foto" src="${mapa(t)}" alt="${esc(t.wasteP)}"><ul>${t.wasteL.map(([a,b])=>`<li><b>${a}</b><small>${b}</small></li>`).join('')}</ul>`,
@@ -208,7 +215,7 @@ salvar:t=>topo(t)+`<h2>${t.savT}</h2><div class="txt"><p>${t.savP}</p></div><but
 };
 // ---- cartão para usar sem internet: uma imagem só, na língua escolhida
 async function cartao(t){
- const W=1080,M=64,c=document.createElement('canvas'),g=c.getContext('2d');c.width=W;c.height=8000;g.fillStyle='#fff';g.fillRect(0,0,W,8000);let y=0;
+ const W=1080,M=64,c=document.createElement('canvas'),g=c.getContext('2d');c.width=W;c.height=12000;g.fillStyle='#fff';g.fillRect(0,0,W,12000);let y=0;
  const txt=(s,f,cor='#1c1712',lh=1.28)=>{g.font=f;g.fillStyle=cor;const h=parseInt(f.match(/(\d+)px/)[1])*lh;let l='';for(const p of pedacos(s)){if(l&&g.measureText((l+p).trimEnd()).width>W-2*M){y+=h;g.fillText(l.trimEnd(),M,y);l=p}else l+=p}y+=h;g.fillText(l,M,y)};
  // Chinês não tem espaços: quebra entre ideogramas, sem começar linha com pontuação.
  const pedacos=s=>s.match(/[\u3400-\u9fff“（][，。：！？、；”）]*|[^\s\u3400-\u9fff“（]+\s*|\s+/g)||[];
@@ -216,9 +223,16 @@ async function cartao(t){
  try{await Promise.all(['900 60px "Playfair Display"','700 40px "Source Sans 3"','600 38px "Source Sans 3"','400 40px "Source Sans 3"'].map(f=>document.fonts.load(f,am)))}catch(e){}
  g.fillStyle='#6e1530';g.fillRect(0,0,W,250);y=20;txt('Casa Fiori di Vite','900 68px '+P,'#fff');txt(`${E.nome?E.nome+', ':''}${datas(t)}`,'600 38px '+S,'#f3dfb0');y=276;
  const caixa=(r,v,big)=>{y+=20;const h=big?170:130,y0=y;g.fillStyle='#f6efe0';g.fillRect(M-20,y,W-2*M+40,h);txt(r,'600 34px '+S,'#6e1530');txt(v,(big?'700 78px ':'700 44px ')+S,'#1c1712',1.05);y=y0+h+10};
- for(let i=0;i<8;i++){const[a,b]=t.steps[i];txt(`${i+1}. ${a}`,'700 46px '+S,'#6e1530');txt(b,'400 38px '+S);if(i===0)txt(t.cedo,'400 38px '+S);
-  if(i===4)caixa(t.code,E.codigo,1);if(i===5)txt(t.plat.join(' '),'400 34px '+S,'#6b5d50');if(i===7){caixa(t.net,E.rede);caixa(t.pw,E.senha)}
-  if(FOTO[i]&&i<5){const b=i===2?await svgImg(mapa(t,'rota')):await createImageBitmap(await fotoUrl(FOTO[i])),w=W-2*M,h=Math.min(w*b.height/b.width,i===1||i===2?1e4:560),sh=b.width*h/w;y+=22;g.drawImage(b,0,(b.height-sh)*.25,b.width,sh,M,y,w,h);y+=h}y+=36}
+ const T1='700 46px '+S,T2='400 38px '+S,T3='700 38px '+S,w=W-2*M,s=t.steps,bmp=async f=>createImageBitmap(await fotoUrl(f));
+ // Desenha a imagem na largura do cartão; `prop` corta a altura (altura/largura).
+ const im=(b,prop=1e4)=>{const h=Math.min(w*b.height/b.width,w*prop),sh=b.width*h/w;y+=22;g.drawImage(b,0,(b.height-sh)/2,b.width,sh,M,y,w,h);y+=h+8};
+ for(const[i,[a,b]]of telas(t).entries()){txt(`${i+1}. ${a}`,T1,'#6e1530');txt(b,T2);
+  if(i===0){txt(t.cedo,T2);im(await bmp('rua'),.62);txt(s[1][0],T3);txt(s[1][1],T2);im(await svgImg(mapa(t,'rota')));txt(s[2][0],T3);txt(s[2][1],T2)}
+  if(i===1){im(await bmp('vaga'));const e=await svgImg('data:image/svg+xml,'+encodeURIComponent(etiqueta(t))),h=w*888/1300;g.drawImage(e,M,y-8-h,w,h)}
+  if(i===2){caixa(t.code,E.codigo,1);im(await bmp('porta'))}
+  if(i===3){im(await bmp('portacasa'));txt(s[6][0],T3);txt(s[6][1],T2)}
+  if(i===4){const y0=y+22,l=(w-24)/2;for(const[j,f]of['plat1','plat2'].entries()){const b=await bmp(f),sh=Math.min(b.height,b.width*1.2);g.drawImage(b,0,(b.height-sh)/2,b.width,sh,M+j*(l+24),y0,l,l*sh/b.width);y=Math.max(y,y0+l*sh/b.width)}y+=8;txt('1. '+t.plat[0],T2);txt('2. '+t.plat[1],T2)}
+  if(i===5){caixa(t.net,E.rede);caixa(t.pw,E.senha)}y+=40}
  txt(t.waste,'700 46px '+S,'#6e1530');txt(t.wasteP,'400 38px '+S);{const m=await svgImg(mapa(t)),w=W-2*M,h=w*460/640;y+=22;g.drawImage(m,M,y,w,h);y+=h+36}
  txt(t.out,'700 46px '+S,'#6e1530');txt(t.outP,'400 38px '+S);t.outL.forEach(x=>txt('• '+x,'400 38px '+S));y+=20;txt(t.help,'600 34px '+S,'#6b5d50');y+=56;
  const d=document.createElement('canvas');d.width=W;d.height=y;d.getContext('2d').drawImage(c,0,0);return new Promise(r=>d.toBlob(r,'image/jpeg',.86));
@@ -248,7 +262,7 @@ const vai=(t,p=1)=>{tela=t;passo=p;history.pushState({t,p},'');pinta();scrollTo(
 addEventListener('popstate',e=>{tela=e.state?.t||'home';passo=e.state?.p||1;pinta();scrollTo(0,0)});
 app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.l){guarda('lingua:'+(token||'').slice(0,6),d.l);const y=scrollY;pinta();scrollTo(0,y)}
- else if(d.p)+d.p<1||+d.p>8?vai('home'):vai('passo',+d.p);
+ else if(d.p)+d.p<1||+d.p>N?vai('home'):vai('passo',+d.p);
  else if(d.t)vai(d.t);
  else if(d.v)toca(b,CASA.vid[d.v][0]);
  else if(b.id==='tenta')abre().then(pinta);
