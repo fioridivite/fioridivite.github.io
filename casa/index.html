@@ -251,15 +251,13 @@ async function cartao(t){
  // Desenha a imagem na largura do cartão; `prop` corta a altura (altura/largura).
  const im=(b,prop=1e4)=>{const h=Math.min(w*b.height/b.width,w*prop),sh=b.width*h/w;y+=22;g.drawImage(b,0,(b.height-sh)/2,b.width,sh,M,y,w,h);y+=h+8};
  const sobre=async(v,p)=>g.drawImage(await svgImg('data:image/svg+xml,'+encodeURIComponent(v)),M,y-8-w*p,w,w*p);
- for(const[i,[a,b]]of passos(t).entries()){txt(`${i+1}. ${a}`,T1,'#6e1530');if(b)txt(b,T2);
-  if(i===0){txt(t.cedo,T2);txt(s[0][0],T3)}
-  if(i===1)for(const[f,v,p,x]of[['rua',tracoRampa(),1082/1200,s[1]],['aerea',tracoAerea(t),1602/1422,[t.rua[1],s[2][1]]],['ruazinha',tracoRuazinha(t),880/1200,[s[2][0],t.rua[0]]]]){im(await bmp(f));await sobre(v,p);txt(x[0],T3);txt(x[1],T2)}
+ for(const[i,[a,b]]of passos(t).entries()){txt(`${i+1}. ${a}`,T1,'#6e1530');if(i===0)txt(s[0][0],T3);else if(b)txt(i===4&&t.cartaoEsc||b,T2);
+  if(i===1)for(const[f,v,p,x]of[['rua',tracoRampa(),1082/1200,s[1]],['aerea',tracoAerea(t),1602/1422,[t.rua[1],s[2][1]]]]){im(await bmp(f));await sobre(v,p);txt(x[0],T3);txt(x[1],T2)}
   if(i===2){im(await bmp('vaga'));await sobre(etiqueta(t),892/1300)}
   if(i===3){im(await bmp('porta'));await sobre(balao(t),1322/1200)}
-  if(i===4){txt(s[5][0],T3);im(await bmp('portacasa'));txt(s[6][0],T3);txt(s[6][1],T2)}
+  if(i===4){im(await bmp('portacasa'));txt(s[6][0],T3);txt(s[6][1],T2)}
   if(i===5){caixa(t.net,E.rede);caixa(t.pw,E.senha)}y+=40}
- txt(t.waste,'700 46px '+S,'#6e1530');txt(t.wasteP,'400 38px '+S);{const m=await svgImg(mapa(t)),w=W-2*M,h=w*460/640;y+=22;g.drawImage(m,M,y,w,h);y+=h+36}
- txt(t.out,'700 46px '+S,'#6e1530');txt(t.outP,'400 38px '+S);t.outL.forEach(x=>txt('• '+x,'400 38px '+S));y+=20;txt(t.help,'600 34px '+S,'#6b5d50');y+=56;
+ txt(t.out,'700 46px '+S,'#6e1530');txt(t.outP,'400 38px '+S);(t.cartao||t.outL).forEach(x=>txt('• '+x,'400 38px '+S));y+=20;txt(t.help,'600 34px '+S,'#6b5d50');y+=56;
  const d=document.createElement('canvas');d.width=W;d.height=y;d.getContext('2d').drawImage(c,0,0);return new Promise(r=>d.toBlob(r,'image/jpeg',.86));
 }
 async function preparaCartao(t){
